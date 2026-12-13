@@ -36,6 +36,10 @@ def set_state(video_id: str, state: str, path: Path = QUEUE, **extra) -> None:
     save(items, path)
 
 
+def get(video_id: str, path: Path = QUEUE) -> dict | None:
+    return next((i for i in load(path) if i["id"] == video_id), None)
+
+
 def with_state(state: str, path: Path = QUEUE) -> list[dict]:
     return [i for i in load(path) if i["state"] == state]
 

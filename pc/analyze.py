@@ -1,52 +1,24 @@
-"""PC : repère les moments forts d'une source et produit un résumé LÉGER pour Claude.
+"""PC : prépare une vidéo source pour l'agent Claude, qui ne voit jamais la vidéo elle-même.
 
-Sortie dans analysis/<id>/ (versionné) :
-  analysis.json   durée, coupes de plan, courbe de volume, moments candidats
-  m01.jpg ...     planche de 3 images (début / pic / fin) par moment candidat
-Claude lit ces fichiers pour écrire briefs/<id>.json, sans jamais avoir la vidéo.
+Sortie dans analysis/<id>/ (versionné, léger) :
+  analysis.json     durée, résolution, coupes de plan, volume par seconde, moments bruyants, métadonnées
+  apercu_NN.jpg     planches : une image toutes les N secondes, horodatées -> repérer lieux, skins, époque
+  mNN.jpg           pour chaque moment bruyant : 5 images autour du pic
+  transcription.txt (si faster-whisper est installé) ce qui est dit, horodaté
 
-python pc/analyze.py            (toutes les vidéos 'downloaded')
-python pc/analyze.py <fichier>  (un fichier précis, id = nom du fichier)
+python pc/analyze.py                 toutes les vidéos à l'état 'downloaded'
+python pc/analyze.py <id>            une vidéo de SOURCES
+python pc/analyze.py <fichier.mp4>   un fichier quelconque (id = nom du fichier)
+Options : --step 6 (secondes entre deux images de l'aperçu), --no-transcript
 """
-import array
+import argparse
 import json
-import math
-import re
-import subprocess
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from shorts import queue  # noqa: E402
+from shorts import catalog, media, queue, transcribe  # noqa: E402
 from shorts.config import ANALYSIS, SOURCES  # noqa: E402
-
-RATE = 8000
-
-
-def duration(video: Path) -> float:
-    out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration",
-                          "-of", "csv=p=0", str(video)], capture_output=True, text=True, check=True)
-    return float(out.stdout.strip())
-
-
-def loudness(video: Path) -> list[float]:
-    """Volume (dB RMS) par seconde."""
-    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(video), "-vn", "-ac", "1",
-                          "-ar", str(RATE), "-f", "s16le", "-"], capture_output=True, check=True).stdout
-    s = array.array("h", raw[: len(raw) // 2 * 2])
-    out = []
-    for i in range(0, len(s), RATE):
-        chunk = s[i:i + RATE]
-        rms = math.sqrt(sum(x * x for x in chunk) / max(len(chunk), 1))
-        out.append(round(20 * math.log10(max(rms, 1) / 32768), 1))
-    return out
-
-
-def scene_cuts(video: Path, threshold: float = 0.35) -> list[float]:
-    r = subprocess.run(["ffmpeg", "-i", str(video), "-an", "-vf",
-                        f"scale=160:-2,select='gt(scene,{threshold})',showinfo", "-f", "null", "-"],
-                       capture_output=True, text=True)
-    return [round(float(t), 2) for t in re.findall(r"pts_time:([\d.]+)", r.stderr)]
 
 
 def candidates(db: list[float], window: int = 25, n: int = 8) -> list[dict]:
@@ -70,38 +42,58 @@ def candidates(db: list[float], window: int = 25, n: int = 8) -> list[dict]:
     return sorted(picked, key=lambda p: p["start"])
 
 
-def contact_sheet(video: Path, times: list[float], out: Path) -> None:
-    args = []
-    for t in times:
-        args += ["-ss", str(t), "-i", str(video)]
-    inputs = "".join(f"[{k}:v]scale=320:-2,trim=end_frame=1[f{k}];" for k in range(len(times)))
-    stack = "".join(f"[f{k}]" for k in range(len(times))) + f"hstack=inputs={len(times)}"
-    subprocess.run(["ffmpeg", "-v", "error", "-y", *args, "-filter_complex", inputs + stack,
-                    "-frames:v", "1", "-q:v", "6", str(out)], check=True)
+def auto_step(dur: float) -> float:
+    """Environ 60 à 120 images d'aperçu par vidéo, au plus une toutes les 3 s."""
+    return max(3.0, round(dur / 90))
 
 
-def analyze(video: Path, vid: str) -> Path:
+def analyze(video: Path, vid: str, step: float | None = None, transcript: bool = True) -> Path:
     out = ANALYSIS / vid
     out.mkdir(parents=True, exist_ok=True)
-    db = loudness(video)
+    for old in out.glob("*.jpg"):
+        old.unlink()
+    dur = media.duration(video)
+    w, h, fps = media.probe(video)
+    step = step or auto_step(dur)
+    pages = media.overview(video, out / "apercu_%02d.jpg", step=step)
+    db = media.loudness(video)
     cands = candidates(db)
     for k, c in enumerate(cands, 1):
         c["sheet"] = f"m{k:02d}.jpg"
-        contact_sheet(video, [c["start"], c["peak"], max(c["start"], c["end"] - 1)], out / c["sheet"])
-    data = {"id": vid, "file": video.name, "duration": round(duration(video), 2),
-            "scene_cuts": scene_cuts(video), "loudness_db_per_s": db, "candidates": cands}
+        p = c["peak"]
+        times = [max(0, min(dur - 0.5, t)) for t in (p - 6, p - 3, p - 1, p, p + 2)]
+        media.strip(video, times, out / c["sheet"], width=256)
+    data = {"id": vid, "file": video.name, "duration": round(dur, 2), "width": w, "height": h, "fps": fps,
+            "overview_step_s": step, "overview_pages": [p.name for p in pages],
+            "scene_cuts": media.scene_cuts(video), "loudness_db_per_s": db, "loud_moments": cands,
+            "meta": catalog.get(vid) or {}}
+    if transcript:
+        ws = transcribe.words(video)
+        if ws is not None:
+            (out / "transcription.txt").write_text(transcribe.as_text(ws) + "\n", "utf-8")
+            data["has_transcript"] = True
     (out / "analysis.json").write_text(json.dumps(data, ensure_ascii=False) + "\n", "utf-8")
     return out
 
 
 def main() -> None:
-    if len(sys.argv) > 1:
-        v = Path(sys.argv[1])
-        print("OK", analyze(v, v.stem))
+    p = argparse.ArgumentParser()
+    p.add_argument("target", nargs="?")
+    p.add_argument("--step", type=float)
+    p.add_argument("--no-transcript", action="store_true")
+    a = p.parse_args()
+    kw = {"step": a.step, "transcript": not a.no_transcript}
+    if a.target:
+        f = Path(a.target)
+        if not f.exists():
+            f = SOURCES / f"{a.target}.mp4"
+        print("OK", analyze(f, f.stem, **kw))
+        if queue.get(f.stem):
+            queue.set_state(f.stem, "analyzed")
         return
     for item in queue.with_state("downloaded"):
-        v = SOURCES / f'{item["id"]}.mp4'
-        print("OK", analyze(v, item["id"]))
+        print("…", item["id"])
+        print("OK", analyze(SOURCES / f'{item["id"]}.mp4', item["id"], **kw))
         queue.set_state(item["id"], "analyzed")
 
 
