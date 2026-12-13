@@ -11,11 +11,11 @@
     },
     {
       "start": 940.0,
-      "end": 948.0
+      "end": 947.0
     },
     {
-      "start": 948.0,
-      "end": 949.6,
+      "start": 947.0,
+      "end": 948.3,
       "speed": 0.6,
       "hold": 1.5
     }
@@ -58,5 +58,5 @@
     "#shorts"
   ],
   "sound_in_app": "Party Girl (StaySolidRocky), 10-15 %, ou le son « OG » le plus utilisé de study/README.md",
-  "rationale": "« Top 1 en blitz ! » mis en ligne le 23/03/2018 : le mode Blitz est arrivé le 19/03/2018 (vérifié). Combat (pic à 889 s) puis écran « Victoire royale » à 948 s, figé. Couper avant 950 s (écran PS4). À vérifier au montage : 940-948 montre bien le kill final. Note prévue : 7/10."
+  "rationale": "« Top 1 en blitz ! » mis en ligne le 23/03/2018 : le mode Blitz est arrivé le 19/03/2018 (vérifié). Combat (pic à 889 s) puis écran « Victoire royale » à 948 s, figé. Couper avant 950 s (écran PS4). À vérifier au montage : 940-948 montre bien le kill final. Note prévue : 7/10. CORRIGÉ AU MONTAGE : la bannière « Victoire royale » est à 947-948 s et l'écran PS4 arrive à 949 s ; fin recalée à 948,3 s (avant : 949,6 s montrait le menu PS4). 940-947 s = construction et approche, le kill final est à ≈ 946 s."
 }
