@@ -27,7 +27,8 @@ def words(media: Path, language: str | None = None) -> list[dict] | None:
         return None
     from faster_whisper import WhisperModel
     if _model is None:
-        _model = WhisperModel(os.environ.get("SHORTS_WHISPER", "small"), compute_type="int8")
+        _model = WhisperModel(os.environ.get("SHORTS_WHISPER", "small"),
+                              device=os.environ.get("SHORTS_WHISPER_DEVICE", "cpu"), compute_type="int8")
     segs, _info = _model.transcribe(str(media), language=language, word_timestamps=True, vad_filter=True)
     out = []
     for s in segs:
