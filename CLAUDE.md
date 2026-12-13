@@ -2,9 +2,10 @@
 
 But : transformer les vieilles vidéos Fortnite de l'utilisateur (491 sur sa chaîne, surtout 2018) en Shorts
 **nostalgie** qui ont une vraie chance de faire des vues sur YouTube Shorts, TikTok et Instagram Reels.
-**Objectif de chaque Short : le maximum de vues. Mot d'ordre : la NOSTALGIE** (choix de l'utilisateur).
-Chaque Short doit d'abord faire dire « je me souviens » : époque datée, lieux/objets/modes disparus, sons
-d'époque, « c'était mieux avant ». Pas de simple compilation de kills. On copie ce qui marche dans la niche
+**Objectif de chaque Short : le maximum de vues.** Levier principal : **la nostalgie** (« je me souviens » :
+époque datée, lieux/objets/modes disparus, sons d'époque). Mais ce n'est pas exclusif : si un autre angle
+a plus de chances de faire des vues pour un clip donné (moment drôle, action folle, trend du moment),
+on le prend, en le justifiant dans `rationale`. On copie ce qui marche dans la niche
 nostalgie (formats, hooks, sons, durées relevés dans `study/` et docs/ETUDE.md, tendances, puis nos chiffres).
 Un Short = un brief réfléchi par un agent, pas du volume. L'utilisateur débute : expliquer simplement.
 

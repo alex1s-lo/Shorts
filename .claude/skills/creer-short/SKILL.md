@@ -5,9 +5,9 @@ description: Crée un ou plusieurs Shorts nostalgie Fortnite à partir d'une vid
 
 # Créer un Short
 
-**Mot d'ordre : la nostalgie.** Question à se poser pour chaque Short : « qu'est-ce qui va faire dire
-*je me souviens* à quelqu'un qui jouait à cette époque ? » (date, saison, lieu, objet ou mode disparu, son
-d'époque, skin rare). Un beau kill sans repère d'époque n'est pas un bon Short pour nous.
+**But : le maximum de vues. Levier n°1 : la nostalgie** (« qu'est-ce qui va faire dire *je me souviens* ? » :
+date, saison, lieu, objet ou mode disparu, son d'époque, skin rare). Pas exclusif : si pour ce clip un autre
+angle a plus de chances (moment drôle, action folle, trend du moment), le prendre et dire pourquoi dans `rationale`.
 
 **Jamais sa voix ni son pseudo.** C'est à toi de choisir, Short par Short, la meilleure façon (l'utilisateur
 te laisse décider, mais chaque choix doit être réfléchi et expliqué dans `rationale`) :
