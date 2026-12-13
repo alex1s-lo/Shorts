@@ -102,6 +102,21 @@ def french_bits(text: str) -> list[str]:
     return sorted({m.group(0).lower() for m in _FR.finditer(text or "")})
 
 
+def speech_in_segments(b: dict) -> list[str]:
+    """Phrases de la transcription (analysis/<id>/transcription.txt) qui tombent dans les passages choisis."""
+    t = ANALYSIS / b.get("id", "?") / "transcription.txt"
+    if not t.exists():
+        return []
+    out = []
+    for line in t.read_text("utf-8").splitlines():
+        m = re.match(r"\[(\d+(?:\.\d+)?)s\]\s*(.+)", line)
+        if m and len(m.group(2).strip()) > 2:
+            ts = float(m.group(1))
+            if any(sg["start"] - 0.5 <= ts <= sg["end"] for sg in b.get("segments", [])):
+                out.append(f"{ts:.0f} s « {m.group(2).strip()[:30]} »")
+    return out
+
+
 def check(b: dict, others: list[dict] | None = None) -> tuple[list[str], list[str]]:
     """(erreurs bloquantes, avertissements)."""
     err, warn = [], []
@@ -167,8 +182,15 @@ def check(b: dict, others: list[dict] | None = None) -> tuple[list[str], list[st
         err.append("musique + plus de 60 s : un Short de plus d'une minute avec une réclamation Content ID est bloqué")
     if mu.get("file") and not mu.get("source"):
         warn.append("musique sans `source` : noter d'où elle vient (ex. « Bibliothèque audio YouTube, licence libre »)")
-    if b.get("voice") != "remove":
-        warn.append("voice: keep : ta voix sera audible (tu as demandé qu'on ne l'entende jamais)")
+    if b.get("voice") not in ("remove", "mute", "keep"):
+        err.append(f"voice inconnu : {b.get('voice')} (remove | mute | keep)")
+    if b.get("voice") == "keep":
+        spoken = speech_in_segments(b)
+        if spoken:
+            err.append(f"voice: keep mais on parle dans le passage ({spoken[0]}…) : choisir remove ou mute, "
+                       "ou un autre passage")
+    if b.get("voice") == "mute" and not b.get("sound_in_app") and not (b.get("music") or {}).get("file"):
+        warn.append("voice: mute sans musique ni son à ajouter dans l'appli : le Short serait muet")
     for h in b.get("hide", []):
         if not all(0 <= h.get(k, -1) <= 1 for k in ("x", "y", "w", "h")):
             err.append(f"zone `hide` invalide : {h} (x, y, w, h entre 0 et 1)")

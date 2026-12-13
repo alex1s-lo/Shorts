@@ -65,6 +65,7 @@
     "#shorts"
   ],
   "sound_in_app": "Somewhere Only We Know (Keane), 10-15 %, ou le son nostalgie le plus utilisé dans study/README.md",
-  "rationale": "Le B.R.U.T.E. (mech, Saison X) est l'objet le plus détesté de l'histoire du jeu : sujet connu de tous, et revenu dans l'actu avec Fortnite OG Saison X (sept. 2026). Moment choisi : tirs de missiles (pic sonore à 1243 s, planche m06), avec ta vraie voix « balance les missiles ». Ralenti + image figée sur la salve. Faits vérifiés : ajouté en août 2019, retiré au début du chapitre 2. Note prévue : 7/10 (sujet fort, mais action vue de loin).",
-  "lang": "en"
+  "rationale": "Le B.R.U.T.E. (mech, Saison X) est l'objet le plus détesté de l'histoire du jeu : sujet connu de tous, et revenu dans l'actu avec Fortnite OG Saison X (sept. 2026). Moment choisi : tirs de missiles (pic sonore à 1243 s, planche m06), avec ta vraie voix « balance les missiles ». Ralenti + image figée sur la salve. Faits vérifiés : ajouté en août 2019, retiré au début du chapitre 2. Note prévue : 7/10 (sujet fort, mais action vue de loin). Son : `remove`, ton pote parle pendant les missiles ; les explosions font le moment. Pseudo : coin haut gauche flouté par défaut, vérifier le fil d'éliminations et l'écran de victoire.",
+  "lang": "en",
+  "voice": "remove"
 }

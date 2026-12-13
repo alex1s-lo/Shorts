@@ -61,6 +61,7 @@
     "#shorts"
   ],
   "sound_in_app": "Habits (Stay High) (Tove Lo), 10-15 %, ou le son nostalgie le plus utilisé dans study/README.md",
-  "rationale": "Salon d'avant-partie : tout le monde tourne autour de toi parce que tu portes iKONIK, le skin exclusif aux Galaxy S10 (vérifié : sorti en mars 2019, retiré le 26/09/2019). Ta phrase d'époque à 9 s raconte la scène toute seule. Skin rare = débats en commentaires (« je l'avais / jamais vu »). Note prévue : 7/10 (vrai souvenir collectif, image un peu chargée).",
-  "lang": "en"
+  "rationale": "Salon d'avant-partie : tout le monde tourne autour de toi parce que tu portes iKONIK, le skin exclusif aux Galaxy S10 (vérifié : sorti en mars 2019, retiré le 26/09/2019). Ta phrase d'époque à 9 s raconte la scène toute seule. Skin rare = débats en commentaires (« je l'avais / jamais vu »). Note prévue : 7/10 (vrai souvenir collectif, image un peu chargée). Son : `remove`, tu parles à partir de 9 s ; on garde les coups de pioche du salon. Pseudo : coin haut gauche flouté par défaut, vérifier le fil d'éliminations et l'écran de victoire.",
+  "lang": "en",
+  "voice": "remove"
 }
