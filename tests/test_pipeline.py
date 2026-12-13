@@ -180,7 +180,8 @@ class TestRender(unittest.TestCase):
                       "auto_sfx": True, "sfx": [{"at": 0.1, "type": "riser"}, {"at": 5, "type": "ding"}],
                       "texts": [{"text": "native tiktok text", "start": 1, "end": 3, "style": "tiktok"},
                                 {"text": "context", "start": 3, "end": 5, "style": "label", "pos": "bottom"}],
-                      "caption_style": "pop", "captions": [{"text": "no way", "start": 4, "end": 4.6}]})
+                      "caption_style": "pop", "captions": [{"text": "no way", "start": 4, "end": 4.6}],
+                      "narration": [{"text": "Goodbye old friend, see you", "start": 0.2, "end": 2.2}]})
 
     def test_fill_vhs(self):
         self._render({"layout": "fill", "look": "vhs", "game_crop": {"x": 0.1, "w": 0.9},
@@ -252,6 +253,30 @@ class TestRender(unittest.TestCase):
 
 
 class TestStatsAndQC(unittest.TestCase):
+    def test_opening_problems(self):
+        import qc
+        bad = qc.opening_problems(0.02, 0.0, -60.0)
+        self.assertEqual(len(bad), 3)  # noir, figé, muet : le début des Shorts nostalgie qui ont raté
+        self.assertEqual(qc.opening_problems(0.4, 0.05, -3.0), [])
+        self.assertEqual(len(qc.opening_problems(0.4, 0.05, None)), 0)
+
+    def test_narration_word_by_word(self):
+        import render
+        from shorts import brief
+        b = {"narration": [{"text": "Goodbye Tilted Towers, you were the best", "start": 1, "end": 4}]}
+        t = render.narration_texts(b)
+        self.assertEqual([x["text"] for x in t], ["Goodbye Tilted", "Towers, you", "were the", "best"])
+        self.assertAlmostEqual(t[0]["start"], 1)
+        self.assertAlmostEqual(t[-1]["end"], 4, places=2)
+        self.assertTrue(all(a["end"] <= c["start"] + 1e-6 for a, c in zip(t, t[1:])))
+        nb = brief.normalize({"id": "x", "source": "x.mp4", "title": "Fortnite 2018 test",
+                              "segments": [{"start": 0, "end": 6}],
+                              "narration": [{"text": "one two three four five six seven eight nine ten", "start": 0, "end": 2},
+                                            {"text": "Bonjour les amis", "start": 3, "end": 5}]})
+        err, warn = brief.check(nb)
+        self.assertTrue(any("trop rapide" in w for w in warn))
+        self.assertTrue(any("narration en français" in e for e in err))
+
     def test_stats_fill_48h_and_7d(self):
         from datetime import date as d
         from unittest import mock

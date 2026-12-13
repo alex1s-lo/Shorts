@@ -44,6 +44,26 @@ def lufs(video: Path) -> float | None:
     return float(m[-1]) if m else None
 
 
+def opening_level(video: Path) -> float | None:
+    """Volume max (dB) des 0,5 premières secondes : les Shorts qui marchent ont du son dès 0 s (docs/ETUDE.md)."""
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-t", "0.5", "-i", str(video), "-af", "volumedetect",
+                        "-f", "null", "-"], capture_output=True, text=True)
+    m = re.search(r"max_volume:\s*(-?[\d.]+|-inf) dB", r.stderr)
+    return None if not m else (-99.0 if m.group(1) == "-inf" else float(m.group(1)))
+
+
+def opening_problems(brightness_first: float, motion_first: float, level_db: float | None) -> list[str]:
+    """Ce que l'étude a montré qui fait fuir : début noir, image figée, silence (nYVx00FTv8o, n_hxv_wsgmM)."""
+    out = []
+    if brightness_first < 0.06:
+        out.append("début NOIR (0-0,5 s) : les Shorts nostalgie qui ont raté commencent ainsi ; démarrer sur l'image")
+    if motion_first < 0.004:
+        out.append("image figée dans les 0,5 premières secondes : démarrer en pleine action")
+    if level_db is not None and level_db < -30:
+        out.append(f"début MUET ({level_db} dB sur 0-0,5 s) : du son dès 0 s (jeu, bruitage, son de l'appli)")
+    return out
+
+
 def still_stretches(motion, thr: float = 0.012, min_s: float = 2.5) -> list[tuple[float, float]]:
     """Passages où l'image bouge à peine (hors image figée volontaire : signalés quand même, à juger)."""
     out, start = [], None
@@ -68,6 +88,8 @@ def check(video: Path, b: dict | None = None) -> dict:
     r["still_stretches"] = still_stretches(motion)
     r["loop_similarity"] = round(1 - float(np.abs(f[-1] - f[0]).mean()) * 4, 2) if len(f) > 1 else 0
     r["lufs"] = lufs(video)
+    r["brightness_first_0_5s"] = round(float(f[:FPS // 2].mean()), 3)
+    r["opening_db"] = opening_level(video)
     ws = transcribe.words(video) if transcribe.available() else None
     r["words_heard"] = None if ws is None else len(ws)
     r["words_sample"] = " ".join(w["w"] for w in (ws or [])[:12])
@@ -76,6 +98,10 @@ def check(video: Path, b: dict | None = None) -> dict:
     if r["motion_first_1s"] < 0.6 * r["motion_median"]:
         score -= 1.5
         notes.append("début plus calme que le reste : commencer sur l'action (ou couper plus tard)")
+    lvl = None if b and b.get("voice") == "mute" and b.get("sound_in_app") else r["opening_db"]  # son ajouté dans l'appli
+    for n in opening_problems(r["brightness_first_0_5s"], float(motion[:FPS // 2].mean()), lvl):
+        score -= 1.5
+        notes.append(n)
     holds = []
     if b:
         t = 0.0
@@ -137,7 +163,7 @@ def report(short: str, r: dict, video: Path | None = None) -> Path:
              f"![planche]({short}.jpg)", "", f"Image par image : [{short}_detail.jpg]({short}_detail.jpg) · "
              f"son : [{short}_son.png]({short}_son.png)", "", "| Mesure | Valeur |", "|---|---|"]
     for k in ("duration", "motion_first_1s", "motion_median", "still_stretches", "loop_similarity", "lufs",
-              "words_heard"):
+              "brightness_first_0_5s", "opening_db", "words_heard"):
         lines.append(f"| {k} | {r[k]} |")
     lines += ["", "## À corriger"] + ([f"- {n}" for n in r["notes"]] or ["- rien de bloquant"])
     p = CONTROLE / f"{short}.md"

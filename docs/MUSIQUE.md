@@ -67,6 +67,17 @@ réclamation Content ID sur le fichier.
    nombre de vidéos qui l'utilisent et s'il monte (TikTok : icône « tendance » ; Creative Center).
 3. Le brief indique le son choisi dans `sound_in_app` ; `package.py` le recopie dans les fichiers à poster.
 
+### Sons vus dans l'étude des 48 Shorts (docs/ETUDE.md, 13/12/2026)
+| Son | Exemple | Pour quoi chez nous |
+|---|---|---|
+| « House of Memories » (Panic! At The Disco, version accélérée) | wBq4OG88vso, 8,6 M | souvenir / adieu : le son nostalgie n°1 |
+| « Burning Memory Funk » (funk/phonk) | 5mOT4hAHNb0, 6,1 M | montage OG rapide, coupes sur les temps (137 BPM) |
+| « Kompa » (Rarin) | uIbKh9avmgo, 3,3 M depuis une chaîne de 13 k abonnés | montage OG « memory lane » |
+| « Godzilla » (Eminem ft. Juice WRLD) | 1SiEInrlae0, 3,6 M | montage construction/kills OG, coupes sur les mots |
+| « Never Back Down » (Nick Eh 30) | txwr_JL63fE, 3 M | culture Fortnite |
+Règle tirée de l'étude : **le son ne s'arrête jamais** (moins de 1 s de blanc dans les Shorts du haut).
+Toujours dans l'appli, vérifier qu'il monte encore (veille `data/veille/`).
+
 ### Sons déjà repérés sur les montages Fortnite nostalgie (signaux, pas un classement)
 | Son | Ambiance | Série conseillée |
 |---|---|---|

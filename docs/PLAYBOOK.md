@@ -11,6 +11,9 @@ d'époque**, sans voix ni pseudo, en anglais. Notre avantage sur 90 % des chaîn
 de la capture YouTube recyclée, ce sont des parties authentiques, datées, jamais vues.
 
 ## 1. Les 0,0-1,5 premières secondes (le seul moment où on choisit de rester)
+**Prouvé par l'étude (docs/ETUDE.md) :** les 2 Shorts nostalgie du corpus qui ont raté s'ouvraient sur du noir,
+une image fixe ou du silence. Leurs commentaires étaient pourtant très nostalgiques : le sujet plaisait,
+c'est l'ouverture qui a fait partir les gens. `pc/qc.py` retire 1,5 point pour un début noir, figé ou muet.
 - **Image 0 = déjà du mouvement** : action en cours, pas de menu, de lobby, de noir, de bus immobile.
   `pc/qc.py` signale un début plus calme que le reste.
 - **Texte dès 0 s, 8 mots max**, qui ouvre une boucle (promesse, date, question, défi) :
@@ -25,6 +28,12 @@ de la capture YouTube recyclée, ce sont des parties authentiques, datées, jama
 vers 70-85 % de la durée** (kill final, victoire, révélation) · fin qui boucle.
 - **Durée** : 8-20 s pour un moment unique ; 20-30 s pour un montage ; plus long seulement si ça monte.
   Sur Shorts, un Short revu deux fois vaut mieux qu'un Short long regardé à moitié.
+- **Zéro creux sonore** (le code le plus net de l'étude : moins de 1 s de blanc pour 13 des 18 Shorts du haut, 2 sur 8 au milieu).
+  Sans voix, ce qui porte : son du jeu + bruitages + son de l'appli + **texte mot à mot** (`narration`).
+- **Une phrase = une nouvelle chose à voir** (format « adieu à chaque lieu ») : chaque idée du texte arrive
+  avec un nouveau plan.
+- **Moment fort vers 70-90 %, coupe sèche 1-2 s après** (J-Yjyr6OM4Y : pic à 89 %, fin 2 s après).
+- **Longueur** : 30-45 s seulement si chaque seconde porte (narration continue ou montage sur un son).
 - **Relance du regard toutes les 2-4 s** : coupe, zoom, texte, effet. Le validateur avertit au-delà de 4 s
   sans changement ; `pc/qc.py` repère les images immobiles plus de 2,5 s.
 - **Coupe tout ce qui n'est pas indispensable** : course, loot, construction sans enjeu. Accélérer (`speed`
@@ -38,6 +47,7 @@ vers 70-85 % de la durée** (kill final, victoire, révélation) · fin qui bouc
 | Flash blanc | coupe sur un impact, révélation | `flashes` |
 | Ralenti + image figée | le moment qui mérite d'être regardé | `speed` 0.5, `hold` |
 | Whoosh / hit / ding / riser / tape | transitions, impacts, révélation, montée, retour en arrière | `sfx`, `auto_sfx` |
+| Texte raconté mot à mot (remplace la voix off) | souvenir, adieu, histoire : 2-3 mots/s | `narration` |
 | Sous-titres 1-2 mots, gros | texte raconté, paroles d'époque traduites | `caption_style: "pop"` |
 | Coupes sur le rythme du son | montages : chaque plan change sur un temps | `beat: {bpm, offset, every}` |
 | Bandeau discret | contexte (« Season 3 · Feb 2018 », « Tilted Towers ») | style `label` |

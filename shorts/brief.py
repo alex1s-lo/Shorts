@@ -198,6 +198,12 @@ def check(b: dict, others: list[dict] | None = None) -> tuple[list[str], list[st
             err.append(f"sfx inconnu : {x.get('type')} (choix : {sorted(SFX_TYPES)})")
         elif x.get("at", 0) > total:
             err.append(f"sfx à {x['at']} s après la fin")
+    for n in b.get("narration", []):
+        if not (0 <= n.get("start", -1) < n.get("end", -1) <= total + 0.01):
+            err.append(f"narration hors du Short ou start >= end : « {n.get('text', '')[:30]} »")
+        elif len(n.get("text", "").split()) / (n["end"] - n["start"]) > 3.2:
+            warn.append(f"narration trop rapide (> 3 mots/s) : « {n['text'][:30]} » ; les Shorts qui marchent "
+                        "sont à 2-3 mots/s (docs/ETUDE.md)")
     if b.get("beat") and not b.get("sound_in_app"):
         warn.append("`beat` sans `sound_in_app` : sur quel son le montage est-il calé ?")
     # Relance du regard : un changement (coupe, zoom, texte, tremblement, flash, bruitage) au moins toutes les 4 s
@@ -208,6 +214,8 @@ def check(b: dict, others: list[dict] | None = None) -> tuple[list[str], list[st
     ev += [z["at"] for z in b.get("zooms", [])] + [t_["start"] for t_ in b.get("texts", [])]
     ev += [k["at"] for k in b.get("shakes", [])] + [x["at"] for x in b.get("sfx", [])]
     ev += [f if isinstance(f, (int, float)) else f["at"] for f in b.get("flashes", [])]
+    # le texte mot à mot change en continu pendant une narration
+    ev += [n["start"] + k for n in b.get("narration", []) for k in range(int(n["end"] - n["start"]) + 1)]
     ev = sorted(e for e in ev if 0 <= e <= total)
     gaps = [(a, c) for a, c in zip(ev, ev[1:]) if c - a > 4.0]
     for a, c in gaps:
@@ -252,6 +260,7 @@ def check(b: dict, others: list[dict] | None = None) -> tuple[list[str], list[st
         caps = b.get("captions") if isinstance(b.get("captions"), list) else []
         for where, txt in ([("texte", t.get("text", "")) for t in b.get("texts", [])]
                            + [("sous-titre", c.get("text", "")) for c in caps]
+                           + [("narration", n.get("text", "")) for n in b.get("narration", [])]
                            + [("titre", b.get("title") or ""), ("description", b.get("description") or "")]):
             fr = french_bits(txt)
             if fr:

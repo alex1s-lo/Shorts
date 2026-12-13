@@ -203,6 +203,27 @@ def auto_captions(b: dict, src: Path) -> list[dict]:
     return out
 
 
+def narration_texts(b: dict) -> list[dict]:
+    """Texte raconté mot à mot (remplace une voix off, qu'on n'a pas) : chaque phrase de `narration`
+    {text, start, end} est découpée en groupes de 1-2 mots, gros, au centre, répartis sur [start, end]
+    au prorata de la longueur des mots (lecture naturelle, ~2-3 mots/s comme les Shorts qui marchent)."""
+    out = []
+    for n in b.get("narration") or []:
+        words = n["text"].split()
+        if not words:
+            continue
+        per = int(n.get("words", 2))
+        groups = [" ".join(words[i:i + per]) for i in range(0, len(words), per)]
+        weights = [len(g) + 3 for g in groups]
+        t, span = float(n["start"]), float(n["end"]) - float(n["start"])
+        for g, wgt in zip(groups, weights):
+            d = span * wgt / sum(weights)
+            out.append({"text": g, "pos": n.get("pos", "middle"), "style": n.get("style", "pop"),
+                        "start": round(t, 3), "end": round(t + d, 3)})
+            t += d
+    return out
+
+
 def voiceless(b: dict, src: Path, s: dict) -> Path | None:
     """Son du passage sans les voix (mis en cache). None si Demucs manque : le passage sera muet."""
     from shorts import voice
@@ -297,7 +318,7 @@ def build(b: dict, src: Path, out: Path, draft: bool = False) -> list[str]:
     elif badge:
         post.append(drawtext(badge["text"], "(w-text_w)/2", TOP_Y, 40, "white", 0, 0, total, box=True))
         top_y = TOP_Y + 90
-    texts = list(b["texts"])
+    texts = list(b["texts"]) + narration_texts(b)
     if b.get("captions") == "auto":
         texts += auto_captions(b, src)
     elif isinstance(b.get("captions"), list):

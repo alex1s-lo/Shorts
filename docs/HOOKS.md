@@ -71,6 +71,16 @@ Anglais simple et parlé, comme les comptes US : phrases courtes, pas de tournur
 - Thanos : "The Infinity Gauntlet. One week only."
 - Blitz : "Blitz mode, 2018: 10-minute games."
 
+### structures tirées de l'étude (docs/ETUDE.md ; structures, jamais copiées mot pour mot)
+- **Adieu, un lieu par phrase** (`narration`) : "Goodbye {place}. {souvenir vrai en 4-6 mots}." puis le lieu
+  suivant ; une phrase = un nouveau plan. Ex. "Goodbye Tilted. Every game started here."
+- **Réaction dès 0 s** (le texte est la voix qu'on n'a pas) : "Wait. Is that {item}?" / "Last player. 1 HP."
+- **Promesse dans le titre, clip brut** : titre "{the most …} Fortnite clip from {year}", aucun texte à
+  l'écran, le clip tient la promesse (sinon ne pas le faire).
+- **Situation où l'on se reconnaît** : "When you {chose que tout le monde faisait en 2018}."
+- **Boucle par la phrase** : la dernière phrase s'arrête net et se raccorde au hook du début
+  ("...and that's why" → "{hook}").
+
 ## Questions de fin (`end_question`, dernières 2-3 s)
 - "Did you play this season?" · "Where were you for the rocket?" · "Favorite drop spot?"
 - "What skin were you using back then?" · "Did you ever get the gauntlet?" · "When was your first win?"

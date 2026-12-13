@@ -28,6 +28,14 @@ manuelle traduite par toi). **Ordre : chronologique**, la plus vieille vidéo `a
 
 Entrée : un id vidéo à l'état `analyzed` (sinon le premier de `python -m shorts.queue` à cet état : la file est triée du plus vieux au plus récent).
 
+## Leçons de l'étude des 48 Shorts (docs/ETUDE.md, 13/12/2026)
+- **Jamais de noir, d'image fixe ou de silence au début** : c'est ce qui a tué les Shorts nostalgie ratés du corpus.
+- **Zéro creux** : pas 1 s sans son ni changement. Sans voix, on raconte avec `narration` (texte mot à mot, 2-3 mots/s).
+- **Une phrase = un nouveau plan** (adieu à chaque lieu, compilation complète) ; moment fort à 70-90 %, fin sèche 1-2 s après.
+- Montage OG sur un son tendance, coupes sur les temps (`beat`) : le format nostalgie qui marche pour les petites chaînes.
+- Clip exceptionnel : brut, sans texte qui gêne, le titre porte la promesse et le clip la tient.
+- Question de souvenir à la fin (les commentaires de souvenirs = le moteur).
+
 ## Leçons déjà apprises (13/12/2026, premiers rendus jugés « pas à la hauteur » par l'utilisateur)
 - **Image du jeu grande** : `game_crop` ≈ `{"x": 0.2, "w": 0.6}` (le perso est au centre en vue 3e personne) ;
   une bande de jeu fine au milieu d'un fond flou fait amateur.
