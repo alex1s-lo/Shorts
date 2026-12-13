@@ -50,6 +50,12 @@ def probe(video: Path) -> tuple[int, int, float]:
     return int(out[0]), int(out[1]), min(60.0, float(num) / float(den or 1))
 
 
+def has_audio(video: Path) -> bool:
+    out = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "a", "-show_entries", "stream=index",
+                          "-of", "csv=p=0", str(video)], capture_output=True, text=True)
+    return bool(out.stdout.strip())
+
+
 def loudness(video: Path, step: float = 1.0, rate: int = 8000) -> list[float]:
     """Volume en dB RMS par tranche de `step` secondes (-90 = silence)."""
     r = subprocess.run(["ffmpeg", "-v", "error", "-i", str(video), "-vn", "-ac", "1", "-ar", str(rate),

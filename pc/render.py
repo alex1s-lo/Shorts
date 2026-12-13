@@ -136,11 +136,16 @@ def build(b: dict, src: Path, out: Path, draft: bool = False) -> list[str]:
     for s in segs:
         args += ["-ss", f"{s['start']:.3f}", "-t", f"{s['end'] - s['start']:.3f}", "-i", str(src)]
     f = ""
+    audio = media.has_audio(src)
     for i, s in enumerate(segs):
         hold = f",tpad=stop_mode=clone:stop_duration={s['hold']}" if s["hold"] else ""
         apad = f",apad=pad_dur={s['hold']}" if s["hold"] else ""
-        f += (f"[{i}:v]setpts=(PTS-STARTPTS)/{s['speed']},fps={fps},setsar=1{hold}[sv{i}];"
-              f"[{i}:a]asetpts=PTS-STARTPTS,aresample=48000,{atempo(s['speed'])}{apad}[sa{i}];")
+        f += f"[{i}:v]setpts=(PTS-STARTPTS)/{s['speed']},fps={fps},setsar=1{hold}[sv{i}];"
+        if audio:
+            f += f"[{i}:a]asetpts=PTS-STARTPTS,aresample=48000,{atempo(s['speed'])}{apad}[sa{i}];"
+        else:  # vidéo sans son : silence de la bonne durée
+            d = (s["end"] - s["start"]) / s["speed"] + s["hold"]
+            f += f"anullsrc=r=48000:cl=stereo,atrim=duration={d:.3f}[sa{i}];"
     f += "".join(f"[sv{i}][sa{i}]" for i in range(len(segs))) + f"concat=n={len(segs)}:v=1:a=1[v0][a0];"
 
     c = {"x": 0, "y": 0, "w": 1, "h": 1, **b["game_crop"]}

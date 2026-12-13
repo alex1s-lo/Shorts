@@ -127,6 +127,16 @@ class TestRender(unittest.TestCase):
                       "badge": {"text": "Saison 4", "vhs_date": "MAI. 14 2018"},
                       "captions": [{"text": "mot mot mot", "start": 1, "end": 2}]})
 
+    def test_source_without_audio(self):
+        from shorts.config import SOURCES
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "testsrc2=size=640x360:rate=30:d=12",
+                        "-c:v", "libx264", "-preset", "ultrafast", str(SOURCES / "MUTE.mp4")], check=True)
+        import render
+        p = TMP / "MUTE_01.json"
+        p.write_text(json.dumps({"id": "MUTE", "source": "MUTE.mp4", "series": "moment", "title": "muet",
+                                 "segments": [{"start": 1, "end": 5, "hold": 1}], "hook": {"text": "sans son"}}))
+        self.assertTrue(render.render(p, draft=True).exists())
+
     def test_voiceover(self):
         from shorts.config import VOICE
         VOICE.mkdir(parents=True, exist_ok=True)
