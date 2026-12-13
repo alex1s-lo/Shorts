@@ -32,6 +32,22 @@ class TestQueue(unittest.TestCase):
             queue.set_state("abc", "nimporte", path=q)
 
 
+class TestChrono(unittest.TestCase):
+    def test_oldest_first(self):
+        from unittest import mock
+        with tempfile.TemporaryDirectory() as d:
+            q = Path(d) / "q.json"
+            queue.add("recent", path=q)
+            cat = [{"id": "recent", "upload_date": "2019-08-01"},
+                   {"id": "old", "upload_date": "2018-01-05"},
+                   {"id": "older", "upload_date": "2017-12-20"},
+                   {"id": "mid", "upload_date": "2018-06-30"}]
+            with mock.patch.object(catalog, "load", return_value=cat):
+                added = queue.chrono(2, path=q)
+            self.assertEqual(added, ["older", "old"])
+            self.assertEqual([i["id"] for i in queue.load(q)], ["older", "old", "recent"])
+
+
 class TestCatalog(unittest.TestCase):
     def test_merge_keeps_known_values(self):
         m = catalog.merge([{"id": "a", "title": "T", "views": 5}], [{"id": "a", "title": None, "upload_date": "2018-05-01"}])

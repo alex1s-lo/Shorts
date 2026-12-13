@@ -27,6 +27,10 @@ Chaque semaine : skill **veille-tendances**.
 - `docs/TITRES.md`, `docs/MUSIQUE.md`, `docs/TENDANCES.md`, `docs/CALENDRIER.md` (`python -m shorts.anniversaires`)
 
 ## Règles
+- **Ordre chronologique (choix de l'utilisateur)** : les Shorts se font des plus vieilles vidéos aux plus
+  récentes. `python -m shorts.queue chrono N` ajoute les N plus vieilles du catalogue et trie la file ;
+  download/analyze traitent la file dans cet ordre (`--limit`, 5 par défaut). Les compilations 2019 attendent leur tour.
+- Téléchargement : l'utilisateur a accepté `--cookies-from` (option A) le 13/12/2026.
 - Vérifier chaque brief : `python -m shorts.brief check`. Tests : `python -m unittest discover tests`.
 - Ne jamais publier ni rien envoyer à une plateforme sans l'accord explicite de l'utilisateur.
 - Jamais de faux engagement (bots, achats, faux comptes). Pas de musique sous droits. Pas d'infos perso à l'écran.
