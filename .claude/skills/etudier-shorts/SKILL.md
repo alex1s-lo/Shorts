@@ -15,8 +15,18 @@ Pour chaque Short `study/<id>/` :
 - `debut.jpg` : les 3 premières secondes, une image toutes les 0,25 s (13 images) ;
 - `plans.jpg` : une image par plan (chaque coupe), dans l'ordre = le montage ;
 - `fin.jpg` : les 3 dernières secondes ; `apercu.jpg` : 12 images réparties ;
+- `son.png` : **le son dessiné** (Demucs sépare les pistes). Bandes de haut en bas : son total (gris),
+  voix (bleu), musique + son du jeu (vert), batterie + basse = le rythme (orange). Traits rouges = coupes
+  du montage, pointillés gris = temps de la musique, traits jaunes en bas = mots prononcés, graduation
+  = 1 s (plus longue toutes les 5 s). 40 px = 1 s.
 - `meta.json` (vues, vues/jour, abonnés, durée, nb de plans, durée moyenne d'un plan, part de parole,
-  son/musique, profil sonore), `transcription.txt`, `commentaires.txt` (les plus aimés).
+  son/musique) et les mesures du son : `bpm`, `cuts_on_beat_ratio` (part des coupes à moins de 90 ms
+  d'un temps), `beat_from_start` (rythme dès la 1re seconde ?), `voice_ratio` / `voice_first_s`,
+  `voice_is_probably_singing` (paroles de chanson plutôt que voix off), `voice_vs_music_db`,
+  `audio_hits_s` (les 5 plus gros impacts : drop, explosion, bruitage), `dead_air_seconds` (blancs),
+  `sound_in_first_0_5s_db` (le son démarre-t-il fort ?), `loop_level_gap_db` (fin et début au même
+  niveau = boucle sonore), `words_per_second`. Plus `transcription.txt` (voix off **ou paroles de la
+  chanson** : sert à reconnaître le son) et `commentaires.txt` (les plus aimés).
 Le haut du classement (≥ 100 k vues) **et** quelques Shorts moyens (10-50 k) : comparer les deux.
 
 ## 1. Regarder chaque Short (tous, pas un échantillon)
@@ -26,8 +36,13 @@ Ouvrir **toutes** les images de chaque Short et lire ses fichiers. Écrire `stud
 - **Hook** : visuel / texte / voix ; type (date, question, défi, chiffre, POV, « only OGs… », émotion).
 - **Montage** : nombre de plans, durée moyenne, où est le moment fort (en s), transitions, zooms,
   ralentis, effets (et s'ils servent ou décorent), plein écran ou fond flou, place de l'image du jeu.
-- **Son** : musique (laquelle ? `track`/description), son du jeu, voix (part de parole), synchro des
-  coupes sur la musique (comparer les plans au profil sonore).
+- **Son** (lire `son.png` + mesures, autant que les images) :
+  - quelle musique ? (`track`, description, paroles dans la transcription) ; son tendance ou son du jeu ?
+  - voix off ou pas ? humaine ou synthèse ? texte lu = texte à l'écran ? à quelle vitesse (mots/s) ?
+  - la musique démarre-t-elle à 0 s ? le son du jeu est-il gardé dessous, à quel niveau ?
+  - **le montage suit-il la musique ?** (coupes rouges sur les pointillés, `cuts_on_beat_ratio`) ;
+    le moment fort (kill, victoire) tombe-t-il sur un impact / le drop (`audio_hits_s`) ?
+  - blancs, chute d'énergie, bruitages ajoutés (whoosh, ding) ; la fin du son reboucle-t-elle ?
 - **Fin** : boucle vers le début ? question ? coupure sèche ? écran de victoire ?
 - **Commentaires** : de quoi parlent les plus aimés (souvenir perso, débat de saison, blague, correction) ?
   → c'est ce qui fait réagir, donc ce que l'algorithme récompense.
@@ -36,7 +51,8 @@ Ouvrir **toutes** les images de chaque Short et lire ses fichiers. Écrire `stud
 ## 2. Comparer et compter
 - Normaliser : vues/jour et vues/abonné (un petit compte à 300 k vaut plus qu'un gros à 2 M).
 - Pour chaque motif (ex. « plein écran », « texte en haut, blanc contour noir », « plan < 1,5 s »,
-  « musique sentimentale », « fin en boucle »), compter combien de Shorts du haut **et** du milieu l'ont.
+  « musique sentimentale », « fin en boucle », « coupes sur le temps », « drop = moment fort »,
+  « voix off », « son du jeu gardé »), compter combien de Shorts du haut **et** du milieu l'ont.
   Un code = fréquent en haut **et** plus rare au milieu. Sinon c'est juste la norme du format.
 
 ## 3. Écrire `docs/ETUDE.md`

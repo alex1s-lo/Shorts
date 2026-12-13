@@ -22,7 +22,7 @@ from datetime import date
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from shorts import media, transcribe  # noqa: E402
+from shorts import audio, media, transcribe  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 STUDY = ROOT / "study"
@@ -125,6 +125,14 @@ def study_one(info: dict, video: Path) -> dict:
         meta["words_in_first_3s"] = " ".join(w["w"] for w in ws if w["start"] < 3)
         meta["speech_seconds"] = round(sum(w["end"] - w["start"] for w in ws), 1)
         meta["speech_ratio"] = round(meta["speech_seconds"] / max(dur, 1), 2)
+    # « Écouter » : voix / musique / batterie séparées, tempo, coupes sur le temps, drops, blancs, boucle.
+    # Rien du son n'est gardé : seulement ces mesures et l'image son.png.
+    try:
+        am, data = audio.analyze(video, cuts, ws)
+        meta.update(am)
+        audio.picture(data, d / "son.png")
+    except Exception as e:  # noqa: BLE001
+        print("  analyse du son impossible :", e)
     (d / "meta.json").write_text(json.dumps(meta, indent=1, ensure_ascii=False) + "\n", "utf-8")
     return meta
 
@@ -134,11 +142,13 @@ def write_index() -> None:
     metas.sort(key=lambda m: -(m.get("views") or 0))
     (STUDY / "index.json").write_text(json.dumps(metas, indent=1, ensure_ascii=False) + "\n", "utf-8")
     lines = ["# Shorts étudiés (données brutes)", "", "Généré par `pc/study.py`. Les leçons sont dans docs/ETUDE.md.",
-             "", "| Vues | Vues/jour | Durée | Coupes/10 s | Titre | Chaîne |", "|---|---|---|---|---|---|"]
+             "", "| Vues | Vues/jour | Durée | Coupes/10 s | BPM | Coupes sur le temps | Voix | Titre | Chaîne |",
+             "|---|---|---|---|---|---|---|---|---|"]
     for m in metas:
         t = (m.get("title") or "").replace("|", "/")
         lines.append(f'| {m.get("views", 0):,} | {m.get("views_per_day") or "?"} | {m["duration"]} s '
-                     f'| {m["cuts_per_10s"]} | [{t}]({m["url"]}) `{m["id"]}` | {m.get("channel") or ""} |')
+                     f'| {m["cuts_per_10s"]} | {m.get("bpm") or "-"} | {m.get("cuts_on_beat_ratio", "-")} '
+                     f'| {m.get("voice_ratio", "-")} | [{t}]({m["url"]}) `{m["id"]}` | {m.get("channel") or ""} |')
     from collections import Counter
     sounds = Counter(x for x in (sound_of(m) for m in metas) if x)
     views = Counter()

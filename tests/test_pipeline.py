@@ -231,5 +231,18 @@ class TestRender(unittest.TestCase):
         self._render({"voiceover": {"file": "vo.m4a", "at": 0.5}, "x": 1, "y": 2})
 
 
+class TestAudio(unittest.TestCase):
+    def test_tempo_and_cuts_on_beat(self):
+        import numpy as np
+        from shorts import audio
+        env = np.zeros(int(audio.FPS * 12))
+        for k in range(24):  # une attaque toutes les 0,5 s = 120 BPM
+            env[int(round(k * 0.5 * audio.FPS))] = 1.0
+        bpm, beats = audio.tempo_beats(env)
+        self.assertAlmostEqual(bpm, 120, delta=2)
+        self.assertTrue(all(min(abs(c - b) for b in beats) < 0.05 for c in (1.0, 2.0, 5.5)))
+        self.assertEqual(audio.tempo_beats(np.zeros(1000)), (None, []))
+
+
 if __name__ == "__main__":
     unittest.main()
