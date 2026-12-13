@@ -47,6 +47,8 @@ sont sur la **timeline du Short** (0 = première image du Short).
 | `hook` | `text`, `until` (s, défaut 3) | Raccourci : texte en haut dès 0 s |
 | `texts` | `text`, `start`, `end`, `pos` (`top`/`middle`/`bottom`), `style` (`hook`/`plain`/`question`/`caption`/`big`), `scale` | Textes à l'écran |
 | `zooms` | `at`, `dur` (0,8), `scale` (1,15) | Punch-in sur un moment |
+| `voice` | `"remove"` (défaut) ou `"keep"` | Retire les voix (la sienne, ses potes) du son du jeu avec Demucs. Sans Demucs : passage muet |
+| `hide` | liste de `{x,y,w,h}` (fractions de l'image source) | Zones floutées. Défaut : coin haut gauche (pseudo). Ajouter le fil d'éliminations si un pseudo y est lisible |
 | `lang` | `"en"` (défaut) | Langue de ce qui est publié : anglais. Le validateur bloque le français à l'écran |
 | `captions` | `"auto"` (faster-whisper) ou liste de `{text,start,end}` | Sous-titres sous le jeu |
 | `end_question` | texte, ou `{text, dur}` | Question jaune sur les dernières secondes (appel aux commentaires) |

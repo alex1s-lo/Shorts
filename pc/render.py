@@ -131,6 +131,24 @@ def auto_captions(b: dict, src: Path) -> list[dict]:
     return out
 
 
+def voiceless(b: dict, src: Path, s: dict) -> Path | None:
+    """Son du passage sans les voix (mis en cache). None si Demucs manque : le passage sera muet."""
+    from shorts import voice
+    from shorts.config import WORK
+    out = WORK / "cache" / f"novoice_{b['id']}_{s['start']:.2f}_{s['end']:.2f}.wav"
+    if out.exists():
+        return out
+    if not voice.available():
+        print("  ! Demucs absent (pip install demucs soundfile) : son du jeu COUPÉ pour ne pas entendre ta voix")
+        return None
+    print(f"  … retrait des voix {s['start']:.1f}-{s['end']:.1f} s")
+    try:
+        return voice.remove(src, s["start"], s["end"] - s["start"], out)
+    except Exception as e:  # modèle non téléchargeable, etc. : on coupe le son plutôt que d'entendre la voix
+        print(f"  ! retrait des voix impossible ({e.__class__.__name__}: {str(e)[:80]}) : son du jeu COUPÉ")
+        return None
+
+
 def build(b: dict, src: Path, out: Path, draft: bool = False) -> list[str]:
     sw, sh, fps = media.probe(src)
     segs, total = b["segments"], b["_total"]
@@ -139,20 +157,38 @@ def build(b: dict, src: Path, out: Path, draft: bool = False) -> list[str]:
         args += ["-ss", f"{s['start']:.3f}", "-t", f"{s['end'] - s['start']:.3f}", "-i", str(src)]
     f = ""
     audio = media.has_audio(src)
+    clean: list[Path | None] = []
+    if audio and b.get("voice", "remove") == "remove":
+        clean = [voiceless(b, src, s) for s in segs]
+        for c in clean:
+            if c:
+                args += ["-i", str(c)]
     for i, s in enumerate(segs):
         hold = f",tpad=stop_mode=clone:stop_duration={s['hold']}" if s["hold"] else ""
         apad = f",apad=pad_dur={s['hold']}" if s["hold"] else ""
         f += f"[{i}:v]setpts=(PTS-STARTPTS)/{s['speed']},fps={fps},setsar=1{hold}[sv{i}];"
-        if audio:
+        if audio and clean and clean[i]:  # son du jeu sans les voix
+            j = len(segs) + sum(1 for c in clean[:i] if c)
+            f += f"[{j}:a]asetpts=PTS-STARTPTS,aresample=48000,{atempo(s['speed'])}{apad}[sa{i}];"
+        elif audio and not clean:
             f += f"[{i}:a]asetpts=PTS-STARTPTS,aresample=48000,{atempo(s['speed'])}{apad}[sa{i}];"
         else:  # vidéo sans son : silence de la bonne durée
             d = (s["end"] - s["start"]) / s["speed"] + s["hold"]
             f += f"anullsrc=r=48000:cl=stereo,atrim=duration={d:.3f}[sa{i}];"
     f += "".join(f"[sv{i}][sa{i}]" for i in range(len(segs))) + f"concat=n={len(segs)}:v=1:a=1[v0][a0];"
+    # Pseudo : flou fort sur les zones `hide` (coin haut gauche par défaut), avant tout recadrage
+    vin = "[v0]"
+    for n, h in enumerate(b.get("hide", [])):
+        hw, hh = max(2, int(sw * h["w"]) // 2 * 2), max(2, int(sh * h["h"]) // 2 * 2)
+        hx, hy = min(int(sw * h["x"]), sw - hw), min(int(sh * h["y"]), sh - hh)
+        f += (f"{vin}split[hz{n}a][hz{n}b];[hz{n}b]crop={hw}:{hh}:{hx}:{hy},"
+              f"scale={max(2, hw // 24 * 2)}:{max(2, hh // 24 * 2)},scale={hw}:{hh}:flags=bilinear[hz{n}c];"
+              f"[hz{n}a][hz{n}c]overlay={hx}:{hy}[vh{n}];")
+        vin = f"[vh{n}]"
 
     c = {"x": 0, "y": 0, "w": 1, "h": 1, **b["game_crop"]}
     cw, ch = int(sw * c["w"]) // 2 * 2, int(sh * c["h"]) // 2 * 2
-    f += f"[v0]crop={cw}:{ch}:{int(sw * c['x'])}:{int(sh * c['y'])}[vc];"
+    f += f"{vin}crop={cw}:{ch}:{int(sw * c['x'])}:{int(sh * c['y'])}[vc];"
     zp = f"zoompan=z='{zoom_expr(b['zooms'])}':d=1:x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2':fps={fps}"
     middle_y = 1150
     if b["layout"] == "fill":
@@ -191,7 +227,7 @@ def build(b: dict, src: Path, out: Path, draft: bool = False) -> list[str]:
         post.append(f"scale={W // 2}:{H // 2}")
     f += "[v1]" + (",".join(post) if post else "null") + "[vout];"
     # --- Son : jeu (+ voix off, le jeu baisse) (+ musique de fond, sous tout le reste) ---
-    layers, k = ["[a0]"], len(segs)
+    layers, k = ["[a0]"], len(segs) + sum(1 for c in clean if c)
     vo = b.get("voiceover")
     if vo and vo.get("file"):
         vfile = Path(vo["file"]) if Path(vo["file"]).is_absolute() else VOICE / vo["file"]

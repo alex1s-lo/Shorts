@@ -31,6 +31,9 @@ Chaque semaine : skill **veille-tendances**.
   récentes. `python -m shorts.queue chrono N` ajoute les N plus vieilles du catalogue et trie la file ;
   download/analyze traitent la file dans cet ordre (`--limit`, 5 par défaut). Les compilations 2019 attendent leur tour.
 - Téléchargement : l'utilisateur a accepté `--cookies-from` (option A) le 13/12/2026.
+- **Jamais la voix de l'utilisateur (ni de ses potes), jamais son pseudo** (choix du 13/12/2026) : le rendu
+  retire les voix (`voice: "remove"`, Demucs) et floute le coin haut gauche (`hide`). Pas de voix off de lui.
+  Ses paroles d'époque peuvent servir de texte à l'écran (traduites), jamais de son.
 - Vérifier chaque brief : `python -m shorts.brief check`. Tests : `python -m unittest discover tests`.
 - Ne jamais publier ni rien envoyer à une plateforme sans l'accord explicite de l'utilisateur.
 - Jamais de faux engagement (bots, achats, faux comptes). Pas de musique sous droits. Pas d'infos perso à l'écran.

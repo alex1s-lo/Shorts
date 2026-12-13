@@ -31,6 +31,10 @@ def load(path: Path) -> dict:
     return normalize(b)
 
 
+# Pseudo en haut à gauche (liste d'escouade / nom du joueur dans le HUD de 2018-2019).
+DEFAULT_HIDE = [{"x": 0.0, "y": 0.0, "w": 0.26, "h": 0.14}]
+
+
 def normalize(b: dict) -> dict:
     """Valeurs par défaut + raccourcis (hook, end_question) convertis en `texts`."""
     b = dict(b)
@@ -38,6 +42,9 @@ def normalize(b: dict) -> dict:
     b.setdefault("look", "clean")
     b.setdefault("zooms", [])
     b.setdefault("game_crop", {})
+    # Choix de l'utilisateur (13/12/2026) : jamais sa voix, jamais son pseudo.
+    b.setdefault("voice", "remove")          # remove : voix retirées du son du jeu ; keep : son brut
+    b.setdefault("hide", [dict(h) for h in DEFAULT_HIDE])  # zones floutées (fractions de l'image source)
     b["segments"] = [{"speed": 1.0, "hold": 0.0, **s} for s in b.get("segments", [])]
     texts = [dict(t) for t in b.get("texts", [])]
     if b.get("hook", {}).get("text"):
@@ -160,6 +167,13 @@ def check(b: dict, others: list[dict] | None = None) -> tuple[list[str], list[st
         err.append("musique + plus de 60 s : un Short de plus d'une minute avec une réclamation Content ID est bloqué")
     if mu.get("file") and not mu.get("source"):
         warn.append("musique sans `source` : noter d'où elle vient (ex. « Bibliothèque audio YouTube, licence libre »)")
+    if b.get("voice") != "remove":
+        warn.append("voice: keep : ta voix sera audible (tu as demandé qu'on ne l'entende jamais)")
+    for h in b.get("hide", []):
+        if not all(0 <= h.get(k, -1) <= 1 for k in ("x", "y", "w", "h")):
+            err.append(f"zone `hide` invalide : {h} (x, y, w, h entre 0 et 1)")
+    if not any(h.get("x", 1) <= 0.02 and h.get("y", 1) <= 0.02 for h in b.get("hide", [])):
+        warn.append("le coin haut gauche (pseudo) n'est plus flouté : vérifier qu'aucun pseudo n'est lisible")
     if b.get("lang", "en") == "en":
         caps = b.get("captions") if isinstance(b.get("captions"), list) else []
         for where, txt in ([("texte", t.get("text", "")) for t in b.get("texts", [])]
