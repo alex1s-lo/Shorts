@@ -62,8 +62,12 @@ def search(q: str, n: int, cookies: str | None, recent: bool | str = False) -> l
     if r.returncode:
         print("  recherche échouée :", q, r.stderr.strip()[-200:])
         return []
-    return [e for e in json.loads(r.stdout).get("entries", [])
-            if e.get("id") and (e.get("duration") or 999) <= 180]
+    entries = json.loads(r.stdout).get("entries") or []
+    # durée inconnue (fréquent pour les Shorts de la page de résultats) : gardée, filtrée plus tard sur les détails
+    out = [e for e in entries if e.get("id") and (e.get("duration") is None or e["duration"] <= 180)]
+    if not out:
+        print(f"  recherche vide : « {q} » ({len(entries)} résultats bruts, cookies={'oui' if cookies else 'non'})")
+    return out
 
 
 def fetch(vid: str, workdir: Path, cookies: str | None, url: str | None = None) -> tuple[dict, Path] | None:

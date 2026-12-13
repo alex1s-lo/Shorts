@@ -201,7 +201,13 @@ def channel_shorts(channel_url: str, n: int, cookies: str | None) -> list[dict]:
     r = study.ytdlp(["--flat-playlist", "-J", "--playlist-end", str(n), channel_url.rstrip("/") + "/shorts"], cookies)
     if r.returncode:
         return []
-    return [e for e in json.loads(r.stdout).get("entries") or [] if e.get("id") and e.get("view_count") is not None]
+    entries = [e for e in json.loads(r.stdout).get("entries") or [] if e.get("id")]
+    if entries and all(e.get("view_count") is None for e in entries):
+        # l'onglet Shorts ne donne plus les vues en liste : les lire Short par Short (plus lent, mais fiable)
+        for e in entries:
+            d = details(e.get("url") or f"https://www.youtube.com/shorts/{e['id']}", cookies)
+            e["view_count"] = (d or {}).get("views")
+    return [e for e in entries if e.get("view_count") is not None]
 
 
 def channel_outliers(entries: list[dict], recent: int = 20, factor: float = 3.0, min_views: int = 20_000) -> list[dict]:
@@ -278,6 +284,27 @@ def report(items: list[dict], feed: list[dict], hot: list[dict], today: date | N
 
 
 # ---------- Tout ----------
+def diag(ck: str | None) -> None:
+    """Montre étape par étape ce que renvoient la recherche et une chaîne, avec et sans cookies."""
+    for cookies in ([ck, None] if ck else [None]):
+        print(f"=== cookies : {cookies or 'aucun'}")
+        for recent in (False, "week", True):
+            r = study.search("fortnite og nostalgia", 20, cookies, recent)
+            print(f"recherche recent={recent!r} : {len(r)} vidéos ; 1re : "
+                  f"{ {k: r[0].get(k) for k in ('id', 'title', 'duration', 'view_count', 'url', 'channel_url')} if r else '-'}")
+        ch = "https://www.youtube.com/@KobesShorts"
+        raw = study.ytdlp(["--flat-playlist", "-J", "--playlist-end", "8", ch + "/shorts"], cookies)
+        print(f"chaîne brute : code {raw.returncode} ; erreur : {raw.stderr.strip()[-200:]}")
+        if raw.returncode == 0:
+            es = json.loads(raw.stdout).get("entries") or []
+            print(f"  {len(es)} entrées ; clés de la 1re : {sorted(es[0].keys()) if es else '-'}")
+            print(f"  view_count des 3 premières : {[e.get('view_count') for e in es[:3]]}")
+        cs = channel_shorts(ch, 8, cookies)
+        print(f"channel_shorts : {len(cs)} Shorts avec vues ; outliers : {len(channel_outliers(cs))}")
+        d = details("https://www.youtube.com/shorts/jwDKcsbkyiw", cookies)
+        print(f"details d'un Short connu : {d and {k: d.get(k) for k in ('views', 'age_days', 'channel_url')}}")
+
+
 def main() -> None:
     p = argparse.ArgumentParser()
     p.add_argument("--feed", type=int, default=60, help="nombre de Shorts à swiper dans le fil")
@@ -292,7 +319,12 @@ def main() -> None:
     p.add_argument("--cookies-from", help="pour yt-dlp seulement (accord de l'utilisateur), jamais le navigateur")
     p.add_argument("--intensif", action="store_true",
                    help="phase d'apprentissage : 4 bulles x 100 Shorts, plus de TikTok et de récents, 40 pépites")
+    p.add_argument("--diag", action="store_true",
+                   help="diagnostic : 1 recherche + 1 chaîne, affiche ce que yt-dlp renvoie (pour réparer la veille)")
     a = p.parse_args()
+    if a.diag:
+        diag(a.cookies_from)
+        return
     if a.intensif:
         a.feed, a.study, a.days = max(a.feed, 100), max(a.study, 40), max(a.days, 30)
     ck = a.cookies_from
