@@ -1,0 +1,28 @@
+# Idées de Shorts pour tes vidéos prioritaires
+
+Pistes écrites **avant d'avoir vu les images** (d'après les titres et les dates connues). L'agent les
+confirme ou les jette après `pc/analyze.py`. Ordre = file `queue.json`.
+
+| Vidéo | Série | Pistes | Ce qu'il faut trouver dans les images |
+|---|---|---|---|
+| `fHtYf1vLm8M` La fusée | souvenir / disparu | **Le Short n°1 à sortir.** « 30 juin 2018, 19 h 30. Tout le monde a arrêté de jouer. » VHS, ralenti sur le décollage, image figée sur la faille dans le ciel. Voix off idéale : « J'étais au premier rang. » | Le compte à rebours, le décollage, la faille. Vidéo courte (1:44) : presque tout est utilisable. |
+| `ioLPLYnNDtY` Thanos | disparu | « Mai 2018. Thanos était dans Fortnite. » Un moment où tu es Thanos (saut, rayon). | Le gant, la transformation, un kill en Thanos. |
+| `WyV80uY07pE` 19 kills Thanos | moment / disparu | « 19 kills en mode Thanos. Une semaine seulement. » Ou 2 Shorts : le combat contre Thanos, le top 1. | Le compteur de kills, le moment où le gant change de main. |
+| `nWXC_cg8HDc` Premier top 1 solo | premier | « Mon tout premier top 1 solo. » Les 15 dernières secondes + l'écran de victoire, voix off. | Le dernier duel et l'écran « #1 Victoire royale ». |
+| `IVXgomgTKuk` 50e top 1 | premier | « Mon 50e top 1. 11 kills. » | L'écran de victoire, le kill le plus propre. |
+| `7-RH1XwBED0` Blitz | disparu / devine | « Le mode Blitz : des parties de 10 minutes. » Ou un « devine » : la tempête rapide est un indice. | La tempête qui se referme vite, le loot abondant. |
+| `iyXOfGTe7Zs` Jouer avec un ennemi | moment | « J'ai joué avec un ennemi. Mauvaise idée ? » Histoire en 3 temps : rencontre, alliance, fin. | La rencontre (émote ?) et comment ça finit. |
+| `xQbjbPcs81A` Le plus long duel | moment | « Le plus long duel de ma vie : 7 minutes. » En accéléré (`speed` 4) puis la fin en vitesse normale. | Le début du duel, la construction folle, l'issue. |
+| `cAasi_4mexM` Duo non prévu | moment / premier | « Top 1 avec un inconnu. » | Le coéquipier, le moment d'entraide. |
+| `w-waLyEUujc` Un de mes plus beaux top 1 | moment | La plus vue de tes anciennes vidéos : chercher pourquoi (titre, moment). | Le meilleur moment de la fin de partie. |
+| `qB3gevNcbZ4` / `Q-xbWe5uB00` | moment / devine | Bons candidats pour « Devine la saison » si le décor est typé (météorite, cratère…). | Indices visuels de saison. |
+
+## Les 5 compilations récentes déjà téléchargées
+`4K9v_O3urV4`, `5fnQOU8Jl_A`, `JHAgWr9ZGok`, `OJ3QGuCbgl4`, `rnb4ASRMv3I` : à analyser en premier (déjà sur le
+PC). Si elles sont récentes, elles servent pour la série `moment` (format témoin) ou un futur
+« avant / maintenant » à côté d'un clip de 2018.
+
+## Une série en plus, si la fusée marche
+Les grands événements en direct : fusée (juin 2018), cube Kevin (oct. 2018), Marshmello (févr. 2019),
+volcan (mai 2019), monstre contre robot (juil. 2019), « The End » (oct. 2019). Chercher dans le catalogue
+les vidéos datées de ces jours-là (`shorts.seasons.events_near`).

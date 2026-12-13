@@ -17,7 +17,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from shorts import brief as briefs, media, queue, transcribe  # noqa: E402
-from shorts.config import BRIEFS, RENDERS, SOURCES  # noqa: E402
+from shorts.config import BRIEFS, RENDERS, SOURCES, VOICE  # noqa: E402
 
 W, H = 1080, 1920
 # Zones sûres (TikTok / Reels / Shorts) : rien d'important au-dessus de 210 px ni sous 1600 px,
@@ -165,7 +165,22 @@ def build(b: dict, src: Path, out: Path, draft: bool = False) -> list[str]:
     if draft:
         post.append(f"scale={W // 2}:{H // 2}")
     f += "[v1]" + (",".join(post) if post else "null") + "[vout];"
-    f += (f"[a0]loudnorm=I=-14:TP=-1.5:LRA=11,afade=t=in:d=0.05,"
+    vo = b.get("voiceover")
+    if vo and vo.get("file"):
+        vfile = Path(vo["file"]) if Path(vo["file"]).is_absolute() else VOICE / vo["file"]
+        if not vfile.exists():
+            raise SystemExit(f"Voix off introuvable : {vfile}")
+        k = len(segs)
+        args += ["-i", str(vfile)]
+        at, duck = vo.get("at", 0), vo.get("duck", 0.3)
+        vdur = media.duration(vfile)
+        f += (f"[a0]volume='if(between(t,{at},{at + vdur:.2f}),{duck},1)':eval=frame[game];"
+              f"[{k}:a]aresample=48000,adelay={int(at * 1000)}:all=1,volume={vo.get('gain', 1.6)}[voice];"
+              f"[game][voice]amix=inputs=2:duration=first:normalize=0[amixed];")
+        a_in = "[amixed]"
+    else:
+        a_in = "[a0]"
+    f += (f"{a_in}loudnorm=I=-14:TP=-1.5:LRA=11,afade=t=in:d=0.05,"
           f"afade=t=out:st={max(0, total - 0.4):.2f}:d=0.4[aout]")
     enc = ["-preset", "ultrafast", "-crf", "28"] if draft else ["-preset", "medium", "-crf", "19"]
     return args + ["-filter_complex", f, "-map", "[vout]", "-map", "[aout]", "-c:v", "libx264", *enc,

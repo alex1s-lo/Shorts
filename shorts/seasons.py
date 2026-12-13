@@ -96,3 +96,22 @@ def label(d: date) -> str:
     else:
         short = f"Ch.{code[1]} Saison {code[3:]}"
     return f"{short} · {when}"
+
+
+# Grands moments partagés par tous les joueurs : excellents hooks (« Tu y étais ? »).
+# (date, nom, vérifié ?) — vérifié = recoupé par plusieurs sources presse en déc. 2026.
+EVENTS: list[tuple[date, str, bool]] = [
+    (date(2018, 3, 19), "mode Blitz (première version)", True),
+    (date(2018, 5, 8), "mode Thanos / gant de l'infini (8-15 mai 2018)", True),
+    (date(2018, 6, 30), "lancement de la fusée « Blast Off » (19h30 heure française)", True),
+    (date(2018, 10, 26), "fonte du cube Kevin à Loot Lake (Fortnitemares)", False),
+    (date(2019, 2, 2), "concert Marshmello à Pleasant Park", False),
+    (date(2019, 5, 4), "éruption du volcan (« The Unvaulting »)", False),
+    (date(2019, 7, 20), "combat du monstre contre le robot géant", False),
+    (date(2019, 10, 13), "« The End » : la carte aspirée par le trou noir", False),
+    (date(2020, 4, 23), "concert Travis Scott « Astronomical »", False),
+]
+
+
+def events_near(d: date, days: int = 10) -> list[str]:
+    return [f"{n} ({e.isoformat()}{'' if ok else ', à vérifier'})" for e, n, ok in EVENTS if abs((e - d).days) <= days]

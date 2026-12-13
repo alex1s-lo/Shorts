@@ -18,8 +18,9 @@ ROOT = Path(__file__).resolve().parent.parent
 ERA = {"C1-PS": 4, "C1S1": 4, "C1S2": 5, "C1S3": 5, "C1S4": 5, "C1S5": 5, "C1S6": 4, "C1S7": 4,
        "C1S8": 3, "C1S9": 3, "C1SX": 4, "C2S1": 2, "C2S2": 2, "C2S3": 1, "C2S4": 1}
 KEYWORDS = {
+    r"fusee|rocket|concert|cube|volcan|evenement|event|trou noir|black hole|marshmello|travis": (4, "événement en direct"),
     r"\btop ?1\b|victoire|victory|\bwin\b|gagn": (3, "top 1"),
-    r"premier|first|1er\b": (3, "« premier »"),
+    r"premi(er|ere) (top|kill|win|partie|victoire|fois)|first (win|victory|time)|\b1er top": (3, "« premier »"),
     r"thanos|gant|infinity": (3, "mode Thanos"),
     r"tilted|retail|dusty|pleasant|loot lake|salty|greasy|tomato|wailing|snobby|lucky|lonely|risky|"
     r"paradise|lazy|polar|frosty|happy hamlet|neo": (2, "lieu disparu"),
@@ -36,8 +37,9 @@ def norm(s: str) -> str:
 
 def score(v: dict) -> tuple[int, list[str]]:
     pts, why = 0, []
-    if v.get("upload_date"):
-        d = date.fromisoformat(v["upload_date"])
+    when = v.get("upload_date") or v.get("played_date_guess")
+    if when:
+        d = date.fromisoformat(when)
         s = season_for(d)
         if s:
             e = ERA.get(s[0], 0)
@@ -75,7 +77,7 @@ def main() -> None:
         s, why = score(v)
         dur = f'{int(v["duration"] // 60)}:{int(v["duration"] % 60):02d}' if v.get("duration") else ""
         t = (v.get("title") or "").replace("|", "/")
-        lines.append(f'| {n} | {s} | [{t}](https://youtu.be/{v["id"]}) `{v["id"]}` | {v.get("upload_date") or "?"} '
+        lines.append(f'| {n} | {s} | [{t}](https://youtu.be/{v["id"]}) `{v["id"]}` | {v.get("upload_date") or ("~" + v["played_date_guess"] if v.get("played_date_guess") else "?")} '
                      f'| {dur} | {v.get("views") or ""} | {", ".join(why)} |')
     nodate = sum(1 for v in vids if not v.get("upload_date"))
     if nodate:

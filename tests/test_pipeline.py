@@ -127,6 +127,13 @@ class TestRender(unittest.TestCase):
                       "badge": {"text": "Saison 4", "vhs_date": "MAI. 14 2018"},
                       "captions": [{"text": "mot mot mot", "start": 1, "end": 2}]})
 
+    def test_voiceover(self):
+        from shorts.config import VOICE
+        VOICE.mkdir(parents=True, exist_ok=True)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "sine=f=900:d=2",
+                        str(VOICE / "vo.m4a")], check=True)
+        self._render({"voiceover": {"file": "vo.m4a", "at": 0.5}, "x": 1, "y": 2})
+
 
 if __name__ == "__main__":
     unittest.main()

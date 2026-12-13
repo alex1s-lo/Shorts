@@ -69,7 +69,7 @@ def timeline_length(b: dict) -> float:
 
 def auto_badge(b: dict) -> dict | None:
     v = catalog.get(b.get("id", ""))
-    d = (v or {}).get("upload_date") or b.get("played_date")
+    d = b.get("played_date") or (v or {}).get("upload_date") or (v or {}).get("played_date_guess")
     if not d:
         return None
     d = date.fromisoformat(d)
@@ -132,6 +132,11 @@ def check(b: dict, others: list[dict] | None = None) -> tuple[list[str], list[st
         warn.append("badge auto impossible : pas de date (catalogue ou `played_date`)")
     if b.get("series") == "devine" and b.get("badge"):
         err.append("série « devine » avec un badge de saison : ça donne la réponse dès le début")
+    vo = b.get("voiceover") or {}
+    if vo.get("script") and not vo.get("file"):
+        warn.append(f"voix off écrite mais pas encore enregistrée : « {vo['script'][:40]}… »")
+    if vo.get("file") and vo.get("at", 0) > total:
+        err.append("voix off qui commence après la fin")
     if not b.get("title"):
         warn.append("pas de titre")
     elif len(b["title"]) > 70:
