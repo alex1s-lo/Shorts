@@ -336,6 +336,25 @@ class TestScroll(unittest.TestCase):
 
 
 class TestOutliers(unittest.TestCase):
+    RSS = """<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns:yt="http://www.youtube.com/xml/schemas/2015" xmlns:media="http://search.yahoo.com/mrss/"
+ xmlns="http://www.w3.org/2005/Atom">
+ <entry><yt:videoId>abc123</yt:videoId><title>Goodbye Tilted</title><published>2026-12-10T18:00:00+00:00</published>
+  <media:group><media:community><media:statistics views="912345"/></media:community></media:group></entry>
+ <entry><yt:videoId>def456</yt:videoId><title>Old map</title><published>2026-12-01T18:00:00+00:00</published>
+  <media:group><media:community><media:statistics views="12000"/></media:community></media:group></entry>
+</feed>"""
+
+    def test_rss_fallback(self):
+        from unittest import mock
+        import scroll
+        r = scroll.parse_rss(self.RSS)
+        self.assertEqual(r[0], {"id": "abc123", "title": "Goodbye Tilted", "published": "2026-12-10", "view_count": 912345})
+        fail = subprocess.CompletedProcess([], 1, "", "HTTP Error 404")
+        with mock.patch.object(scroll.study, "ytdlp", return_value=fail), \
+                mock.patch.object(scroll, "channel_rss", return_value=r):
+            self.assertEqual(len(scroll.channel_shorts("https://www.youtube.com/channel/UCx", 20, None)), 2)
+
     def test_channel_outliers(self):
         import scroll
         ents = [{"id": str(i), "view_count": v} for i, v in

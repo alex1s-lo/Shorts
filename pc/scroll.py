@@ -196,11 +196,42 @@ def score(d: dict, today: date | None = None) -> dict:
     return d
 
 
+def parse_rss(xml_text: str) -> list[dict]:
+    """Flux RSS public d'une chaîne YouTube (15 dernières vidéos) : id, titre, date, vues."""
+    import xml.etree.ElementTree as ET
+    ns = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015",
+          "m": "http://search.yahoo.com/mrss/"}
+    out = []
+    for e in ET.fromstring(xml_text).findall("a:entry", ns):
+        st = e.find("m:group/m:community/m:statistics", ns)
+        out.append({"id": e.findtext("yt:videoId", namespaces=ns), "title": e.findtext("a:title", namespaces=ns),
+                    "published": (e.findtext("a:published", namespaces=ns) or "")[:10],
+                    "view_count": int(st.get("views")) if st is not None and st.get("views") else None})
+    return [x for x in out if x["id"]]
+
+
+def channel_rss(channel_url: str) -> list[dict]:
+    """Repli quand l'onglet Shorts ne répond pas : le flux RSS officiel (public, sans connexion)."""
+    import re as _re
+    import urllib.request
+    m = _re.search(r"/channel/(UC[\w-]+)", channel_url or "")
+    if not m:
+        return []
+    try:
+        with urllib.request.urlopen(f"https://www.youtube.com/feeds/videos.xml?channel_id={m.group(1)}",
+                                    timeout=20) as f:
+            return parse_rss(f.read().decode("utf-8"))
+    except Exception as e:  # noqa: BLE001
+        print("  RSS impossible :", channel_url, str(e)[:100])
+        return []
+
+
 def channel_shorts(channel_url: str, n: int, cookies: str | None) -> list[dict]:
-    """Les n derniers Shorts d'une chaîne (onglet Shorts, du plus récent au plus ancien), avec leurs vues."""
+    """Les n derniers Shorts d'une chaîne (onglet Shorts, du plus récent au plus ancien), avec leurs vues.
+    Repli : flux RSS de la chaîne (15 dernières vidéos, Shorts et longues : la durée est vérifiée ensuite)."""
     r = study.ytdlp(["--flat-playlist", "-J", "--playlist-end", str(n), channel_url.rstrip("/") + "/shorts"], cookies)
     if r.returncode:
-        return []
+        return [e for e in channel_rss(channel_url) if e.get("view_count") is not None]
     entries = [e for e in json.loads(r.stdout).get("entries") or [] if e.get("id")]
     if entries and all(e.get("view_count") is None for e in entries):
         # l'onglet Shorts ne donne plus les vues en liste : les lire Short par Short (plus lent, mais fiable)
@@ -302,6 +333,8 @@ def diag(ck: str | None) -> None:
             print(f"  view_count des 3 premières : {[e.get('view_count') for e in es[:3]]}")
         cs = channel_shorts(ch, 8, cookies)
         print(f"channel_shorts : {len(cs)} Shorts avec vues ; outliers : {len(channel_outliers(cs))}")
+        rss = channel_rss(ch)
+        print(f"RSS de la chaîne : {len(rss)} vidéos ; 1re : {rss[0] if rss else '-'}")
         d = details("https://www.youtube.com/shorts/jwDKcsbkyiw", cookies)
         print(f"details d'un Short connu : {d and {k: d.get(k) for k in ('views', 'age_days', 'channel_url')}}")
 
@@ -320,6 +353,8 @@ def main() -> None:
     p.add_argument("--cookies-from", help="pour yt-dlp seulement (accord de l'utilisateur), jamais le navigateur")
     p.add_argument("--intensif", action="store_true",
                    help="phase d'apprentissage : 4 bulles x 100 Shorts, plus de TikTok et de récents, 40 pépites")
+    p.add_argument("--rapide", action="store_true",
+                   help="essai de 5 minutes avant la vraie veille : 2 requêtes, 3 chaînes, 1 Short étudié")
     p.add_argument("--diag", action="store_true",
                    help="diagnostic : 1 recherche + 1 chaîne, affiche ce que yt-dlp renvoie (pour réparer la veille)")
     a = p.parse_args()
@@ -354,8 +389,12 @@ def main() -> None:
                     urls.setdefault(t["url"], {"seen_in": f"tiktok #{t['tag']}"})
             except Exception as e:  # noqa: BLE001
                 print("  ! TikTok impossible :", str(e)[:200])
-    for q in (study.QUERIES + study.QUERIES_GENERAL) if a.intensif else RECENT_QUERIES:
-        for e in study.search(q, 80 if a.intensif else 40, ck, recent="month" if a.intensif else "week"):
+    if a.rapide:
+        a.intensif, a.channels, a.study, a.days = False, 3, 1, max(a.days, 30)
+    queries = RECENT_QUERIES[:2] if a.rapide else (study.QUERIES + study.QUERIES_GENERAL) if a.intensif else RECENT_QUERIES
+    for q in queries:
+        for e in study.search(q, 20 if a.rapide else 80 if a.intensif else 40, ck,
+                              recent="month" if a.intensif or a.rapide else "week"):
             if (e.get("view_count") or 0) >= 5_000:
                 urls.setdefault(f"https://www.youtube.com/shorts/{e['id']}", {"seen_in": f"récents : {q}"})
     print(f"\n{len(urls)} vidéos à mesurer")
@@ -390,7 +429,15 @@ def main() -> None:
                 items.append(score({**d, "seen_in": f"outlier de {cname} (x{e['channel_ratio']} sa médiane)",
                                     "channel_ratio": e["channel_ratio"]}))
                 seen_ids.add(e["id"])
+    if not items:
+        print("\n!!! VEILLE EN ÉCHEC : aucune vidéo mesurée. Lancer `python pc/scroll.py --diag` et envoyer la sortie.")
+        report(items, feed, [])
+        sys.exit(2)
     hot = pick(items, a.days, a.study)
+    if len(hot) < a.study:  # la recherche normale renvoie surtout de vieux succès : élargir à 6 mois, toujours par vues/jour
+        ids = {d["id"] for d in hot}
+        hot += [d for d in pick(items, 180, a.study) if d["id"] not in ids][:a.study - len(hot)]
+    print(f"{len(items)} vidéos mesurées, {len(hot)} pépites retenues")
     done = {p.name for p in study.STUDY.iterdir()} if study.STUDY.exists() else set()
     tmp = Path(tempfile.mkdtemp())
     try:
