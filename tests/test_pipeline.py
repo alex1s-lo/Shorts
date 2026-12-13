@@ -213,6 +213,16 @@ class TestRender(unittest.TestCase):
         self.assertEqual(b["voice"], "remove")
         self.assertTrue(b["hide"])
 
+    def test_montage_multi_sources(self):
+        from shorts.config import SOURCES
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "testsrc=size=1280x720:rate=30:d=8",
+                        "-f", "lavfi", "-i", "sine=f=200:d=8", "-shortest", "-c:v", "libx264", "-preset",
+                        "ultrafast", "-c:a", "aac", str(SOURCES / "SYN2.mp4")], check=True)
+        out = self._render({"voice": "mute", "sound_in_app": "test", "badge": "2018",
+                            "segments": [{"start": 2, "end": 6}, {"id": "SYN2", "start": 1, "end": 2, "speed": 0.5,
+                                                                   "hold": 0.5, "label": "6:05 PM · drop"}]})
+        self.assertTrue(out.exists())
+
     def test_voiceover(self):
         from shorts.config import VOICE
         VOICE.mkdir(parents=True, exist_ok=True)

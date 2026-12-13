@@ -49,6 +49,7 @@ sont sur la **timeline du Short** (0 = première image du Short).
 | `zooms` | `at`, `dur` (0,8), `scale` (1,15) | Punch-in sur un moment |
 | `voice` | `"remove"` (défaut), `"mute"` ou `"keep"` | `keep` : son du jeu intact, **seulement si personne ne parle** (vérifié avec la transcription, sinon erreur). `remove` : voix retirées (Demucs). `mute` : son du jeu coupé, musique/son de l'appli à la place |
 | `hide` | liste de `{x,y,w,h}` (fractions de l'image source) | Zones floutées. Défaut : coin haut gauche (pseudo). Ajouter le fil d'éliminations si un pseudo y est lisible |
+| `segments[].id` | id d'une autre vidéo | **Montage** : un passage peut venir d'une autre vidéo analysée (sa source = `<id>.mp4`) |
 | `lang` | `"en"` (défaut) | Langue de ce qui est publié : anglais. Le validateur bloque le français à l'écran |
 | `captions` | `"auto"` (faster-whisper) ou liste de `{text,start,end}` | Sous-titres sous le jeu |
 | `end_question` | texte, ou `{text, dur}` | Question jaune sur les dernières secondes (appel aux commentaires) |

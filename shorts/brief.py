@@ -46,6 +46,9 @@ def normalize(b: dict) -> dict:
     b.setdefault("voice", "remove")          # remove : voix retirées du son du jeu ; keep : son brut
     b.setdefault("hide", [dict(h) for h in DEFAULT_HIDE])  # zones floutées (fractions de l'image source)
     b["segments"] = [{"speed": 1.0, "hold": 0.0, **s} for s in b.get("segments", [])]
+    for sg in b["segments"]:  # montage : un passage peut venir d'une autre vidéo (`id` du passage)
+        sg.setdefault("id", b.get("id"))
+        sg.setdefault("source", b.get("source") if sg["id"] == b.get("id") else f'{sg["id"]}.mp4')
     texts = [dict(t) for t in b.get("texts", [])]
     if b.get("hook", {}).get("text"):
         h = b["hook"]
@@ -104,16 +107,18 @@ def french_bits(text: str) -> list[str]:
 
 def speech_in_segments(b: dict) -> list[str]:
     """Phrases de la transcription (analysis/<id>/transcription.txt) qui tombent dans les passages choisis."""
-    t = ANALYSIS / b.get("id", "?") / "transcription.txt"
-    if not t.exists():
-        return []
     out = []
-    for line in t.read_text("utf-8").splitlines():
-        m = re.match(r"\[(\d+(?:\.\d+)?)s\]\s*(.+)", line)
-        if m and len(m.group(2).strip()) > 2:
-            ts = float(m.group(1))
-            if any(sg["start"] - 0.5 <= ts <= sg["end"] for sg in b.get("segments", [])):
-                out.append(f"{ts:.0f} s « {m.group(2).strip()[:30]} »")
+    for vid in dict.fromkeys(sg.get("id") or b.get("id", "?") for sg in b.get("segments", [])):
+        t = ANALYSIS / str(vid) / "transcription.txt"
+        if not t.exists():
+            continue
+        segs = [sg for sg in b.get("segments", []) if (sg.get("id") or b.get("id")) == vid]
+        for line in t.read_text("utf-8").splitlines():
+            m = re.match(r"\[(\d+(?:\.\d+)?)s\]\s*(.+)", line)
+            if m and len(m.group(2).strip()) > 2:
+                ts = float(m.group(1))
+                if any(sg["start"] - 0.5 <= ts <= sg["end"] for sg in segs):
+                    out.append(f"{vid} {ts:.0f} s « {m.group(2).strip()[:30]} »")
     return out
 
 
@@ -131,11 +136,13 @@ def check(b: dict, others: list[dict] | None = None) -> tuple[list[str], list[st
         warn.append(f"série inconnue : {b['series']} (connues : {sorted(SERIES)})")
     if not b.get("series"):
         warn.append("pas de `series` : impossible d'apprendre quel format marche")
-    dur = None
-    a = ANALYSIS / b.get("id", "?") / "analysis.json"
-    if a.exists():
-        dur = json.loads(a.read_text("utf-8")).get("duration")
+    durs: dict = {}
     for i, s in enumerate(b.get("segments", [])):
+        vid = s.get("id") or b.get("id", "?")
+        if vid not in durs:
+            a = ANALYSIS / str(vid) / "analysis.json"
+            durs[vid] = json.loads(a.read_text("utf-8")).get("duration") if a.exists() else None
+        dur = durs[vid]
         if s["end"] <= s["start"]:
             err.append(f"segment {i} : fin <= début")
         if dur and s["end"] > dur + 0.01:

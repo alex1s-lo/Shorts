@@ -6,7 +6,7 @@
   "hook_type": "histoire+date",
   "segments": [
     {
-      "start": 811.0,
+      "start": 821.0,
       "end": 836.1,
       "hold": 1.5
     }
@@ -14,8 +14,8 @@
   "layout": "blur",
   "look": "vhs",
   "game_crop": {
-    "x": 0.12,
-    "w": 0.76
+    "x": 0.2,
+    "w": 0.6
   },
   "badge": "auto",
   "hook": {
@@ -24,7 +24,7 @@
   },
   "zooms": [
     {
-      "at": 20.0,
+      "at": 10.0,
       "dur": 1.2,
       "scale": 1.15
     }
@@ -49,7 +49,7 @@
     "#shorts"
   ],
   "sound_in_app": "Come and Go (Juice WRLD), 10-15 %, ou un son « montage Chapitre 1 » de study/README.md",
-  "rationale": "Ta plus vieille vidéo Fortnite (26/01/2018, Saison 2) : top 1 en duo avec un pote, que tu n'attendais pas (tu le dis dans l'intro). Dernier combat près du Dépôt (13:00-13:56), sous le pylône. À VÉRIFIER AU MONTAGE : la fin exacte (écran « Victoire royale » vers 830-836 s ?) ; caler le segment pour finir 1 s après, ajouter un `hold` de 1,5 s dessus et un zoom sur le kill final. Pas de voix sur ce passage. Note prévue : 7/10. CORRIGÉ AU MONTAGE : la vidéo répète 3 fois la bannière « Victoire royale » (≈ 798, 809, 835 s) ; seule la séquence continue 811-836 s (course vers le pylône, combat, kill final à ≈ 831 s, bannière à la toute fin du fichier) est naturelle. Segment 811-836,1 + hold 1,5 s, zoom sur le kill à 20 s.",
+  "rationale": "Ta plus vieille vidéo Fortnite (26/01/2018, Saison 2) : top 1 en duo avec un pote, que tu n'attendais pas (tu le dis dans l'intro). Dernier combat près du Dépôt (13:00-13:56), sous le pylône. À VÉRIFIER AU MONTAGE : la fin exacte (écran « Victoire royale » vers 830-836 s ?) ; caler le segment pour finir 1 s après, ajouter un `hold` de 1,5 s dessus et un zoom sur le kill final. Pas de voix sur ce passage. Note prévue : 7/10. CORRIGÉ AU MONTAGE : la vidéo répète 3 fois la bannière « Victoire royale » (≈ 798, 809, 835 s) ; seule la séquence continue 811-836 s (course vers le pylône, combat, kill final à ≈ 831 s, bannière à la toute fin du fichier) est naturelle. Segment 811-836,1 + hold 1,5 s, zoom sur le kill à 20 s. V2 (13/12) : image du jeu agrandie (60 %), début/milieu resserrés pour la rétention.",
   "voice": "keep",
   "hide": [
     {

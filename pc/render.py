@@ -104,6 +104,14 @@ def atempo(speed: float) -> str:
     return ",".join(parts)
 
 
+def seg_src(s: dict, default: Path) -> Path:
+    """Fichier source d'un passage (montage : passages tirés de plusieurs vidéos)."""
+    if not s.get("source"):
+        return default
+    p = Path(s["source"])
+    return p if p.is_absolute() else SOURCES / p
+
+
 def auto_captions(b: dict, src: Path) -> list[dict]:
     """Sous-titres mot à mot (groupes de 3 mots max) recalés sur la timeline du Short."""
     if not transcribe.available():
@@ -113,7 +121,7 @@ def auto_captions(b: dict, src: Path) -> list[dict]:
     for s in b["segments"]:
         wav = TMP / f"seg{offset:.0f}.wav"
         media.run(["ffmpeg", "-v", "error", "-y", "-ss", str(s["start"]), "-t", str(s["end"] - s["start"]),
-                   "-i", str(src), "-vn", "-ac", "1", "-ar", "16000", str(wav)])
+                   "-i", str(seg_src(s, src)), "-vn", "-ac", "1", "-ar", "16000", str(wav)])
         # la voix d'époque est en français ; les Shorts sont en anglais -> Whisper traduit
         task = "translate" if b.get("lang", "en") == "en" and b.get("language", "fr") != "en" else "transcribe"
         ws = transcribe.words(wav, b.get("language", "fr"), task) or []
@@ -135,7 +143,7 @@ def voiceless(b: dict, src: Path, s: dict) -> Path | None:
     """Son du passage sans les voix (mis en cache). None si Demucs manque : le passage sera muet."""
     from shorts import voice
     from shorts.config import WORK
-    out = WORK / "cache" / f"novoice_{b['id']}_{s['start']:.2f}_{s['end']:.2f}.wav"
+    out = WORK / "cache" / f"novoice_{s.get('id') or b['id']}_{s['start']:.2f}_{s['end']:.2f}.wav"
     if out.exists():
         return out
     if not voice.available():
@@ -154,21 +162,23 @@ def build(b: dict, src: Path, out: Path, draft: bool = False) -> list[str]:
     segs, total = b["segments"], b["_total"]
     args = ["ffmpeg", "-v", "error", "-y"]
     for s in segs:
-        args += ["-ss", f"{s['start']:.3f}", "-t", f"{s['end'] - s['start']:.3f}", "-i", str(src)]
+        args += ["-ss", f"{s['start']:.3f}", "-t", f"{s['end'] - s['start']:.3f}", "-i", str(seg_src(s, src))]
     f = ""
-    audio = media.has_audio(src)
+    has = [media.has_audio(seg_src(s, src)) for s in segs]
+    audio = all(has)
     clean: list[Path | None] = []
     if b.get("voice") == "mute":  # son du jeu coupé : seule la musique / le son de l'appli restera
         audio = False
     if audio and b.get("voice", "remove") == "remove":
-        clean = [voiceless(b, src, s) for s in segs]
+        clean = [voiceless(b, seg_src(s, src), s) for s in segs]
         for c in clean:
             if c:
                 args += ["-i", str(c)]
     for i, s in enumerate(segs):
         hold = f",tpad=stop_mode=clone:stop_duration={s['hold']}" if s["hold"] else ""
         apad = f",apad=pad_dur={s['hold']}" if s["hold"] else ""
-        f += f"[{i}:v]setpts=(PTS-STARTPTS)/{s['speed']},fps={fps},setsar=1{hold}[sv{i}];"
+        f += (f"[{i}:v]scale={sw}:{sh}:force_original_aspect_ratio=decrease,pad={sw}:{sh}:(ow-iw)/2:(oh-ih)/2,"
+              f"setpts=(PTS-STARTPTS)/{s['speed']},fps={fps},setsar=1{hold}[sv{i}];")
         if audio and clean and clean[i]:  # son du jeu sans les voix
             j = len(segs) + sum(1 for c in clean[:i] if c)
             f += f"[{j}:a]asetpts=PTS-STARTPTS,aresample=48000,{atempo(s['speed'])}{apad}[sa{i}];"
@@ -282,8 +292,9 @@ def render(path: Path, draft: bool = False) -> Path:
     if err:
         raise SystemExit(f"Brief {path.name} invalide :\n  " + "\n  ".join(err))
     src = Path(b["source"]) if Path(b["source"]).is_absolute() else SOURCES / b["source"]
-    if not src.exists():
-        raise SystemExit(f"Source introuvable : {src}")
+    for sg in b["segments"]:
+        if not seg_src(sg, src).exists():
+            raise SystemExit(f"Source introuvable : {seg_src(sg, src)}")
     RENDERS.mkdir(parents=True, exist_ok=True)
     out = RENDERS / f"{b['short']}{'_draft' if draft else ''}.mp4"
     media.run(build(b, src, out, draft))

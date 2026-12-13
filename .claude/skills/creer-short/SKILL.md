@@ -28,6 +28,14 @@ manuelle traduite par toi). **Ordre : chronologique**, la plus vieille vidéo `a
 
 Entrée : un id vidéo à l'état `analyzed` (sinon le premier de `python -m shorts.queue` à cet état : la file est triée du plus vieux au plus récent).
 
+## Leçons déjà apprises (13/12/2026, premiers rendus jugés « pas à la hauteur » par l'utilisateur)
+- **Image du jeu grande** : `game_crop` ≈ `{"x": 0.2, "w": 0.6}` (le perso est au centre en vue 3e personne) ;
+  une bande de jeu fine au milieu d'un fond flou fait amateur.
+- **Action dès 0,2 s**, pas de course vers l'action ; couper les temps morts au milieu ; 10-25 s suffisent.
+- **Montage multi-vidéos** (`segments[].id`) : le format n°1 des Shorts nostalgie = plans de 2-3 s d'époque
+  (bus, planeur, lieux disparus, armes, victoire) sur une musique sentimentale ajoutée dans l'appli.
+  Ne pas hésiter à combiner plusieurs vidéos plutôt que d'étirer un seul clip moyen.
+
 ## 1. Se mettre dans le contexte (toujours)
 - Lire `docs/PLAYBOOK.md`, `docs/STRATEGIE.md` (sections 3, 3 bis et 4), `docs/HOOKS.md`,
   `docs/TITRES.md`, `docs/MUSIQUE.md`, `docs/TENDANCES.md` (tendances de la semaine).
