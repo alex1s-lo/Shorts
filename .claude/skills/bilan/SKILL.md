@@ -8,7 +8,10 @@ description: Fait le bilan des Shorts publiés (data/results.csv) : quels format
 1. Si l'utilisateur donne des chiffres (capture, texte, export Studio) : les enregistrer avec
    `python -m shorts.learn add <short> <plateforme> views_48h=… viewed_pct=… avg_view_pct=… likes=… comments=… subs=…`.
    Relier chaque Short publié à son brief (`data/published.json` ou le titre).
-2. `python -m shorts.learn` → `docs/BILAN.md`.
+2. `python -m shorts.learn` → `docs/BILAN.md`, puis `python -m shorts.policy` → `docs/POLITIQUE.md`
+   (boucle d'apprentissage : récompense de chaque Short, croyance et décision par option, recettes de la
+   semaine ; méthode dans docs/STRATEGIE.md section 6). Vérifier la phase (STRATEGIE section 5) et si la
+   condition pour passer à la suivante est remplie.
 3. Interpréter **avec prudence** : moins de 3 Shorts par groupe = pas de conclusion ; une seule variable
    change-t-elle vraiment entre les groupes ? Le jour de publication et l'actu Fortnite comptent aussi.
 4. Pour les 3 meilleurs et les 3 moins bons : relire le brief et la planche `renders/<short>.jpg` ;

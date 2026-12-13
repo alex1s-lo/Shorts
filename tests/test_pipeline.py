@@ -1,5 +1,6 @@
 """Tests : python -m unittest discover tests   (ffmpeg requis pour les tests de rendu)"""
 import json
+import math
 import os
 import shutil
 import subprocess
@@ -356,6 +357,51 @@ class TestAudio(unittest.TestCase):
         self.assertAlmostEqual(bpm, 120, delta=2)
         self.assertTrue(all(min(abs(c - b) for b in beats) < 0.05 for c in (1.0, 2.0, 5.5)))
         self.assertEqual(audio.tempo_beats(np.zeros(1000)), (None, []))
+
+
+class TestPolicy(unittest.TestCase):
+    def test_reward_relative_to_channel(self):
+        from shorts import policy
+        rows = [{"short": f"s{i}", "platform": "youtube", "published": f"2027-01-{i + 1:02d}", "views_48h": 1000,
+                 "viewed_pct": None, "avg_view_pct": None, "comments": None} for i in range(5)]
+        rows.append({"short": "big", "platform": "youtube", "published": "2027-01-09", "views_48h": 2000,
+                     "viewed_pct": None, "avg_view_pct": None, "comments": None})
+        r = policy.rewards(rows)
+        self.assertAlmostEqual(r["s3"], 0, places=2)
+        self.assertAlmostEqual(r["big"], math.log(2010 / 1010), places=2)  # x2 = +0,69
+
+    def test_learns_what_works(self):
+        """Chaîne simulée où la narration double les vues : la politique doit l'apprendre et la recommander."""
+        import random as rnd
+        from shorts import policy
+        rng = rnd.Random(3)
+        obs = []
+        for i in range(30):
+            f = {d: rng.choice(policy.ARMS[d]) for d in policy.ARMS}
+            obs.append((f, (0.7 if f["narration"] == "oui" else 0.0) + rng.gauss(0, 0.5)))
+        bel = policy.beliefs(obs)
+        pb = policy.prob_best(bel["narration"])
+        self.assertGreater(pb["oui"], 0.9)
+        self.assertEqual(policy.decision(bel["narration"]["oui"]["n"], pb["oui"]), "exploiter")
+        rec = policy.recipes(bel, 50, rnd.Random(1))
+        self.assertGreater(sum(r["narration"] == "oui" for r in rec), 40)
+        self.assertTrue(all(sum(r["series"] == s for r in rec[:7]) <= 3 for s in policy.ARMS["series"]))
+        # sans données : tout est à explorer, et les recettes varient
+        bel0 = policy.beliefs([])
+        self.assertEqual(policy.decision(0, 0.5), "explorer")
+        self.assertGreater(len({r["series"] for r in policy.recipes(bel0, 14, rnd.Random(2))}), 3)
+        text, data = policy.report(obs, 7, seed=1)
+        self.assertIn("Recettes", text)
+        self.assertEqual(len(data["recipes"]), 7)
+
+    def test_features_from_brief(self):
+        from shorts import brief, policy
+        b = brief.normalize({"id": "x", "source": "x.mp4", "series": "souvenir", "hook_type": "date+lieu",
+                             "segments": [{"start": 0, "end": 12}], "hook": {"text": "Tilted, 2018."},
+                             "end_question": "Where did you land?", "narration": [{"text": "a b", "start": 1, "end": 2}]})
+        f = policy.features(b, {"published": "2027-01-04", "hour": "19"})
+        self.assertEqual((f["series"], f["hook"], f["format"], f["durée"], f["narration"], f["fin"], f["jour"],
+                          f["créneau"]), ("souvenir", "date+lieu", "clip", "<15 s", "oui", "question", "lun", "soir"))
 
 
 if __name__ == "__main__":

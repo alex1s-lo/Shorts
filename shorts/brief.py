@@ -198,6 +198,8 @@ def check(b: dict, others: list[dict] | None = None) -> tuple[list[str], list[st
             err.append(f"sfx inconnu : {x.get('type')} (choix : {sorted(SFX_TYPES)})")
         elif x.get("at", 0) > total:
             err.append(f"sfx à {x['at']} s après la fin")
+    if b.get("ending") and b["ending"] not in ("question", "boucle", "sèche"):
+        err.append("`ending` doit être question, boucle ou sèche (sert à l'apprentissage : shorts/policy.py)")
     for n in b.get("narration", []):
         if not (0 <= n.get("start", -1) < n.get("end", -1) <= total + 0.01):
             err.append(f"narration hors du Short ou start >= end : « {n.get('text', '')[:30]} »")

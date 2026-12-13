@@ -9,7 +9,10 @@ description: Prépare les 7 Shorts de la semaine à venir : choisit les vidéos,
    `docs/CATALOGUE.md` et `docs/IDEES.md`.
 2. Vérifier l'actu Fortnite (recherche web) : un événement, un retour de saison, une annonce OG ?
    Si oui, prévoir un Short lié dans les 24 h.
-3. Choisir 7 Shorts en respectant : la rotation des séries prévue (ou les décisions du bilan), pas deux
+3. **Suivre les recettes de `docs/POLITIQUE.md`** (une recette par Short : série, hook, format, durée,
+   narration, fin, son calé, look) : pour chacune, choisir dans la file chronologique le clip qui s'y prête
+   vraiment ; si aucun ne s'y prête, prendre la recette suivante (jamais forcer). Varier jour/créneau tant
+   qu'ils sont « explorer ». Choisir 7 Shorts en respectant : la rotation des séries prévue (ou les décisions du bilan), pas deux
    fois la même vidéo source d'affilée, pas deux fois le même lieu/mode dans la semaine.
 4. Pour les vidéos pas encore analysées : les ajouter à la file (`python -m shorts.queue add <id> "note"`)
    et dire à l'utilisateur quoi lancer sur le PC (`pc/download.py`, `pc/analyze.py`).

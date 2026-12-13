@@ -28,6 +28,10 @@ manuelle traduite par toi). **Ordre : chronologique**, la plus vieille vidéo `a
 
 Entrée : un id vidéo à l'état `analyzed` (sinon le premier de `python -m shorts.queue` à cet état : la file est triée du plus vieux au plus récent).
 
+## Boucle d'apprentissage
+Si le Short vient d'une recette de `docs/POLITIQUE.md`, la respecter et la citer dans `rationale`. Toujours
+remplir `hook_type` et `ending` (question / boucle / sèche) : sans eux, on n'apprend rien de ce Short.
+
 ## Leçons de l'étude des 48 Shorts (docs/ETUDE.md, 13/12/2026)
 - **Jamais de noir, d'image fixe ou de silence au début** : c'est ce qui a tué les Shorts nostalgie ratés du corpus.
 - **Zéro creux** : pas 1 s sans son ni changement. Sans voix, on raconte avec `narration` (texte mot à mot, 2-3 mots/s).

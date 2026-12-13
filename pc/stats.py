@@ -17,7 +17,7 @@ import csv
 import json
 import subprocess
 import sys
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
@@ -26,7 +26,7 @@ from shorts import learn  # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent
 PUBLISHED = ROOT / "data" / "published.csv"
 HISTORY = ROOT / "data" / "stats_history.csv"
-PUB_FIELDS = ["short", "platform", "url", "published"]
+PUB_FIELDS = ["short", "platform", "url", "published", "hour"]
 RESULTS = learn.RESULTS
 HIST_FIELDS = ["date", "short", "platform", "views", "likes", "comments"]
 
@@ -54,7 +54,8 @@ def _write(path: Path, fields: list[str], rows: list[dict]) -> None:
 def add(short: str, url: str, published: str | None = None) -> None:
     rows = [r for r in _rows(PUBLISHED) if not (r["short"] == short and r["platform"] == platform_of(url))]
     rows.append({"short": short, "platform": platform_of(url), "url": url,
-                 "published": published or date.today().isoformat()})
+                 "published": published or date.today().isoformat(),
+                 "hour": "" if published else datetime.now().hour})  # créneau de publication (shorts/policy.py)
     _write(PUBLISHED, PUB_FIELDS, rows)
     learn.add(short, platform_of(url), {"published": published or date.today().isoformat()}, path=RESULTS)
 
@@ -103,6 +104,7 @@ def main() -> None:
     for line in update():
         print(line)
     subprocess.run([sys.executable, "-m", "shorts.learn"], cwd=ROOT)
+    subprocess.run([sys.executable, "-m", "shorts.policy"], cwd=ROOT, stdout=subprocess.DEVNULL)  # docs/POLITIQUE.md
 
 
 if __name__ == "__main__":

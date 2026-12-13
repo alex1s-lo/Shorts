@@ -58,6 +58,7 @@ sont sur la **timeline du Short** (0 = première image du Short).
 | `hide` | liste de `{x,y,w,h}` (fractions de l'image source) | Zones floutées. Défaut : coin haut gauche (pseudo). Ajouter le fil d'éliminations si un pseudo y est lisible |
 | `segments[].id` | id d'une autre vidéo | **Montage** : un passage peut venir d'une autre vidéo analysée (sa source = `<id>.mp4`) |
 | `lang` | `"en"` (défaut) | Langue de ce qui est publié : anglais. Le validateur bloque le français à l'écran |
+| `ending` | `question`, `boucle` ou `sèche` | Type de fin, suivi par la boucle d'apprentissage (`shorts/policy.py`) ; déduit de `end_question` s'il manque |
 | `narration` | liste de `{text, start, end}` (+ `words` 1-2, `style`, `pos`) | **Texte raconté mot à mot** à la place d'une voix off (on n'en a pas) : 1-2 mots à la fois, gros, au centre, 2-3 mots/s (docs/ETUDE.md, code 4). Avertit au-delà de 3,2 mots/s |
 | `captions` | `"auto"` (faster-whisper) ou liste de `{text,start,end}` | Sous-titres sous le jeu |
 | `end_question` | texte, ou `{text, dur}` | Question jaune sur les dernières secondes (appel aux commentaires) |

@@ -1,0 +1,378 @@
+{
+ "generated": "2026-12-13",
+ "n_obs": 0,
+ "beliefs": {
+  "series": {
+   "souvenir": {
+    "n": 0,
+    "mean": 0.0,
+    "sd": 0.495
+   },
+   "devine": {
+    "n": 0,
+    "mean": 0.0,
+    "sd": 0.495
+   },
+   "disparu": {
+    "n": 0,
+    "mean": 0.0,
+    "sd": 0.495
+   },
+   "premier": {
+    "n": 0,
+    "mean": 0.0,
+    "sd": 0.495
+   },
+   "moment": {
+    "n": 0,
+    "mean": 0.0,
+    "sd": 0.495
+   },
+   "journee": {
+    "n": 0,
+    "mean": 0.0,
+    "sd": 0.495
+   },
+   "classement": {
+    "n": 0,
+    "mean": 0.0,
+    "sd": 0.495
+   },
+   "tendance": {
+    "n": 0,
+    "mean": 0.0,
+    "sd": 0.495
+   }
+  },
+  "hook": {
+   "date+lieu": {
+    "n": 0,
+    "mean": 0.0,
+    "sd": 0.495
+   },
+   "question": {
+    "n": 0,
+    "mean": 0.0,
+    "sd": 0.495
+   },
+   "chiffre": {
+    "n": 0,
+    "mean": 0.0,
+    "sd": 0.495
+   },
+   "défi": {
+    "n": 0,
+    "mean": 0.0,
+    "sd": 0.495
+   },
+   "pov": {
+    "n": 0,
+    "mean": 0.0,
+    "sd": 0.495
+   },
+   "réaction": {
+    "n": 0,
+    "mean": 0.0,
+    "sd": 0.495
+   },
+   "situation": {
+    "n": 0,
+    "mean": 0.0,
+    "sd": 0.495
+   },
+   "adieu": {
+    "n": 0,
+    "mean": 0.0,
+    "sd": 0.495
+   },
+   "aucun": {
+    "n": 0,
+    "mean": -0.1,
+    "sd": 0.495
+   }
+  },
+  "format": {
+   "clip": {
+    "n": 0,
+    "mean": 0.0,
+    "sd": 0.495
+   },
+   "montage": {
+    "n": 0,
+    "mean": 0.1,
+    "sd": 0.495
+   }
+  },
+  "durée": {
+   "<15 s": {
+    "n": 0,
+    "mean": 0.0,
+    "sd": 0.495
+   },
+   "15-25 s": {
+    "n": 0,
+    "mean": 0.0,
+    "sd": 0.495
+   },
+   "25-40 s": {
+    "n": 0,
+    "mean": 0.0,
+    "sd": 0.495
+   },
+   ">40 s": {
+    "n": 0,
+    "mean": -0.1,
+    "sd": 0.495
+   }
+  },
+  "narration": {
+   "oui": {
+    "n": 0,
+    "mean": 0.15,
+    "sd": 0.495
+   },
+   "non": {
+    "n": 0,
+    "mean": 0.0,
+    "sd": 0.495
+   }
+  },
+  "fin": {
+   "question": {
+    "n": 0,
+    "mean": 0.0,
+    "sd": 0.495
+   },
+   "boucle": {
+    "n": 0,
+    "mean": 0.1,
+    "sd": 0.495
+   },
+   "sèche": {
+    "n": 0,
+    "mean": 0.0,
+    "sd": 0.495
+   }
+  },
+  "son calé": {
+   "oui": {
+    "n": 0,
+    "mean": 0.1,
+    "sd": 0.495
+   },
+   "non": {
+    "n": 0,
+    "mean": 0.0,
+    "sd": 0.495
+   }
+  },
+  "look": {
+   "clean": {
+    "n": 0,
+    "mean": 0.0,
+    "sd": 0.495
+   },
+   "vhs": {
+    "n": 0,
+    "mean": 0.0,
+    "sd": 0.495
+   }
+  },
+  "jour": {
+   "lun": {
+    "n": 0,
+    "mean": 0.0,
+    "sd": 0.495
+   },
+   "mar": {
+    "n": 0,
+    "mean": 0.0,
+    "sd": 0.495
+   },
+   "mer": {
+    "n": 0,
+    "mean": 0.0,
+    "sd": 0.495
+   },
+   "jeu": {
+    "n": 0,
+    "mean": 0.0,
+    "sd": 0.495
+   },
+   "ven": {
+    "n": 0,
+    "mean": 0.0,
+    "sd": 0.495
+   },
+   "sam": {
+    "n": 0,
+    "mean": 0.0,
+    "sd": 0.495
+   },
+   "dim": {
+    "n": 0,
+    "mean": 0.0,
+    "sd": 0.495
+   }
+  },
+  "créneau": {
+   "matin": {
+    "n": 0,
+    "mean": 0.0,
+    "sd": 0.495
+   },
+   "midi": {
+    "n": 0,
+    "mean": 0.0,
+    "sd": 0.495
+   },
+   "après-midi": {
+    "n": 0,
+    "mean": 0.0,
+    "sd": 0.495
+   },
+   "soir": {
+    "n": 0,
+    "mean": 0.0,
+    "sd": 0.495
+   }
+  }
+ },
+ "decisions": {
+  "series": {
+   "souvenir": "explorer",
+   "devine": "explorer",
+   "disparu": "explorer",
+   "premier": "explorer",
+   "moment": "explorer",
+   "journee": "explorer",
+   "classement": "explorer",
+   "tendance": "explorer"
+  },
+  "hook": {
+   "date+lieu": "explorer",
+   "question": "explorer",
+   "chiffre": "explorer",
+   "défi": "explorer",
+   "pov": "explorer",
+   "réaction": "explorer",
+   "situation": "explorer",
+   "adieu": "explorer",
+   "aucun": "explorer"
+  },
+  "format": {
+   "montage": "explorer",
+   "clip": "explorer"
+  },
+  "durée": {
+   "<15 s": "explorer",
+   "15-25 s": "explorer",
+   "25-40 s": "explorer",
+   ">40 s": "explorer"
+  },
+  "narration": {
+   "oui": "explorer",
+   "non": "explorer"
+  },
+  "fin": {
+   "boucle": "explorer",
+   "question": "explorer",
+   "sèche": "explorer"
+  },
+  "son calé": {
+   "oui": "explorer",
+   "non": "explorer"
+  },
+  "look": {
+   "clean": "explorer",
+   "vhs": "explorer"
+  },
+  "jour": {
+   "lun": "explorer",
+   "mar": "explorer",
+   "mer": "explorer",
+   "jeu": "explorer",
+   "ven": "explorer",
+   "sam": "explorer",
+   "dim": "explorer"
+  },
+  "créneau": {
+   "matin": "explorer",
+   "midi": "explorer",
+   "après-midi": "explorer",
+   "soir": "explorer"
+  }
+ },
+ "recipes": [
+  {
+   "series": "disparu",
+   "hook": "situation",
+   "format": "clip",
+   "durée": "15-25 s",
+   "narration": "non",
+   "fin": "question",
+   "son calé": "oui",
+   "look": "vhs"
+  },
+  {
+   "series": "journee",
+   "hook": "défi",
+   "format": "montage",
+   "durée": "15-25 s",
+   "narration": "non",
+   "fin": "boucle",
+   "son calé": "oui",
+   "look": "clean"
+  },
+  {
+   "series": "moment",
+   "hook": "question",
+   "format": "clip",
+   "durée": "<15 s",
+   "narration": "non",
+   "fin": "boucle",
+   "son calé": "oui",
+   "look": "vhs"
+  },
+  {
+   "series": "journee",
+   "hook": "question",
+   "format": "montage",
+   "durée": "<15 s",
+   "narration": "non",
+   "fin": "boucle",
+   "son calé": "non",
+   "look": "clean"
+  },
+  {
+   "series": "tendance",
+   "hook": "date+lieu",
+   "format": "clip",
+   "durée": "<15 s",
+   "narration": "oui",
+   "fin": "sèche",
+   "son calé": "oui",
+   "look": "clean"
+  },
+  {
+   "series": "tendance",
+   "hook": "réaction",
+   "format": "clip",
+   "durée": "15-25 s",
+   "narration": "non",
+   "fin": "sèche",
+   "son calé": "non",
+   "look": "vhs"
+  },
+  {
+   "series": "classement",
+   "hook": "défi",
+   "format": "montage",
+   "durée": ">40 s",
+   "narration": "oui",
+   "fin": "sèche",
+   "son calé": "non",
+   "look": "clean"
+  }
+ ]
+}

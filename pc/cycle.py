@@ -125,7 +125,7 @@ def main() -> None:
     print((ROOT / "data" / "tableau.md").read_text("utf-8"))
     if not a.no_push:
         subprocess.run(["git", "add", "analysis", "queue.json", "catalog.json", "data", "docs/controle",
-                        "docs/BILAN.md", "study"], cwd=ROOT)
+                        "docs/BILAN.md", "docs/POLITIQUE.md", "study"], cwd=ROOT)
         r = subprocess.run(["git", "commit", "-m", f"cycle PC {datetime.now():%Y-%m-%d %H:%M}"], cwd=ROOT)
         if r.returncode == 0:
             subprocess.run(["git", "push", "origin", BRANCH], cwd=ROOT)

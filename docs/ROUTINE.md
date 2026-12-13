@@ -15,7 +15,8 @@ Tableau de bord toujours à jour : `data/tableau.md` (ce qui est prêt, ce qui m
   créneau (soir), en ajoutant **dans l'appli** le son noté dans `youtube.txt` / `tiktok.txt`.
   Tu réponds aux premiers commentaires dans l'heure.
 - **Chaque semaine** (dimanche) : tu dis à l'agent « fais la semaine ». Il fait :
-  1. `bilan` : ce qui a marché (vues 48 h / 7 j relevées automatiquement ; ajoute « Viewed vs swiped
+  1. `bilan` : ce qui a marché, et la boucle d'apprentissage (`docs/POLITIQUE.md` : quoi refaire, quoi
+     tester, quoi abandonner, recettes de la semaine) (vues 48 h / 7 j relevées automatiquement ; ajoute « Viewed vs swiped
      away » depuis YouTube Studio si tu peux, c'est la meilleure note du hook) ;
   2. `veille-tendances` : sons et formats du moment ;
   3. `preparer-semaine` + `creer-short` : 7 briefs pour la semaine (ordre chronologique) ;

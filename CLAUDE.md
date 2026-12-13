@@ -33,6 +33,8 @@ jamais le compte de l'utilisateur, aucun like/commentaire/abonnement.
 ## Documents à connaître
 - `docs/STRATEGIE.md` : le plan (séries, barre de qualité /10, calendrier, tests, décisions)
 - `docs/PLAYBOOK.md` : règles de rétention et de format ; `docs/RECHERCHE.md` : les sources
+- `docs/POLITIQUE.md` : la boucle d'apprentissage (`python -m shorts.policy`) : quoi refaire, tester, abandonner ;
+  recettes des prochains Shorts. Phases et rythme : `docs/STRATEGIE.md` sections 5-7 bis
 - `docs/HOOKS.md` : banque de hooks ; `docs/IDEES.md` : pistes par vidéo ; `docs/CATALOGUE.md` : classement
 - `docs/BRIEF.md` : format des briefs ; `docs/BILAN.md` : nos chiffres (priment sur le reste)
 - `docs/TITRES.md`, `docs/MUSIQUE.md`, `docs/TENDANCES.md`, `docs/CALENDRIER.md` (`python -m shorts.anniversaires`)

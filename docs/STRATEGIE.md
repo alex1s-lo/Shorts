@@ -91,7 +91,7 @@ Quand Epic annonce quelque chose sur OG ou une ancienne saison : un Short lié, 
 - **Calendrier** : publier les anniversaires le jour J (« il y a 8 ans aujourd'hui ») →
   `python -m shorts.anniversaires` → [CALENDRIER.md](CALENDRIER.md).
 
-## 4. La barre de qualité : avant de proposer un Short, il doit avoir 7/10
+## 4. La barre de qualité : avant de proposer un Short, il doit avoir 8/10
 
 L'agent note chaque Short sur sa planche de contrôle (`renders/<short>.jpg`) et l'écrit dans `rationale` :
 
@@ -108,49 +108,72 @@ L'agent note chaque Short sur sa planche de contrôle (`renders/<short>.jpg`) et
 | 9 | Différent des 5 derniers Shorts (série, lieu, hook) | 1 |
 | 10 | Apport réel au-delà du clip brut (contexte, voix, question, montage) | 1 |
 
-Moins de 7 : on retravaille ou on jette. **Un bon Short vaut mieux que trois moyens.**
+Moins de 8 : on retravaille ou on jette. **Un bon Short vaut mieux que trois moyens.**
 
-## 5. Plan de publication : 3 semaines de test
+## 5. Les phases (on ne passe à la suivante que si la condition est remplie)
 
-**Rythme** : 1 Short par jour sur YouTube, le même fichier le même jour sur TikTok et Instagram
-(fichier sorti de `render.py`, jamais un export TikTok avec filigrane).
-Si la qualité ne suit pas, passer à 4 par semaine plutôt que baisser la barre.
+| Phase | Quand | Rythme | Ce qu'on cherche | Pour passer à la suivante |
+|---|---|---|---|---|
+| **0. Préparation** | maintenant | 0 publication | codes appris (docs/ETUDE.md), veille, 7 Shorts notés au moins 8/10 en stock | 7 Shorts prêts au moins 8/10 |
+| **1. Exploration** | Shorts 1 à 21 (environ 3 semaines) | 1 par jour, même fichier sur YouTube, TikTok et Instagram | essayer **toutes** les options (séries, hooks, durées, narration, fins) : les recettes de `docs/POLITIQUE.md` varient exprès | 21 Shorts mesurés à 48 h, au moins 3 essais par série principale |
+| **2. Exploitation** | Shorts 22 à 60 | 1 par jour ; 2 par jour seulement si le stock contient au moins 10 Shorts à 8/10 ou plus | la politique concentre la production sur ce qui marche chez nous (environ 70-80 % du volume, automatiquement) ; un Short à plus de 3 fois la médiane donne 3 variantes | médiane des vues à 48 h stable ou en hausse sur 3 semaines |
+| **3. Échelle** | 60 et plus | 2 par jour si le 2e créneau ne fait pas baisser la médiane du 1er (mesuré) | séries numérotées qui fidélisent (« OG memory #12 »), vidéos les plus récentes de la chaîne (2019), comptes dans d'autres langues si TikTok le montre | - |
 
-| Semaine | Lundi | Mardi | Mercredi | Jeudi | Vendredi | Samedi | Dimanche |
-|---|---|---|---|---|---|---|---|
-| 1 | souvenir | devine | moment | premier | souvenir | disparu | devine |
-| 2 | souvenir | premier | devine | disparu | moment | souvenir | devine |
-| 3 | les 2 formats gagnants ×3 | | `journee` ×1 | `classement` ×1 | | | |
+**Règles de rythme** (le volume ne passe jamais avant la qualité) :
+- On ne publie jamais un Short à moins de 8/10 (`docs/controle/`). Si le stock passe sous 3 Shorts prêts, on
+  ralentit (un jour sur deux) plutôt que de baisser la barre.
+- Même créneau chaque jour pendant une semaine, puis on change de créneau la semaine suivante :
+  `shorts/policy.py` apprend aussi le meilleur jour et le meilleur créneau (heure notée par `pc/stats.py add`).
+- La plateforme où un Short fait le mieux le dit : on regarde chaque semaine la plateforme la plus forte
+  (TikTok aime souvent davantage la nostalgie, YouTube la recherche) et la politique s'y adapte.
+- Événements Fortnite (retour d'OG, anniversaire, saison) : un Short lié en 24 h, hors recettes.
 
-Pourquoi ce mélange : chaque format passe au moins 3 fois en 2 semaines (un seul Short ne prouve rien),
-avec `moment` comme témoin.
+## 6. La boucle d'apprentissage (comme de l'apprentissage par renforcement)
 
-**Préparation** : produire 7 Shorts d'avance avant de publier le premier. Ça évite de publier un Short
-moyen « parce qu'il faut publier ».
+Chaque Short est **un essai** ; ses chiffres sont **la récompense** ; `python -m shorts.policy` met à jour ce
+que l'on croit de chaque choix et propose les prochaines recettes. Méthode détaillée en tête de
+`shorts/policy.py`. En bref :
+1. **Récompense** = vues à 48 h comparées aux 10 Shorts précédents (la croissance de la chaîne ne fausse
+   pas tout), plus « Viewed vs swiped away », durée regardée et commentaires quand on les a.
+2. **Choix suivis** : série, type de hook, format (clip / montage), durée, narration mot à mot, fin
+   (question / boucle / sèche : champ `ending` du brief), son calé (`beat`), look, jour, créneau.
+3. **Croyance** : pour chaque option, une récompense estimée et sa marge d'erreur. Au départ, de petits
+   a priori tirés de l'étude (docs/ETUDE.md) ; nos chiffres les remplacent après quelques Shorts.
+4. **Décision** (docs/POLITIQUE.md) : explorer (moins de 3 essais), exploiter (plus de 60 % de chances
+   d'être la meilleure option), abandonner (moins de 5 % après 5 essais), continuer.
+5. **Recettes** (Thompson sampling) : ce qui marche revient souvent ; ce qui est incertain est encore
+   essayé ; ce qui rate disparaît tout seul. L'agent choisit pour chaque recette le clip qui s'y prête
+   vraiment (jamais de souvenir forcé).
+6. **Ce que les chiffres n'expliquent pas** : la skill `bilan` regarde les 3 meilleurs et les 3 moins bons,
+   formule une hypothèse (« le hook avec date bat la question ») et, si elle est solide, la reporte dans
+   docs/PLAYBOOK.md. Les règles prouvées chez nous priment sur l'étude.
+Limite à connaître : le modèle additionne les effets (il ne voit pas qu'une combinaison précise marche
+mieux que ses morceaux). Les combinaisons gagnantes se repèrent à la main dans le bilan.
 
-## 6. Tests : une variable à la fois
+Questions ouvertes que la boucle tranchera : nos Shorts profitent-ils de la chaîne existante (comparer
+YouTube aux comptes TikTok neufs) ? Les gens veulent-ils ton histoire (`premier`) ou l'époque (`souvenir`) ?
+VHS : signature ou gadget ? Clip unique ou montage ? Combien de Shorts tirer d'une même partie ?
 
-Après 2 semaines, tester **dans le format gagnant** :
-1. Look `vhs` contre `clean` (mêmes types de moments).
-2. Voix off contre pas de voix.
-3. Type de hook : date+lieu / question / chiffre / défi (`hook_type`).
-4. Durée : ~15 s contre ~30 s.
-5. Français contre anglais sur TikTok (le marché anglophone est plus grand ; à tester sur un 2e compte).
+## 7. Mesurer
 
-## 7. Mesurer et décider
+| Chiffre | Comment | Automatique ? |
+|---|---|---|
+| Vues, likes, commentaires (YouTube, TikTok) | `pc/stats.py` chaque jour (chiffres publics) | oui |
+| Vues 48 h / 7 j | `pc/stats.py` (relevé à J+2-3 et J+7-9) | oui |
+| Viewed vs swiped away, durée moyenne regardée | YouTube Studio > Analytics du Short ; `python -m shorts.learn add <short> youtube viewed_pct=.. avg_view_pct=..` | non : 5 min par semaine (automatisable plus tard, voir 7 bis) |
+| Instagram | à la main (l'appli demande une connexion) | non |
 
-Chaque Short publié a une ligne dans `docs/RESULTS.md` (ou `data/results.csv`, voir `shorts/learn.py`),
-remplie à **48 h** et **7 jours** depuis YouTube Studio :
-- **Viewed vs swiped away** (le % de gens qui ne zappent pas) : chiffre officiel le plus utile pour un Short.
-- **Durée moyenne regardée en %** : au-dessus de 100 %, les gens revoient (boucle réussie).
-- Vues à 48 h, abonnés gagnés, commentaires.
+## 7 bis. Automatisation : ce qui tourne seul et ce qui reste humain
 
-`python -m shorts.learn` compare les formats, les hooks et les looks à **la médiane de la chaîne**.
-
-**Règles de décision** (après au moins 3 Shorts par format) :
-- Un format au-dessus de la médiane sur « viewed vs swiped » **et** sur les vues : on le double.
-- Un format sous la médiane sur les deux : on l'arrête ou on le retravaille.
-- Un Short à plus de 3× la médiane : on l'étudie (planche, hook, moment) et on en fait 3 variantes.
+| Étape | Aujourd'hui | Pourquoi / plus tard |
+|---|---|---|
+| Télécharger, analyser, planches, rendu, contrôle qualité, dossiers à poster | **automatique** (`pc/cycle.py`, chaque jour) | - |
+| Relevé des vues, bilan, politique | **automatique** (`pc/stats.py` → `docs/BILAN.md`, `docs/POLITIQUE.md`) | - |
+| Veille et étude des Shorts qui marchent | **automatique** (`pc/scroll.py`, `pc/study.py`) | - |
+| Briefs (l'idée de chaque Short) | agent, sur « vérifie » / « fais la semaine » | c'est la partie qui demande du jugement : un agent par Short |
+| **Publication** | **toi**, 5 min par jour, avec le son dans l'appli | règle du projet : rien n'est publié sans ton accord. Option possible : programmer d'avance sur YouTube (API YouTube, « publication programmée ») les Shorts que tu as validés pour la semaine. Le son tendance s'ajoute de toute façon dans l'appli, et TikTok/Instagram demandent des comptes professionnels et des autorisations d'appli : à décider ensemble |
+| Rétention (« viewed vs swiped ») | toi, depuis Studio | option : lecture automatique via l'API YouTube Analytics (accès en lecture seule à ta chaîne, avec ton accord) : la récompense deviendrait bien plus précise |
+| Réponses aux commentaires | toi, dans l'heure | jamais automatisé (faux engagement interdit) ; l'agent peut proposer des réponses |
 
 ## 8. Règles à ne jamais enfreindre
 
