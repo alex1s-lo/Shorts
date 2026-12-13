@@ -71,3 +71,7 @@ Le haut du feed (3 s de hook) est surtout du texte sur fond flouté. Prudence : 
 ## Pas fait / à surveiller
 - Analyses 2019 (`5fnQOU8Jl_A`, `JHAgWr9ZGok`) en local, non commitées.
 - Rien ne bloque.
+
+## Diagnostic veille (sans cookies, 13 déc. 2026, commit fbc1add)
+- 36 tests OK. scroll.py --diag (sortie dans data/veille/diag.txt) : la recherche classique renvoie des Shorts avec leurs vues ; les filtres « semaine » et « récents » renvoient 0 résultat brut ; l'onglet Shorts d'une chaîne donne une erreur 404 (YouTube a changé l'API) : channel_shorts = 0 Short avec vues, 0 outlier.
+- Pépites : 0, outliers : 0. Non relancé avec les cookies (accord limité au scroll intensif + cycle déjà faits ; pas de nouvel accord). Scroll intensif non relancé car le diag ne montre pas de vues exploitables sur les filtres récents.

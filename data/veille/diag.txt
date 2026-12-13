@@ -1,0 +1,9 @@
+﻿=== cookies : aucun
+recherche recent=False : 5 vidéos ; 1re : {'id': 'zpNRY92cCF0', 'title': 'Old Fortnite | Fortnite Nostalgia Edit', 'duration': 117, 'view_count': 136188, 'url': 'https://www.youtube.com/watch?v=zpNRY92cCF0', 'channel_url': 'https://www.youtube.com/channel/UC13YH7sPCV-Cw4W7I2vAh2w'}
+  recherche vide : « fortnite og nostalgia » (0 résultats bruts, cookies=non)
+recherche recent='week' : 0 vidéos ; 1re : -
+  recherche vide : « fortnite og nostalgia » (0 résultats bruts, cookies=non)
+recherche recent=True : 0 vidéos ; 1re : -
+chaîne brute : code 1 ; erreur : ERROR: [youtube:tab] @KobesShorts/shorts: Unable to download API page: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)
+channel_shorts : 0 Shorts avec vues ; outliers : 0
+details d'un Short connu : {'views': 3447918, 'age_days': None, 'channel_url': 'https://www.youtube.com/channel/UC612xhnJ2cNZKlRmC7TEtYQ'}
