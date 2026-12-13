@@ -1,5 +1,4 @@
-output/
-shorts_out/
-sources/
 __pycache__/
 *.mp4
+*.webm
+work/

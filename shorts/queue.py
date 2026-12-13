@@ -1,13 +1,14 @@
 """File d'état partagée PC <-> cloud (queue.json versionné dans git).
 
-États : to_download -> downloaded -> processed -> published   (ou failed)
-Le PC fait to_download -> downloaded ; le cloud fait la suite.
+to_download -> downloaded -> analyzed -> briefed -> rendered -> published   (ou failed)
+  PC            PC            PC          Claude      PC          PC/vous
 """
 import json
 from pathlib import Path
 
-STATES = ("to_download", "downloaded", "processed", "published", "failed")
-QUEUE = Path(__file__).resolve().parent.parent / "queue.json"
+STATES = ("to_download", "downloaded", "analyzed", "briefed", "rendered", "published", "failed")
+ROOT = Path(__file__).resolve().parent.parent
+QUEUE = ROOT / "queue.json"
 
 
 def load(path: Path = QUEUE) -> list[dict]:
@@ -20,14 +21,14 @@ def save(items: list[dict], path: Path = QUEUE) -> None:
 
 def add(video_id: str, note: str = "", path: Path = QUEUE) -> None:
     items = load(path)
-    if any(i["id"] == video_id for i in items):
-        return
-    items.append({"id": video_id, "state": "to_download", "note": note})
-    save(items, path)
+    if not any(i["id"] == video_id for i in items):
+        items.append({"id": video_id, "state": "to_download", "note": note})
+        save(items, path)
 
 
 def set_state(video_id: str, state: str, path: Path = QUEUE, **extra) -> None:
-    assert state in STATES, state
+    if state not in STATES:
+        raise ValueError(state)
     items = load(path)
     for i in items:
         if i["id"] == video_id:
@@ -43,7 +44,8 @@ if __name__ == "__main__":
     import sys
     cmd, *a = sys.argv[1:] or ["list"]
     if cmd == "add":
-        for vid in a:
-            add(vid)
+        add(a[0], " ".join(a[1:]))
+    elif cmd == "set":
+        set_state(a[0], a[1])
     for i in load():
         print(f'{i["state"]:12} {i["id"]}  {i.get("note", "")}')
