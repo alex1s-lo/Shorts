@@ -1,61 +1,88 @@
-# Playbook : les règles de fabrication d'un Short
+# Playbook : fabriquer un Short comme un monteur pro
 
-À relire par l'agent **avant chaque brief**. Les preuves sont dans [RECHERCHE.md](RECHERCHE.md) ; la plupart
-des chiffres publics viennent de blogs, donc ce sont des points de départ. **La section « Nos chiffres »
-(en bas) prime sur tout le reste dès qu'elle contient quelque chose.**
+À relire par l'agent **avant chaque brief**. Ordre d'autorité : **nos chiffres** (docs/BILAN.md) >
+**l'étude des Shorts qui marchent** (docs/ETUDE.md, study/) > ce playbook (savoir de monteur, à confirmer).
+Chaque règle a son outil dans le brief (docs/BRIEF.md) et, quand c'est mesurable, son contrôle
+automatique (`python -m shorts.brief check`, `pc/qc.py`).
 
-## 1. Les 2 premières secondes décident
-- Commencer **en plein mouvement, juste avant l'action**. Couper menus, lobby, écran noir, bus, loot calme.
-  Si le début est mou : retirer 1 à 2 s.
-- Hook texte dès 0 s qui **promet quelque chose de précis et vrai** : une date, un lieu, un chiffre, un enjeu.
-  « Mai 2018. Le jour où j'ai eu le gant de Thanos. » plutôt que « Regarde bien ».
-- Test : la première seconde **sans le son** arrête-t-elle le scroll ?
+## 0. Ce qu'on vend
+Un souvenir partagé par des millions de joueurs (Fortnite 2018-2019), montré avec de **vraies parties
+d'époque**, sans voix ni pseudo, en anglais. Notre avantage sur 90 % des chaînes nostalgie : ce n'est pas
+de la capture YouTube recyclée, ce sont des parties authentiques, datées, jamais vues.
 
-## 2. Rythme et durée
-- **15 à 35 s** par défaut. Plus long seulement si l'histoire monte en tension.
-- Aucun temps mort > 2 s : couper ou enchaîner 2 segments.
-- **Punch-in zoom** 15-20 % sur le moment clé, **ralenti** (`speed` 0.5) sur l'action décisive,
-  **image figée** (`hold`) sur l'image qui mérite d'être regardée (révélation, victoire, objet disparu).
-- **Fin qui relance** : question aux commentaires, réponse révélée, ou coupe nette qui boucle. Pas d'outro.
+## 1. Les 0,0-1,5 premières secondes (le seul moment où on choisit de rester)
+- **Image 0 = déjà du mouvement** : action en cours, pas de menu, de lobby, de noir, de bus immobile.
+  `pc/qc.py` signale un début plus calme que le reste.
+- **Texte dès 0 s, 8 mots max**, qui ouvre une boucle (promesse, date, question, défi) :
+  « This was Fortnite in February 2018 », « Nobody remembers this mode », « Day 1 of Tilted Towers ».
+  Un hook qui se lit en 1 seconde. Promesse vraie (sinon swipe + commentaires négatifs).
+- **Son dès 0 s** : jamais de silence au départ. Un `riser` ou `whoosh` peut porter l'entrée.
+- Style de texte : `hook` (blanc contour noir) ou `tiktok` (noir sur bandeau blanc, look natif de l'appli,
+  moins « produit »). Il apparaît en pop (animation automatique).
 
-## 3. Lisibilité verticale
-- `blur` par défaut : le jeu entier reste lisible, fond flouté. Pour agrandir le jeu, rogner les côtés avec
-  `game_crop` (`"x": 0.12, "w": 0.76`) si l'action est au centre. `fill` (plein écran) si l'action est
-  centrée et qu'aucune info utile n'est sur les bords.
-- Masquer le pseudo et toute info perso (`game_crop`).
-- Textes : 4 à 10 mots, gros, contour noir. Les zones sûres des 3 plateformes sont appliquées automatiquement.
+## 2. Structure : tension puis récompense, puis boucle
+`0-1,5 s` hook · `1,5-5 s` contexte (où, quand, pourquoi c'est rare) · milieu qui monte · **récompense
+vers 70-85 % de la durée** (kill final, victoire, révélation) · fin qui boucle.
+- **Durée** : 8-20 s pour un moment unique ; 20-30 s pour un montage ; plus long seulement si ça monte.
+  Sur Shorts, un Short revu deux fois vaut mieux qu'un Short long regardé à moitié.
+- **Relance du regard toutes les 2-4 s** : coupe, zoom, texte, effet. Le validateur avertit au-delà de 4 s
+  sans changement ; `pc/qc.py` repère les images immobiles plus de 2,5 s.
+- **Coupe tout ce qui n'est pas indispensable** : course, loot, construction sans enjeu. Accélérer (`speed`
+  1.5-2) plutôt que montrer en temps réel un trajet nécessaire.
 
-## 4. La nostalgie : notre angle
-- **Ce qui déclenche** : un lieu disparu (Tilted, Retail…), un mode qui n'existe plus (Thanos, Blitz), un
-  événement vécu par tous (fusée, cube, volcan, The End), un skin d'époque, un son culte, une date.
-- **Le dire tout de suite** : date dans le hook ou badge auto ; look VHS pour la série souvenir.
-- **Contexte de fin 2026** : Fortnite OG a fermé le 5 décembre 2026 et ne revient pas avant fin 2027.
-  Le manque est frais : « ce qu'on a perdu » est un angle fort.
-- **Notre avantage** : ce sont TES parties, datées, avec ton histoire. Le dire (« mon premier top 1 »).
+## 3. La boîte à outils du monteur (champs du brief)
+| Effet | Quand | Champ |
+|---|---|---|
+| Punch-in (zoom rapide 12-20 %) | kill, objet rare, détail de l'époque | `zooms` |
+| Tremblement + boom | explosion, kill décisif, chute | `shakes` (+ `boom` auto) |
+| Flash blanc | coupe sur un impact, révélation | `flashes` |
+| Ralenti + image figée | le moment qui mérite d'être regardé | `speed` 0.5, `hold` |
+| Whoosh / hit / ding / riser / tape | transitions, impacts, révélation, montée, retour en arrière | `sfx`, `auto_sfx` |
+| Sous-titres 1-2 mots, gros | texte raconté, paroles d'époque traduites | `caption_style: "pop"` |
+| Coupes sur le rythme du son | montages : chaque plan change sur un temps | `beat: {bpm, offset, every}` |
+| Bandeau discret | contexte (« Season 3 · Feb 2018 », « Tilted Towers ») | style `label` |
+**Chaque effet doit être motivé par ce qui se passe dans le jeu.** Un effet sans raison = du slop.
+Repère : 1 effet fort toutes les 3-5 s au maximum, bruitages à volume bas (0.3-0.6).
 
-## 5. Originalité (monétisation et recommandation)
-- YouTube juge la chaîne entière : les clips de gameplay brut sans apport peuvent être classés « contenu
-  réutilisé ». Chaque Short doit apporter quelque chose : hook, contexte, montage, question, **voix**.
-- La voix off (10-15 s, enregistrée au téléphone) est l'apport le plus fort : l'utiliser pour `premier`
-  et les meilleurs `souvenir`.
-- Instagram ne recommande pas les Reels avec filigrane d'une autre appli : toujours le fichier de `render.py`.
+## 4. Son
+- **Le son du jeu de 2018 est notre son le plus nostalgique** (bus, planeur, pioche, Victoire royale) : le
+  garder audible (sans voix : `voice: remove`).
+- Son tendance **ajouté dans l'appli** à la publication (`sound_in_app`), volume 10-20 %, jamais dans le
+  fichier (droits). Pour les montages : choisir le son, noter son BPM, caler les coupes (`beat`) et dire
+  dans `sound_in_app` à partir d'où démarrer le son.
+- Nostalgie : sons « sentimentaux » (piano, versions ralenties, chansons de 2018) ; action : sons à drop,
+  le moment fort tombe sur le drop.
 
-## 6. Variété obligatoire
-Ne jamais réutiliser un hook ou un titre (le validateur bloque). Alterner séries, lieux, modes, durées.
-Pas deux Shorts de la même vidéo source d'affilée.
+## 5. Image
+- Jeu **grand** : `game_crop` ≈ `{"x": 0.2, "w": 0.6}` en `blur`, ou `fill` si l'action est centrée.
+- Pseudo et noms flous (`hide`) : coin haut gauche, fil d'éliminations, « You eliminated … ».
+- Look VHS pour les souvenirs (date caméscope = la date vraie de la partie) ; `clean` pour l'action pure.
+- Rien d'important sous 1600 px ni à droite entre 900 et 1700 px (boutons des applis) : géré par le rendu.
 
-## 7. Son et droits
-Son du jeu de tes parties, ta voix, bibliothèque audio YouTube. **Pas de musique tendance** (Content ID).
-Ne jamais laisser entendre qu'Epic soutient la chaîne.
+## 6. Fin et boucle
+- Pas d'outro, pas de « abonne-toi ». La dernière image doit donner envie de revoir ou de commenter.
+- **Boucle** : finir sur une image ou une phrase qui se raccorde au début (même lieu, phrase coupée qui
+  reprend au hook). `pc/qc.py` mesure la ressemblance première / dernière image.
+- `end_question` qui fait raconter un souvenir (« Where did you land in Season 3? ») : les commentaires
+  de souvenirs perso sont le moteur des Shorts nostalgie.
 
-## 8. Titre, description, hashtags
-- Titre ≤ 60 caractères, reprend la promesse du hook, sans mensonge.
-- Description : une phrase de contexte + lien vers la partie complète (fait automatiquement).
-- 3 à 5 hashtags : `#fortnite #shorts` + `#fortniteog #nostalgie` + un spécifique.
+## 7. Anti-« IA slop » (ce qui fait fabriqué, donc swipé)
+- Pas de voix de synthèse, pas de « Wait for it », « You won't believe », « Did you know » génériques.
+- Pas de texte qui répète ce qu'on voit déjà ; pas de mur de texte ; pas d'emojis plaqués.
+- Pas de musique épique plaquée sur un moment banal ; pas d'effets à chaque seconde.
+- Pas de faux souvenirs : n'affirmer une date, un lieu, un événement que s'il est vrai et vérifié.
+- Garder les imperfections authentiques de l'époque (HUD, graphismes PS4) : c'est la preuve que c'est vrai.
 
-## 9. Mesurer
-« Viewed vs swiped away » et « durée moyenne regardée » (YouTube Studio), vues à 48 h et 7 jours.
-Toujours comparer à **notre médiane** (`python -m shorts.learn`), jamais à un seuil de blog.
+## 8. Titre, description, hashtags (docs/TITRES.md)
+Titre ≤ 60 caractères, en anglais, avec « Fortnite » + année ou saison, différent du hook. Description :
+une phrase de contexte + lien vers la partie complète. 3-5 hashtags (`#fortnite #shorts #fortniteog` + 1-2
+spécifiques).
+
+## 9. Publier et mesurer
+- 1 Short par jour, même créneau ; le même fichier sur les 3 plateformes (jamais le fichier avec filigrane).
+- Répondre aux premiers commentaires dans l'heure (relance l'algorithme).
+- `python pc/stats.py add <short> <lien>` après publication ; les vues se relèvent toutes seules ensuite.
+- Juger avec « Viewed vs swiped away » (YouTube Studio) : c'est la note du hook. Comparer à **notre médiane**.
 
 ## Nos chiffres
-*(À remplir par le skill `bilan` dès qu'on a au moins 3 Shorts par format. Vide pour l'instant.)*
+*(Rempli par la skill `bilan` dès qu'on a au moins 3 Shorts par format. Vide pour l'instant.)*

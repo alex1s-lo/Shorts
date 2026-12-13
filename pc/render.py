@@ -16,6 +16,7 @@ import textwrap
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 from shorts import brief as briefs, media, queue, transcribe  # noqa: E402
 from shorts.config import BRIEFS, MUSIC, RENDERS, SOURCES, VOICE  # noqa: E402
 
@@ -23,10 +24,14 @@ W, H = 1080, 1920
 # Zones sûres (TikTok / Reels / Shorts) : rien d'important au-dessus de 210 px ni sous 1600 px,
 # ni dans les 140 px de droite entre 900 et 1700 px (boutons j'aime / commentaires).
 TOP_Y, BOTTOM_LIMIT = 250, 1560
-STYLE = {  # taille, couleur, bordure
-    "hook": (74, "white", 7), "big": (108, "white", 9), "plain": (56, "white", 6),
-    "question": (64, "0xFFE14D", 7), "caption": (66, "white", 7),
+STYLE = {  # taille, couleur, bordure, fond (None = texte détouré, sinon couleur de la boîte)
+    "hook": (74, "white", 7, None), "big": (108, "white", 9, None), "plain": (56, "white", 6, None),
+    "question": (64, "0xFFE14D", 7, None), "caption": (66, "white", 7, None),
+    "pop": (96, "white", 9, None),            # 1-2 mots, gros, au centre (sous-titres « mot à mot »)
+    "tiktok": (62, "black", 0, "white"),      # texte noir sur bandeau blanc, le style natif de TikTok
+    "label": (54, "white", 0, "black@0.75"),  # bandeau noir discret (étiquettes, contexte)
 }
+ANIMATED = {"hook", "big", "pop", "question", "caption", "tiktok"}
 TMP = Path(tempfile.mkdtemp(prefix="shorts_"))
 _n = 0
 
@@ -40,8 +45,13 @@ def textfile(s: str) -> str:
 
 
 def drawtext(text: str, x: str, y: float | str, size: int, color: str, border: int, start: float, end: float,
-             mono: bool = False, box: bool = False) -> str:
-    boxo = ":box=1:boxcolor=black@0.55:boxborderw=16" if box else ""
+             mono: bool = False, box: bool | str = False, anim: bool = False) -> str:
+    """anim : le texte « pop » à son apparition (fondu 0,08 s + petite montée de 22 px en 0,12 s)."""
+    boxcolor = box if isinstance(box, str) else "black@0.55"
+    boxo = f":box=1:boxcolor={boxcolor}:boxborderw=18" if box else ""
+    if anim:
+        y = f"'{y}+22*max(0,1-(t-{start:.2f})/0.12)'"
+        boxo += f":alpha='min(1,max(0,(t-{start:.2f})/0.08))'"
     return (f"drawtext=textfile='{textfile(text)}'{media.font_opt(mono)}:fontsize={size}:fontcolor={color}:"
             f"borderw={border}:bordercolor=black{boxo}:x={x}:y={y}:enable='between(t,{start:.2f},{end:.2f})'")
 
@@ -69,27 +79,78 @@ def lines_for(text: str, size: int) -> list[str]:
     return out
 
 
-def text_block(t: dict, middle_y: int, top_y: int) -> list[str]:
-    size, color, border = STYLE[t["style"]]
+def text_block(t: dict, middle_y: int, top_y: int, placed: list | None = None) -> list[str]:
+    size, color, border, box = STYLE[t["style"]]
     size = int(size * t.get("scale", 1))
-    lines = lines_for(t["text"], size)
-    lh = int(size * 1.2)
+    lines = lines_for(t["text"].upper() if t["style"] == "pop" else t["text"], size)
+    lh = int(size * (1.45 if box else 1.2))
+    anim = t.get("anim", t["style"] in ANIMATED)
     if t["pos"] == "top":
         y0 = top_y
     elif t["pos"] == "middle":
         y0 = middle_y
     else:
         y0 = BOTTOM_LIMIT - lh * len(lines)
-    return [drawtext(ln, "(w-text_w)/2", y0 + i * lh, size, color, border, t["start"], t["end"])
-            for i, ln in enumerate(lines)]
+    h = lh * len(lines)
+    if placed is not None:  # deux textes visibles en même temps au même endroit : on les empile
+        moved = True
+        while moved:
+            moved = False
+            for (a, e, y, hh) in placed:
+                if a < t["end"] and t["start"] < e and y < y0 + h and y0 < y + hh:
+                    y0 = (y - h - 12) if t["pos"] == "bottom" else (y + hh + 12)
+                    moved = True
+        placed.append((t["start"], t["end"], y0, h))
+    return [drawtext(ln, "(w-text_w)/2", y0 + i * lh, size, color, border, t["start"], t["end"],
+                     box=box or False, anim=anim) for i, ln in enumerate(lines)]
 
 
-def zoom_expr(zooms: list[dict]) -> str:
+def zoom_expr(zooms: list[dict], shakes: list[dict] | None = None) -> str:
+    """Punch-in : montée rapide (0,1 s) puis tenue, comme un zoom de monteur (pas un saut sec)."""
     e = "1"
     for z in zooms:
         a, d, s = z["at"], z.get("dur", 0.8), z.get("scale", 1.15)
-        e = f"if(between(it,{a},{a + d}),{s},{e})"
+        e = f"if(between(it,{a},{a + d}),1+({s}-1)*min(1,(it-{a})/0.1),{e})"
+    for k in shakes or []:  # il faut un peu de marge pour secouer l'image
+        a, d = k["at"], k.get("dur", 0.35)
+        e = f"if(between(it,{a},{a + d}),max(1.07,{e}),{e})"
     return e
+
+
+def shake_expr(shakes: list[dict], axis: str) -> str:
+    """Tremblement d'impact (kill, explosion) : oscillation qui s'amortit."""
+    e = "0"
+    f = 71 if axis == "x" else 53
+    for k in shakes:
+        a, d, amp = k["at"], k.get("dur", 0.35), k.get("amp", 18)
+        e = f"if(between(it,{a},{a + d}),{amp}*sin((it-{a})*{f})*(1-(it-{a})/{d}),{e})"
+    return e
+
+
+SFX = {  # bruitages synthétisés (aucun droit d'auteur) : son, durée
+    "whoosh": ("anoisesrc=d=0.45:c=pink:a=0.9,highpass=f=500,lowpass=f=5000,"
+               "afade=t=in:d=0.3:curve=exp,afade=t=out:st=0.3:d=0.15", 0.45),
+    "hit": ("aevalsrc='0.9*sin(2*PI*(38+70*exp(-18*t))*t)*exp(-7*t)':d=0.7", 0.7),
+    "boom": ("aevalsrc='sin(2*PI*(30+90*exp(-10*t))*t)*exp(-3.5*t)':d=1.4", 1.4),
+    "riser": ("aevalsrc='0.5*sin(2*PI*(150*t+400*t*t))*t':d=1.2,afade=t=out:st=1.1:d=0.1", 1.2),
+    "ding": ("aevalsrc='0.45*sin(2*PI*1568*t)*exp(-4*t)+0.2*sin(2*PI*3136*t)*exp(-6*t)':d=1.0", 1.0),
+    "click": ("aevalsrc='0.6*sin(2*PI*2400*t)*exp(-90*t)':d=0.08", 0.08),
+    "tape": ("aevalsrc='0.5*sin(2*PI*(400-350*t)*t)*(1-t)':d=0.6", 0.6),  # rembobinage / arrêt de cassette
+}
+
+
+def sfx_list(b: dict) -> list[dict]:
+    """Bruitages : ceux du brief + automatiques (`auto_sfx`) : whoosh sur les coupes entre deux passages,
+    hit sur les zooms, boom sur les tremblements."""
+    out = [dict(x) for x in b.get("sfx", [])]
+    if b.get("auto_sfx"):
+        t = 0.0
+        for sg in b["segments"][:-1]:
+            t += (sg["end"] - sg["start"]) / sg["speed"] + sg["hold"]
+            out.append({"at": max(0, t - 0.3), "type": "whoosh", "gain": 0.35})
+        out += [{"at": z["at"], "type": "hit", "gain": 0.6} for z in b["zooms"]]
+        out += [{"at": k["at"], "type": "boom", "gain": 0.7} for k in b.get("shakes", [])]
+    return [x for x in out if x.get("type") in SFX and x["at"] < b["_total"]]
 
 
 def atempo(speed: float) -> str:
@@ -125,13 +186,16 @@ def auto_captions(b: dict, src: Path) -> list[dict]:
         # la voix d'époque est en français ; les Shorts sont en anglais -> Whisper traduit
         task = "translate" if b.get("lang", "en") == "en" and b.get("language", "fr") != "en" else "transcribe"
         ws = transcribe.words(wav, b.get("language", "fr"), task) or []
+        pop = b.get("caption_style") == "pop"  # 1-2 mots à la fois, gros : le style des Shorts qui marchent
+        maxw, maxd = (2, 0.7) if pop else (3, 1.3)
         group: list[dict] = []
         for w in ws + [None]:
-            if w is not None and len(group) < 3 and (not group or w["end"] - group[0]["start"] < 1.3):
+            if w is not None and len(group) < maxw and (not group or w["end"] - group[0]["start"] < maxd):
                 group.append(w)
                 continue
             if group:
-                out.append({"text": " ".join(g["w"] for g in group), "pos": "middle", "style": "caption",
+                out.append({"text": " ".join(g["w"] for g in group), "pos": "middle",
+                            "style": "pop" if pop else "caption",
                             "start": offset + group[0]["start"] / s["speed"],
                             "end": offset + group[-1]["end"] / s["speed"] + 0.05})
             group = [w] if w is not None else []
@@ -201,7 +265,9 @@ def build(b: dict, src: Path, out: Path, draft: bool = False) -> list[str]:
     c = {"x": 0, "y": 0, "w": 1, "h": 1, **b["game_crop"]}
     cw, ch = int(sw * c["w"]) // 2 * 2, int(sh * c["h"]) // 2 * 2
     f += f"{vin}crop={cw}:{ch}:{int(sw * c['x'])}:{int(sh * c['y'])}[vc];"
-    zp = f"zoompan=z='{zoom_expr(b['zooms'])}':d=1:x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2':fps={fps}"
+    shakes = b.get("shakes", [])
+    zp = (f"zoompan=z='{zoom_expr(b['zooms'], shakes)}':d=1:x='iw/2-iw/zoom/2+{shake_expr(shakes, 'x')}':"
+          f"y='ih/2-ih/zoom/2+{shake_expr(shakes, 'y')}':fps={fps}")
     middle_y = 1150
     if b["layout"] == "fill":
         f += f"[vc]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},{zp}:s={W}x{H}[v1];"
@@ -216,6 +282,9 @@ def build(b: dict, src: Path, out: Path, draft: bool = False) -> list[str]:
     if b["look"] == "vhs":
         post.append("noise=alls=9:allf=t,eq=saturation=1.25:contrast=1.08:gamma=0.96,rgbashift=rh=3:bh=-3,"
                     "drawgrid=w=iw:h=4:t=1:c=black@0.10,vignette=angle=PI/7")
+    for fl in b.get("flashes", []):  # flash blanc bref sur un impact / une coupe
+        a = fl if isinstance(fl, (int, float)) else fl["at"]
+        post.append(f"drawbox=x=0:y=0:w=iw:h=ih:color=white@0.55:t=fill:enable='between(t,{a:.2f},{a + 0.07:.2f})'")
     top_y = TOP_Y
     badge = b.get("badge")
     if badge and b["look"] == "vhs":
@@ -232,9 +301,11 @@ def build(b: dict, src: Path, out: Path, draft: bool = False) -> list[str]:
     if b.get("captions") == "auto":
         texts += auto_captions(b, src)
     elif isinstance(b.get("captions"), list):
-        texts += [{"pos": "middle", "style": "caption", **c} for c in b["captions"]]
+        cs = "pop" if b.get("caption_style") == "pop" else "caption"
+        texts += [{"pos": "middle", "style": cs, **c} for c in b["captions"]]
+    placed: list = []
     for t in texts:
-        post += text_block(t, middle_y, top_y)
+        post += text_block(t, middle_y, top_y, placed)
     if draft:
         post.append(f"scale={W // 2}:{H // 2}")
     f += "[v1]" + (",".join(post) if post else "null") + "[vout];"
@@ -266,6 +337,11 @@ def build(b: dict, src: Path, out: Path, draft: bool = False) -> list[str]:
         f += (f"[{k}:a]aresample=48000,atrim=duration={total:.3f},volume={vol_expr}:eval=frame,"
               f"afade=t=in:d=0.8[music];")
         layers.append("[music]")
+    for n, x in enumerate(sfx_list(b)):
+        src_expr, _ = SFX[x["type"]]
+        f += (f"{src_expr},aresample=48000,aformat=channel_layouts=stereo,volume={x.get('gain', 0.5)},"
+              f"adelay={int(x['at'] * 1000)}:all=1[fx{n}];")
+        layers.append(f"[fx{n}]")
     if len(layers) > 1:
         f += "".join(layers) + f"amix=inputs={len(layers)}:duration=first:normalize=0[amixed];"
         a_in = "[amixed]"
@@ -299,6 +375,14 @@ def render(path: Path, draft: bool = False) -> Path:
     out = RENDERS / f"{b['short']}{'_draft' if draft else ''}.mp4"
     media.run(build(b, src, out, draft))
     control_sheet(out, b["_total"], out.with_suffix(".jpg"))
+    if not draft:  # contrôle qualité automatique : docs/controle/<short>.md
+        try:
+            import qc
+            r = qc.check(out, b)
+            qc.report(b["short"], r, out)
+            print(f"  QC : {r['score']}/10" + "".join(f"\n    - {n}" for n in r["notes"]))
+        except Exception as e:  # noqa: BLE001
+            print("  ! contrôle qualité impossible :", e)
     return out
 
 

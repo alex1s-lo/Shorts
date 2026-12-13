@@ -27,7 +27,8 @@ METRICS = ["views_48h", "views_7d", "viewed_pct", "avg_view_pct"]
 def load(path: Path = RESULTS) -> list[dict]:
     if not path.exists():
         return []
-    rows = list(csv.DictReader(path.open(encoding="utf-8")))
+    with path.open(encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
     for r in rows:
         for k in FIELDS[3:]:
             r[k] = float(r[k]) if r.get(k) not in (None, "") else None

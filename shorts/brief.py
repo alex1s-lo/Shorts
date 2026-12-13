@@ -18,7 +18,8 @@ SERIES = {"souvenir", "devine", "disparu", "premier", "moment", "journee", "clas
 LAYOUTS = {"blur", "fill"}
 LOOKS = {"clean", "vhs"}
 POSITIONS = {"top", "middle", "bottom"}
-STYLES = {"hook", "plain", "question", "caption", "big"}
+STYLES = {"hook", "plain", "question", "caption", "big", "pop", "tiktok", "label"}
+SFX_TYPES = {"whoosh", "hit", "boom", "riser", "ding", "click", "tape"}
 
 
 class BriefError(ValueError):
@@ -49,6 +50,8 @@ def normalize(b: dict) -> dict:
     for sg in b["segments"]:  # montage : un passage peut venir d'une autre vidéo (`id` du passage)
         sg.setdefault("id", b.get("id"))
         sg.setdefault("source", b.get("source") if sg["id"] == b.get("id") else f'{sg["id"]}.mp4')
+    if b.get("beat"):
+        snap_to_beat(b)
     texts = [dict(t) for t in b.get("texts", [])]
     if b.get("hook", {}).get("text"):
         h = b["hook"]
@@ -79,6 +82,26 @@ def normalize(b: dict) -> dict:
     elif isinstance(b.get("badge"), str):
         b["badge"] = {"text": b["badge"]}
     return b
+
+
+def snap_to_beat(b: dict) -> None:
+    """`beat: {bpm, offset}` : décale (d'au plus un demi-temps) la fin de chaque passage pour que chaque coupe
+    tombe sur un temps du son ajouté dans l'appli (le son doit démarrer à 0 s du Short, à `offset` près)."""
+    period = 60 / b["beat"]["bpm"]
+    off = b["beat"].get("offset", 0.0)
+    every = b["beat"].get("every", 1)  # 2 = sur un temps sur deux, 4 = sur chaque mesure
+    t = 0.0
+    for sg in b["segments"][:-1]:
+        t += (sg["end"] - sg["start"]) / sg["speed"] + sg["hold"]
+        grid = period * every
+        target = off + round((t - off) / grid) * grid
+        delta = target - t
+        if abs(delta) <= grid / 2 and (sg["end"] - sg["start"]) / sg["speed"] + delta > 0.3:
+            if sg["hold"] and sg["hold"] + delta >= 0:
+                sg["hold"] = round(sg["hold"] + delta, 3)
+            else:
+                sg["end"] = round(sg["end"] + delta * sg["speed"], 3)
+            t = target
 
 
 def timeline_length(b: dict) -> float:
@@ -168,6 +191,28 @@ def check(b: dict, others: list[dict] | None = None) -> tuple[list[str], list[st
         if any(ord(c) > 0x2FFF for c in t.get("text", "")):
             warn.append(f"emoji/symbole dans « {t['text'][:30]} » : ffmpeg ne l'affichera pas en couleur")
     hooks = [t for t in b.get("texts", []) if t.get("style") == "hook"]
+    if hooks and len(hooks[0]["text"].split()) > 10:
+        warn.append(f"hook de {len(hooks[0]['text'].split())} mots : un hook se lit en 1 s (8 mots max)")
+    for x in b.get("sfx", []):
+        if x.get("type") not in SFX_TYPES:
+            err.append(f"sfx inconnu : {x.get('type')} (choix : {sorted(SFX_TYPES)})")
+        elif x.get("at", 0) > total:
+            err.append(f"sfx à {x['at']} s après la fin")
+    if b.get("beat") and not b.get("sound_in_app"):
+        warn.append("`beat` sans `sound_in_app` : sur quel son le montage est-il calé ?")
+    # Relance du regard : un changement (coupe, zoom, texte, tremblement, flash, bruitage) au moins toutes les 4 s
+    ev, t = [0.0, total], 0.0
+    for sg in b.get("segments", []):
+        t += (sg["end"] - sg["start"]) / sg.get("speed", 1) + sg.get("hold", 0)
+        ev.append(t)
+    ev += [z["at"] for z in b.get("zooms", [])] + [t_["start"] for t_ in b.get("texts", [])]
+    ev += [k["at"] for k in b.get("shakes", [])] + [x["at"] for x in b.get("sfx", [])]
+    ev += [f if isinstance(f, (int, float)) else f["at"] for f in b.get("flashes", [])]
+    ev = sorted(e for e in ev if 0 <= e <= total)
+    gaps = [(a, c) for a, c in zip(ev, ev[1:]) if c - a > 4.0]
+    for a, c in gaps:
+        warn.append(f"rien ne change entre {a:.1f} et {c:.1f} s ({c - a:.1f} s) : risque de swipe "
+                    "(coupe, zoom, texte ou effet toutes les 2-4 s)")
     if not hooks:
         warn.append("pas de hook texte au début")
     elif hooks[0]["start"] > 0.5:
