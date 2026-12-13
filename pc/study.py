@@ -43,8 +43,9 @@ def ytdlp(args: list[str], cookies: str | None) -> subprocess.CompletedProcess:
     return subprocess.run(cmd, capture_output=True, text=True)
 
 
-def search(q: str, n: int, cookies: str | None) -> list[dict]:
-    r = ytdlp(["--flat-playlist", "-J", f"ytsearch{n}:{q}"], cookies)
+def search(q: str, n: int, cookies: str | None, recent: bool = False) -> list[dict]:
+    """recent=True : les plus récents d'abord (ytsearchdate) au lieu des plus pertinents."""
+    r = ytdlp(["--flat-playlist", "-J", f"ytsearch{'date' if recent else ''}{n}:{q}"], cookies)
     if r.returncode:
         print("  recherche échouée :", q, r.stderr.strip()[-200:])
         return []
@@ -52,8 +53,8 @@ def search(q: str, n: int, cookies: str | None) -> list[dict]:
             if e.get("id") and (e.get("duration") or 999) <= 180]
 
 
-def fetch(vid: str, workdir: Path, cookies: str | None) -> tuple[dict, Path] | None:
-    url = f"https://www.youtube.com/shorts/{vid}"
+def fetch(vid: str, workdir: Path, cookies: str | None, url: str | None = None) -> tuple[dict, Path] | None:
+    url = url or f"https://www.youtube.com/shorts/{vid}"
     r = ytdlp(["-J", "--skip-download", "--write-comments", "--extractor-args",
                "youtube:max_comments=40,all,0,0;comment_sort=top", url], cookies)
     if r.returncode:
@@ -97,8 +98,10 @@ def study_one(info: dict, video: Path) -> dict:
     age = (date.today() - date(int(up[:4]), int(up[4:6]), int(up[6:]))).days if up else None
     views = info.get("view_count") or 0
     meta = {
-        "id": vid, "url": f"https://www.youtube.com/shorts/{vid}", "title": info.get("title"),
-        "channel": info.get("channel"), "channel_followers": info.get("channel_follower_count"),
+        "id": vid, "url": info.get("webpage_url") or f"https://www.youtube.com/shorts/{vid}",
+        "platform": "tiktok" if "tiktok" in (info.get("extractor") or "").lower() else "youtube",
+        "title": info.get("title"),
+        "channel": info.get("channel") or info.get("uploader"), "channel_followers": info.get("channel_follower_count"),
         "views": views, "likes": info.get("like_count"), "comments": info.get("comment_count"),
         "upload_date": f"{up[:4]}-{up[4:6]}-{up[6:]}" if up else None, "age_days": age,
         "views_per_day": round(views / max(age, 1)) if age is not None else None,

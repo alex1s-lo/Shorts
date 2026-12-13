@@ -45,8 +45,15 @@ sont sur la **timeline du Short** (0 = première image du Short).
 | `badge` | `"auto"`, un texte, ou `{"text", "vhs_date"}` | Saison et date. `auto` = d'après la date du catalogue (ou `played_date` du brief). **Interdit en série `devine`.** |
 | `game_crop` | fractions `x y w h` | Garder une partie de l'image (cacher pseudo, infos) |
 | `hook` | `text`, `until` (s, défaut 3) | Raccourci : texte en haut dès 0 s |
-| `texts` | `text`, `start`, `end`, `pos` (`top`/`middle`/`bottom`), `style` (`hook`/`plain`/`question`/`caption`/`big`), `scale` | Textes à l'écran |
-| `zooms` | `at`, `dur` (0,8), `scale` (1,15) | Punch-in sur un moment |
+| `texts` | `text`, `start`, `end`, `pos` (`top`/`middle`/`bottom`), `style` (`hook`/`plain`/`question`/`caption`/`big`/`pop`/`tiktok`/`label`), `scale`, `anim` (true/false) | Textes à l'écran. `tiktok` = noir sur bandeau blanc (natif) ; `label` = bandeau noir discret ; `pop` = 1-2 mots géants en majuscules. Les styles forts apparaissent en pop (fondu + montée) ; deux textes au même endroit s'empilent tout seuls |
+| `zooms` | `at`, `dur` (0,8), `scale` (1,15) | Punch-in (montée en 0,1 s) sur un moment |
+| `shakes` | `at`, `dur` (0,35), `amp` (18 px) | Tremblement d'impact (explosion, kill décisif) |
+| `flashes` | liste de temps (s) | Flash blanc de 0,07 s sur un impact ou une coupe |
+| `sfx` | `at`, `type` (`whoosh`/`hit`/`boom`/`riser`/`ding`/`click`/`tape`), `gain` (0,5) | Bruitages synthétisés (aucun droit) |
+| `auto_sfx` | `true` | Whoosh sur chaque coupe, hit sur chaque zoom, boom sur chaque tremblement |
+| `caption_style` | `"phrase"` (défaut) / `"pop"` | Sous-titres par 3 mots ou par 1-2 mots géants |
+| `beat` | `bpm`, `offset` (s, défaut 0), `every` (1 = chaque temps, 2, 4) | Recale chaque coupe sur un temps du son ajouté dans l'appli (le son démarre à 0 s du Short) |
+| `timeline` | liste de textes « 0-1.5 s : … » | Storyboard seconde par seconde (où le spectateur pourrait partir, et ce qui le retient) |
 | `voice` | `"remove"` (défaut), `"mute"` ou `"keep"` | `keep` : son du jeu intact, **seulement si personne ne parle** (vérifié avec la transcription, sinon erreur). `remove` : voix retirées (Demucs). `mute` : son du jeu coupé, musique/son de l'appli à la place |
 | `hide` | liste de `{x,y,w,h}` (fractions de l'image source) | Zones floutées. Défaut : coin haut gauche (pseudo). Ajouter le fil d'éliminations si un pseudo y est lisible |
 | `segments[].id` | id d'une autre vidéo | **Montage** : un passage peut venir d'une autre vidéo analysée (sa source = `<id>.mp4`) |

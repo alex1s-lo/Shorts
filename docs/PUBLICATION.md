@@ -5,12 +5,14 @@
 2. **Regarder la vidéo en entier sur le téléphone** avant de publier (son, texte lisible, rien de coupé).
 3. **YouTube** : Studio → Créer → Importer `video.mp4` ; copier `youtube.txt` ; dans « Vidéo liée »,
    choisir la vidéo d'origine (lien dans `youtube.txt`). Ou par API, ci-dessous.
+   Ajouter **dans l'appli** le son noté dans le fichier texte (volume 10-20 %, son du jeu audible).
 4. **TikTok** : importer le même `video.mp4` depuis le téléphone, coller `tiktok.txt`.
 5. **Instagram** : Reel avec le même `video.mp4`, coller `instagram.txt`.
    Jamais le fichier téléchargé depuis TikTok (filigrane = Reel moins recommandé).
-6. Le lendemain (48 h) et à 7 jours : relever les chiffres et lancer
-   `python -m shorts.learn add <short> youtube views_48h=… viewed_pct=… avg_view_pct=…`
-   (« Viewed vs swiped away » et « Average percentage viewed » dans Studio → Statistiques du Short).
+6. Noter chaque lien : `python pc/stats.py add <short> <lien>` (YouTube, TikTok, Instagram). Les vues
+   à 48 h et 7 jours se relèvent ensuite toutes seules (`pc/cycle.py`). En bonus, depuis YouTube Studio :
+   `python -m shorts.learn add <short> youtube viewed_pct=… avg_view_pct=…`
+   (« Viewed vs swiped away » et « Average percentage viewed » : non publics, à la main).
 
 Transfert vers le téléphone sans câble : dossier OneDrive / Google Photos du PC, ou envoi par e-mail à soi-même
 (un Short fait ~15-30 Mo).

@@ -129,6 +129,19 @@ class TestBrief(unittest.TestCase):
         self.assertEqual(title_warnings("The Fortnite Thanos mode (May 2018)"), [])
         self.assertTrue(title_warnings("TOP 1 !!! #fortnite"))
 
+    def test_snap_to_beat(self):
+        b = brief.normalize({**self.base, "beat": {"bpm": 120}, "sound_in_app": "x",
+                             "segments": [{"start": 0, "end": 3.2}, {"start": 10, "end": 11.9}, {"start": 20, "end": 22}]})
+        cuts = [b["segments"][0]["end"] - 0, (b["segments"][0]["end"]) + (b["segments"][1]["end"] - 10)]
+        for c in cuts:  # chaque coupe tombe sur un multiple de 0,5 s
+            self.assertAlmostEqual(c * 2, round(c * 2), places=2)
+
+    def test_dead_time_warning(self):
+        b = brief.normalize({**self.base, "segments": [{"start": 0, "end": 12}], "end_question": None})
+        self.assertTrue(any("rien ne change" in w for w in brief.check(b)[1]))
+        b2 = brief.normalize({**b, "zooms": [{"at": 3.5}, {"at": 7}], "sfx": [{"at": 10, "type": "hit"}]})
+        self.assertFalse(any("rien ne change" in w for w in brief.check(b2)[1]))
+
     def test_devine_badge(self):
         b = brief.normalize({**self.base, "series": "devine", "badge": "Season 4"})
         self.assertTrue(any("devine" in e for e in brief.check(b)[0]))
@@ -161,6 +174,13 @@ class TestRender(unittest.TestCase):
 
     def test_blur_clean(self):
         self._render({"zooms": [{"at": 1, "dur": 0.5}], "badge": "Season 4 · May 2018"})
+
+    def test_pro_effects(self):
+        self._render({"zooms": [{"at": 1, "dur": 0.5}], "shakes": [{"at": 2.5}], "flashes": [4.0],
+                      "auto_sfx": True, "sfx": [{"at": 0.1, "type": "riser"}, {"at": 5, "type": "ding"}],
+                      "texts": [{"text": "native tiktok text", "start": 1, "end": 3, "style": "tiktok"},
+                                {"text": "context", "start": 3, "end": 5, "style": "label", "pos": "bottom"}],
+                      "caption_style": "pop", "captions": [{"text": "no way", "start": 4, "end": 4.6}]})
 
     def test_fill_vhs(self):
         self._render({"layout": "fill", "look": "vhs", "game_crop": {"x": 0.1, "w": 0.9},
@@ -229,6 +249,64 @@ class TestRender(unittest.TestCase):
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "sine=f=900:d=2",
                         str(VOICE / "vo.m4a")], check=True)
         self._render({"voiceover": {"file": "vo.m4a", "at": 0.5}, "x": 1, "y": 2})
+
+
+class TestStatsAndQC(unittest.TestCase):
+    def test_stats_fill_48h_and_7d(self):
+        from datetime import date as d
+        from unittest import mock
+        import stats
+        from shorts import learn
+        with tempfile.TemporaryDirectory() as t:
+            t = Path(t)
+            res = t / "results.csv"
+            with mock.patch.object(stats, "PUBLISHED", t / "pub.csv"), \
+                    mock.patch.object(stats, "HISTORY", t / "hist.csv"), mock.patch.object(stats, "RESULTS", res):
+                stats.add("X_01", "https://youtube.com/shorts/abc", "2026-12-01")
+                stats.update(d(2026, 12, 3), fetcher=lambda u: {"views": 1500, "likes": 80, "comments": 9})
+                stats.update(d(2026, 12, 8), fetcher=lambda u: {"views": 9000, "likes": 300, "comments": 20})
+                row = learn.load(res)[0]
+        self.assertEqual((row["views_48h"], row["views_7d"]), (1500, 9000))
+
+    def test_planche_coverage(self):
+        from unittest import mock
+        import planche
+        with tempfile.TemporaryDirectory() as d:
+            d = Path(d)
+            (d / "V").mkdir()
+            for n in ("detail_10-29.5", "detail_30-49.5"):
+                (d / "V" / f"{n}.jpg").write_text("x")
+            with mock.patch.object(planche, "ANALYSIS", d):
+                self.assertTrue(planche.covered("V", 12, 49))
+                self.assertFalse(planche.covered("V", 12, 55))
+                self.assertFalse(planche.covered("V", 5, 20))
+
+    def test_still_stretches(self):
+        import qc
+        m = [0.05] * 10 + [0.001] * 40 + [0.05] * 10
+        self.assertEqual(qc.still_stretches(m), [(1.0, 5.0)])
+
+
+class TestScroll(unittest.TestCase):
+    def test_pepites_and_rising_sounds(self):
+        from datetime import date as d
+        from unittest import mock
+        import scroll
+        today = d(2026, 12, 13)
+        big = scroll.score({"url": "u1", "views": 3_000_000, "followers": 5_000_000, "upload_date": "20261203",
+                            "duration": 20, "sound": "Song A"}, today)
+        small = scroll.score({"url": "u2", "views": 400_000, "followers": 2_000, "upload_date": "20261208",
+                              "duration": 15, "sound": "Song B"}, today)
+        old = scroll.score({"url": "u3", "views": 9_000_000, "followers": 1_000, "upload_date": "20240101",
+                            "duration": 15, "sound": "Song B"}, today)
+        self.assertEqual(small["outlier"], 200.0)
+        hot = scroll.pick([big, small, old], days=21, k=2)
+        self.assertEqual([h["url"] for h in hot], ["u2", "u1"])  # la petite chaîne qui explose passe devant
+        with tempfile.TemporaryDirectory() as t, mock.patch.object(scroll, "VEILLE", Path(t)):
+            (Path(t) / "2026-12-06.json").write_text(json.dumps({"sounds": {"Song A": 1}}))
+            out = scroll.report([big, small, old], [{"title": "x", "niche": True}], hot, today).read_text("utf-8")
+        self.assertIn("| Song B | 2 | 0 | NOUVEAU |", out)
+        self.assertIn("| Song A | 1 | 1 | stable |", out)
 
 
 class TestAudio(unittest.TestCase):

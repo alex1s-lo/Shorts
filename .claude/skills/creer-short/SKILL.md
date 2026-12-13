@@ -36,6 +36,17 @@ Entrée : un id vidéo à l'état `analyzed` (sinon le premier de `python -m sho
   (bus, planeur, lieux disparus, armes, victoire) sur une musique sentimentale ajoutée dans l'appli.
   Ne pas hésiter à combiner plusieurs vidéos plutôt que d'étirer un seul clip moyen.
 
+## Penser comme un monteur pro (à chaque Short)
+Avant d'écrire le JSON, écrire le **storyboard** (`timeline`) seconde par seconde et, pour chaque tranche,
+répondre : *pourquoi quelqu'un qui scrolle resterait-il ici ?* Si la réponse est « il attend », couper.
+- 0-1,5 s : quelle image en mouvement + quel texte ouvrent une boucle ?
+- toutes les 2-4 s : quel changement (coupe, zoom, texte, bruitage) relance le regard ?
+- la récompense est-elle vers 70-85 % ? la fin donne-t-elle envie de revoir (boucle) ou de commenter ?
+- le son : son du jeu sans voix + son de l'appli ; si montage, coupes calées sur le BPM du son (`beat`).
+- chaque effet est-il motivé par le jeu ? (sinon c'est du slop : l'enlever)
+Outils : docs/PLAYBOOK.md section 3 (zooms, shakes, flashes, sfx, auto_sfx, caption_style, beat, styles
+`tiktok`/`label`/`pop`).
+
 ## 1. Se mettre dans le contexte (toujours)
 - Lire `docs/PLAYBOOK.md`, `docs/STRATEGIE.md` (sections 3, 3 bis et 4), `docs/HOOKS.md`,
   `docs/TITRES.md`, `docs/MUSIQUE.md`, `docs/TENDANCES.md` (tendances de la semaine).
@@ -50,6 +61,10 @@ Entrée : un id vidéo à l'état `analyzed` (sinon le premier de `python -m sho
 - **Ouvrir chaque `apercu_NN.jpg`** (une image toutes les N s, horodatée). Noter : lieux reconnaissables,
   skins, armes, objets disparus, événements (ciel, fusée, météorite), écran de victoire, temps morts.
 - Ouvrir les `mNN.jpg` des moments bruyants (5 images autour du pic).
+- **Monter à la demi-seconde** : ouvrir les `detail_<début>-<fin>.jpg` (une image toutes les 0,5 s) du
+  passage choisi. S'il n'y en a pas : ajouter `{"id", "start", "end"}` dans `data/demandes_planches.json`
+  (le PC les fabrique au prochain `pc/cycle.py`) et écrire le brief une fois les planches arrivées.
+  Placer zooms, tremblements, flashs, bruitages et textes sur l'image exacte (kill, explosion, bannière).
 - Lire `transcription.txt` s'il existe (ta voix d'époque = or pour un hook ou un sous-titre).
 - Dater : `shorts.seasons.season_for(date)` et `events_near(date)` ; la date de mise en ligne peut être
   postérieure à la partie : se fier aussi aux indices visuels.
@@ -63,22 +78,29 @@ Entrée : un id vidéo à l'état `analyzed` (sinon le premier de `python -m sho
 - Début **juste avant l'action** ; l'image à 0,2 s doit déjà accrocher.
 - Hook vrai et précis (inspiré de `docs/HOOKS.md`, jamais copié à l'identique) ; `hook_type` rempli.
 - 15-35 s ; `zooms` sur le moment clé ; `hold` + ralenti si une image mérite d'être figée.
-- `game_crop` pour masquer le pseudo (en 2018, il est souvent en bas à gauche ou dans le fil d'élimination :
-  vérifier sur les aperçus).
+- Pseudos : `hide` (coin haut gauche par défaut, + fil d'éliminations `{0,.62,.32,.20}` et « You
+  eliminated » `{.39,.655,.24,.055}` dès qu'il y a un kill) ; `game_crop` agrandit aussi le jeu.
 - `badge: "auto"` sauf en série `devine` ; `look: "vhs"` pour `souvenir`/`disparu` par défaut.
 - `end_question` adaptée ; `title` écrit pour la recherche (≠ hook, voir TITRES.md) ; 3-5 `hashtags`.
-- Son : garder le son du jeu ; `sound_in_app` = **toujours rempli** avec un son populaire des Shorts similaires
+- Son : garder le son du jeu (sans voix) ; `sound_in_app` = **toujours rempli** avec un son populaire des Shorts similaires
   (`study/README.md` section « Sons », sinon docs/MUSIQUE.md et docs/TENDANCES.md) ; `music` seulement avec une piste libre de droits déjà dans `D:\FortniteShorts\musique`.
-- `rationale` : pourquoi ce moment, ce hook, et la note /10 prévue (grille STRATEGIE section 4).
-- `python -m shorts.brief check` : zéro erreur ; traiter les avertissements.
+- `timeline` (storyboard) et effets du monteur (PLAYBOOK section 3), chacun motivé.
+- `rationale` : pourquoi ce moment, ce hook, l'angle (nostalgie ou autre, pour le maximum de vues),
+  et la note /10 prévue (grille STRATEGIE section 4).
+- `python -m shorts.brief check` : zéro erreur ; **traiter tous les avertissements** (« rien ne change
+  entre … » = swipe probable : corriger).
 
 ## 5. Monter et contrôler (seulement si tu tournes sur le PC)
 - `python pc/render.py --draft briefs/<short>.json` puis **ouvrir `renders/<short>_draft.jpg`**.
-- Noter le Short sur 10 (grille STRATEGIE section 4). < 7 : corriger le brief et recommencer.
+- Version finale : le contrôle qualité automatique écrit `docs/controle/<short>.md` (note /10, début mou,
+  images immobiles, voix encore audible, volume, boucle). **< 8 : corriger le brief et refaire.**
+- Hors PC (cloud) : après le passage de `pc/cycle.py`, lire `docs/controle/<short>.md`, regarder
+  `<short>_detail.jpg` (le Short entier, toutes les 0,5 s) et `<short>_son.png` (bande bleue = voix :
+  doit être vide). Juger comme un spectateur qui scrolle : où partirait-il ? Corriger le brief.
 - Version finale : `python pc/render.py briefs/<short>.json`, puis `python pc/package.py <short>`.
 
 ## 6. Terminer
 - `python -m shorts.queue set <id> briefed` (ou `rendered` si monté).
 - Commit + push (`briefs/`, `queue.json`).
-- Résumé à l'utilisateur : pour chaque Short, le hook, la série, la durée, la note /10, et s'il y a une
-  voix off à enregistrer (avec le texte). **Ne jamais publier sans son accord.**
+- Résumé à l'utilisateur, simple : pour chaque Short, le hook, l'angle, la durée, la note /10 et le son à
+  ajouter dans l'appli. **Ne jamais publier sans son accord.**

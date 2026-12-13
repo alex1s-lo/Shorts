@@ -16,13 +16,19 @@ Un Short = un brief réfléchi par un agent, pas du volume. L'utilisateur début
   `analysis/<id>/` (json + planches d'images), `briefs/`, `queue.json`, `catalog.json`, `study/`, `data/`, `docs/`.
 - Toujours `git pull` en début et commit + push en fin de tâche.
 
-## Circuit
+## Circuit (docs/ROUTINE.md ; état réel : `data/tableau.md`)
 `queue.json` : to_download → downloaded → analyzed → briefed → rendered → published (ou failed)
-1. PC : `pc/download.py` → `pc/analyze.py`        2. Agent : skill **creer-short** → `briefs/`
-3. PC : `pc/render.py` → `pc/package.py`            4. Utilisateur : valide et publie (docs/PUBLICATION.md)
-5. Agent : skill **bilan** avec les chiffres         6. Agent : skill **preparer-semaine**
-Apprentissage externe : `pc/study.py` puis skill **etudier-shorts** (+ `python -m shorts.titles study`).
-Chaque semaine : skill **veille-tendances**.
+- PC, chaque jour : `python pc/cycle.py` = pull, stats, téléchargement + analyse (chrono), planches
+  détaillées à 0,5 s (`pc/planche.py`, demandes de l'agent : `data/demandes_planches.json`), rendu +
+  contrôle qualité auto (`pc/qc.py` → `docs/controle/<short>.md`), `package.py`, `data/tableau.md`, push.
+- Agent : skill **creer-short** → `briefs/` (penser comme un monteur pro : docs/PLAYBOOK.md, storyboard
+  `timeline`, effets motivés) ; relire `docs/controle/` et refaire tout Short < 8/10.
+- Utilisateur : publie 1 Short/jour (docs/PUBLICATION.md), puis `python pc/stats.py add <short> <lien>`.
+- Agent chaque semaine : **bilan** → **veille-tendances** → **preparer-semaine** → **creer-short**.
+Apprentissage externe : `pc/study.py` (grands succès) et `pc/scroll.py` (l'agent qui scrolle : fil Shorts,
+récents, TikTok → pépites de la semaine et sons qui montent, `data/veille/`), puis skill **etudier-shorts**.
+Chaque semaine : skill **veille-tendances** (lit `data/veille/`). Le navigateur du scroll est anonyme :
+jamais le compte de l'utilisateur, aucun like/commentaire/abonnement.
 
 ## Documents à connaître
 - `docs/STRATEGIE.md` : le plan (séries, barre de qualité /10, calendrier, tests, décisions)
