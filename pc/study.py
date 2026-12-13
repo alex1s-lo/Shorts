@@ -43,13 +43,19 @@ def ytdlp(args: list[str], cookies: str | None) -> subprocess.CompletedProcess:
     return subprocess.run(cmd, capture_output=True, text=True)
 
 
-def search(q: str, n: int, cookies: str | None, recent: bool = False) -> list[dict]:
-    """recent=True : les plus récents d'abord au lieu des plus pertinents.
+# Filtres de la recherche YouTube (paramètre sp) : tri par nombre de vues + date de mise en ligne + < 4 min
+SP_TOP_MONTH = "CAMSBAgEGAE%3D"  # les plus vus publiés ce mois-ci
+SP_TOP_WEEK = "CAMSBAgDGAE%3D"   # les plus vus publiés cette semaine
+
+
+def search(q: str, n: int, cookies: str | None, recent: bool | str = False) -> list[dict]:
+    """recent=True : les PLUS VUS publiés ce mois-ci (« week » : cette semaine), au lieu des plus pertinents.
     (« ytsearchdate » n'existe plus dans yt-dlp 2026 : on passe par l'URL de recherche triée par date, Shorts / < 4 min.)"""
     if recent:
         from urllib.parse import quote_plus
         args = ["--flat-playlist", "-J", "--playlist-end", str(n),
-                f"https://www.youtube.com/results?search_query={quote_plus(q)}&sp=CAISAhgB"]
+                f"https://www.youtube.com/results?search_query={quote_plus(q)}"
+                f"&sp={SP_TOP_WEEK if recent == 'week' else SP_TOP_MONTH}"]
     else:
         args = ["--flat-playlist", "-J", f"ytsearch{n}:{q}"]
     r = ytdlp(args, cookies)
@@ -109,6 +115,7 @@ def study_one(info: dict, video: Path) -> dict:
         "platform": "tiktok" if "tiktok" in (info.get("extractor") or "").lower() else "youtube",
         "title": info.get("title"),
         "channel": info.get("channel") or info.get("uploader"), "channel_followers": info.get("channel_follower_count"),
+        "channel_url": info.get("channel_url") or info.get("uploader_url"),
         "views": views, "likes": info.get("like_count"), "comments": info.get("comment_count"),
         "upload_date": f"{up[:4]}-{up[4:6]}-{up[6:]}" if up else None, "age_days": age,
         "views_per_day": round(views / max(age, 1)) if age is not None else None,

@@ -309,6 +309,17 @@ class TestScroll(unittest.TestCase):
         self.assertIn("| Song A | 1 | 1 | stable |", out)
 
 
+class TestOutliers(unittest.TestCase):
+    def test_channel_outliers(self):
+        import scroll
+        ents = [{"id": str(i), "view_count": v} for i, v in
+                enumerate([900_000, 12_000, 10_000, 15_000, 8_000, 11_000, 9_000, 400_000, 13_000, 10_500])]
+        outs = scroll.channel_outliers(ents, recent=5)
+        self.assertEqual([o["id"] for o in outs], ["0"])  # 400 k est vieux (au-delà des 5 derniers)
+        self.assertGreater(outs[0]["channel_ratio"], 50)
+        self.assertEqual(scroll.channel_outliers(ents[:3]), [])  # trop peu de Shorts pour juger
+
+
 class TestAudio(unittest.TestCase):
     def test_tempo_and_cuts_on_beat(self):
         import numpy as np

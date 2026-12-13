@@ -1,13 +1,16 @@
 """PC : l'agent qui scrolle. Il voit ce que l'algorithme pousse CETTE SEMAINE, ce que la recherche ne montre pas.
 
-python pc/scroll.py                      tout : fil Shorts + récents + TikTok, puis étude des « pépites »
+python pc/scroll.py                      récents les plus vus + outliers des chaînes de la niche + étude des pépites
+python pc/scroll.py --intensif           phase d'apprentissage (beaucoup plus de requêtes et de chaînes)
+python pc/scroll.py --browser            essayer aussi le fil Shorts et TikTok (bloqués le 13/12/2026)
 python pc/scroll.py --feed 80 --study 12 --days 14
-python pc/scroll.py --no-browser         sans navigateur (récents par recherche seulement)
 
 1. **Fil YouTube Shorts** (navigateur anonyme, Playwright) : part de quelques Shorts Fortnite pour régler le fil,
    puis swipe comme un vrai spectateur : il reste 6-10 s sur ce qui parle de Fortnite/gaming et passe vite le
    reste, si bien que l'algorithme lui sert de plus en plus la niche. Il note chaque Short servi.
-2. **Récents** : Shorts Fortnite / nostalgie publiés ces derniers jours (recherche triée par date).
+2. **Récents qui marchent** : les Shorts les plus vus publiés cette semaine (ce mois en --intensif), par requête.
+2 bis. **Outliers des chaînes de la niche** : pour chaque chaîne vue (et celles de study/), ses Shorts récents qui
+   font au moins 3 fois sa médiane : le format a marché, pas la chaîne. (Remplace le fil quand il est bloqué.)
 3. **TikTok** (anonyme) : vidéos des hashtags Fortnite ; pour chacune les vues et **le nom exact du son**.
 4. Pour tout ce qui a été vu : vues, âge, abonnés de la chaîne -> **vues par jour** et **ratio vues/abonnés**
    (un Short à 300 k vues sur une chaîne de 2 k abonnés = une pépite : c'est le format qui a marché, pas la
@@ -174,7 +177,7 @@ def details(url: str, cookies: str | None) -> dict | None:
     return {"id": i.get("id"), "url": i.get("webpage_url") or url, "title": i.get("title"),
             "channel": i.get("channel") or i.get("uploader"), "followers": i.get("channel_follower_count"),
             "views": i.get("view_count"), "likes": i.get("like_count"), "comments": i.get("comment_count"),
-            "duration": i.get("duration"), "upload_date": up,
+            "duration": i.get("duration"), "upload_date": up, "channel_url": i.get("channel_url") or i.get("uploader_url"),
             "sound": study.sound_of({"track": i.get("track"), "artist": i.get("artist") or
                                      ", ".join(i.get("artists") or []) or None,
                                      "sound_in_description": study.sound_from_description(i.get("description") or "")})}
@@ -193,11 +196,34 @@ def score(d: dict, today: date | None = None) -> dict:
     return d
 
 
+def channel_shorts(channel_url: str, n: int, cookies: str | None) -> list[dict]:
+    """Les n derniers Shorts d'une chaîne (onglet Shorts, du plus récent au plus ancien), avec leurs vues."""
+    r = study.ytdlp(["--flat-playlist", "-J", "--playlist-end", str(n), channel_url.rstrip("/") + "/shorts"], cookies)
+    if r.returncode:
+        return []
+    return [e for e in json.loads(r.stdout).get("entries") or [] if e.get("id") and e.get("view_count") is not None]
+
+
+def channel_outliers(entries: list[dict], recent: int = 20, factor: float = 3.0, min_views: int = 20_000) -> list[dict]:
+    """La méthode des pros : un Short qui fait `factor` fois la médiane de SA chaîne, parmi ses `recent` derniers.
+    Ce n'est pas la chaîne qui a marché, c'est le format, le hook ou le son."""
+    views = sorted(e["view_count"] for e in entries)
+    if len(views) < 6:
+        return []
+    med = max(views[len(views) // 2], 1)
+    out = []
+    for e in entries[:recent]:
+        if e["view_count"] >= max(factor * med, min_views):
+            out.append({**e, "channel_ratio": round(e["view_count"] / med, 1), "channel_median": med})
+    return out
+
+
 def pick(items: list[dict], days: int, k: int) -> list[dict]:
     """Les k meilleures pépites récentes : vues/jour, bonus si la chaîne est petite (outlier)."""
     fresh = [d for d in items if d.get("age_days") and d["age_days"] <= days and (d.get("views") or 0) >= 20_000
              and (d.get("duration") or 0) <= 180]
-    return sorted(fresh, key=lambda d: -(d["views_per_day"] * (1 + min(d.get("outlier") or 1, 50) / 10)))[:k]
+    return sorted(fresh, key=lambda d: -(d["views_per_day"] * (1 + min(d.get("outlier") or 1, 50) / 10)
+                                          * (1 + min(d.get("channel_ratio") or 1, 20) / 5)))[:k]
 
 
 # ---------- 5. Rapport ----------
@@ -257,7 +283,10 @@ def main() -> None:
     p.add_argument("--feed", type=int, default=60, help="nombre de Shorts à swiper dans le fil")
     p.add_argument("--days", type=int, default=21, help="« récent » = publié il y a moins de N jours")
     p.add_argument("--study", type=int, default=10, help="pépites à étudier en détail (images + son)")
-    p.add_argument("--no-browser", action="store_true")
+    p.add_argument("--no-browser", action="store_true", help="(défaut) sans navigateur")
+    p.add_argument("--browser", action="store_true",
+                   help="essayer le fil Shorts et TikTok dans un navigateur anonyme (bloqués par YouTube/TikTok le 13/12/2026)")
+    p.add_argument("--channels", type=int, default=25, help="chaînes de la niche dont on cherche les outliers")
     p.add_argument("--no-tiktok", action="store_true")
     p.add_argument("--show", action="store_true", help="voir le navigateur (sinon invisible)")
     p.add_argument("--cookies-from", help="pour yt-dlp seulement (accord de l'utilisateur), jamais le navigateur")
@@ -269,7 +298,9 @@ def main() -> None:
     ck = a.cookies_from
     urls: dict[str, dict] = {}
     feed: list[dict] = []
-    if not a.no_browser:
+    if a.intensif:
+        a.channels = max(a.channels, 50)
+    if a.browser and not a.no_browser:
         bubbles = BUBBLES if a.intensif else {"": SEEDS_QUERIES}
         for name, queries in bubbles.items():
             seeds = [e["id"] for q in queries for e in study.search(q, 5, ck)]
@@ -291,7 +322,7 @@ def main() -> None:
             except Exception as e:  # noqa: BLE001
                 print("  ! TikTok impossible :", str(e)[:200])
     for q in (study.QUERIES + study.QUERIES_GENERAL) if a.intensif else RECENT_QUERIES:
-        for e in study.search(q, 80 if a.intensif else 40, ck, recent=True):
+        for e in study.search(q, 80 if a.intensif else 40, ck, recent="month" if a.intensif else "week"):
             if (e.get("view_count") or 0) >= 5_000:
                 urls.setdefault(f"https://www.youtube.com/shorts/{e['id']}", {"seen_in": f"récents : {q}"})
     print(f"\n{len(urls)} vidéos à mesurer")
@@ -300,6 +331,32 @@ def main() -> None:
         d = details(url, ck)
         if d and d.get("views") is not None:
             items.append(score({**d, **extra}))
+    # Outliers par chaîne : les chaînes de la niche (vues ci-dessus + celles déjà étudiées)
+    chans: dict[str, str] = {}
+    for d in items:
+        if d.get("channel_url") and NICHE.search(d.get("title") or ""):
+            chans.setdefault(d["channel_url"], d.get("channel") or "")
+    for mp in (study.STUDY.glob("*/meta.json") if study.STUDY.exists() else []):
+        m = json.loads(mp.read_text("utf-8"))
+        if not m.get("channel_url") and a.intensif:  # anciennes fiches : retrouver la chaîne une fois pour toutes
+            d = details(m["url"], ck)
+            if d and d.get("channel_url"):
+                m["channel_url"] = d["channel_url"]
+                mp.write_text(json.dumps(m, indent=1, ensure_ascii=False) + "\n", "utf-8")
+        if m.get("channel_url"):
+            chans.setdefault(m["channel_url"], m.get("channel") or "")
+    seen_ids = {d.get("id") for d in items}
+    for curl, cname in list(chans.items())[:a.channels]:
+        outs = channel_outliers(channel_shorts(curl, 60, ck))
+        print(f"  chaîne {cname[:30]:30} : {len(outs)} outlier(s)")
+        for e in outs:
+            if e["id"] in seen_ids:
+                continue
+            d = details(f"https://www.youtube.com/shorts/{e['id']}", ck)
+            if d and d.get("views") is not None:
+                items.append(score({**d, "seen_in": f"outlier de {cname} (x{e['channel_ratio']} sa médiane)",
+                                    "channel_ratio": e["channel_ratio"]}))
+                seen_ids.add(e["id"])
     hot = pick(items, a.days, a.study)
     done = {p.name for p in study.STUDY.iterdir()} if study.STUDY.exists() else set()
     tmp = Path(tempfile.mkdtemp())
