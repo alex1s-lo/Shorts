@@ -9,8 +9,13 @@ Mis à jour le 2026-12-13 (V2 des Shorts).
 - Vidéos Fortnite 2018 téléchargées et analysées : `cAasi_4mexM` (2018-01-26), `nWXC_cg8HDc` (02-14), `Q-xbWe5uB00` (02-20),
   `qB3gevNcbZ4` (03-02), `7-RH1XwBED0` (03-23).
 - V2 rendue en final + `package.py` pour les 6 briefs (`renders\a_poster\`). Whisper sur chaque .mp4 final : 0 mot (aucune voix).
-- `study.py` : l'utilisateur a écrit « Oui » dans la session PC (14 déc. 2026, après la question « étudier des Shorts populaires
-  avec ta session Opera GX, 40 + ~8 moyens, sans garder les vidéos »). Lancé après les rendus.
+- `study.py --general` : l'utilisateur a écrit « Oui » dans la session PC (après la question « étudier des Shorts populaires
+  avec ta session Opera GX, 40 + ~8 moyens, sans garder les vidéos »). Lancé avec les cookies Opera GX, version avec analyse du son
+  (commit 48dd486, relancée après un premier essai sans son.png supprimé).
+  Résultat : **48 Shorts étudiés** (`study/<id>/`, 48 `son.png`, README.md avec tableau), 0 vidéo gardée (12 Mo au total).
+  Échecs : non comptés précisément (journal de la console tronqué aux 40 dernières lignes ; ces 40 lignes sont toutes « OK »,
+  vues de 29 mille à 3 millions ; le tableau de study/README.md liste les 48 Shorts réussis).
+  Note : le haut du tableau contient surtout des Shorts officiels Fortnite et des chaînes à gros budget, pas des clips nostalgie perso.
 
 ## Les 6 Shorts V2 : notes honnêtes /10 (grille de STRATEGIE.md, objectif = max de vues)
 
