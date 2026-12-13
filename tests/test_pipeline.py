@@ -1,0 +1,132 @@
+"""Tests : python -m unittest discover tests   (ffmpeg requis pour les tests de rendu)"""
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+from datetime import date
+from pathlib import Path
+
+TMP = Path(tempfile.mkdtemp(prefix="shorts_test_"))
+os.environ["SHORTS_DIR"] = str(TMP / "work")
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "pc"))
+
+from shorts import brief, catalog, prioritize, queue, seasons  # noqa: E402
+
+HAS_FFMPEG = shutil.which("ffmpeg") is not None
+
+
+class TestQueue(unittest.TestCase):
+    def test_cycle(self):
+        q = TMP / "q.json"
+        queue.add("abc", "note", path=q)
+        queue.add("abc", "doublon", path=q)
+        self.assertEqual(len(queue.load(q)), 1)
+        queue.set_state("abc", "downloaded", path=q)
+        self.assertEqual(queue.with_state("downloaded", path=q)[0]["id"], "abc")
+        with self.assertRaises(ValueError):
+            queue.set_state("abc", "nimporte", path=q)
+
+
+class TestCatalog(unittest.TestCase):
+    def test_merge_keeps_known_values(self):
+        m = catalog.merge([{"id": "a", "title": "T", "views": 5}], [{"id": "a", "title": None, "upload_date": "2018-05-01"}])
+        self.assertEqual(m[0], {"id": "a", "title": "T", "views": 5, "upload_date": "2018-05-01"})
+
+    def test_csv_dates(self):
+        import catalog as pc_catalog
+        self.assertEqual(pc_catalog.parse_date("5 mars 2018"), "2018-03-05")
+        self.assertEqual(pc_catalog.parse_date("Mar 5, 2018"), "2018-03-05")
+        self.assertEqual(pc_catalog.parse_date("2019-07-03T10:00:00Z"), "2019-07-03")
+        self.assertIsNone(pc_catalog.parse_date("n'importe quoi"))
+
+
+class TestSeasons(unittest.TestCase):
+    def test_lookup(self):
+        self.assertEqual(seasons.season_for(date(2018, 5, 20))[0], "C1S4")
+        self.assertEqual(seasons.season_for(date(2017, 12, 14))[0], "C1S2")
+        self.assertIsNone(seasons.season_for(date(2016, 1, 1)))
+        self.assertEqual(seasons.label(date(2018, 5, 20)), "Saison 4 · mai 2018")
+
+    def test_no_gaps_chapter1(self):
+        s = [x for x in seasons.SEASONS if x[0].startswith("C1")]
+        for a, b in zip(s, s[1:]):
+            self.assertLessEqual((b[2] - a[3]).days, 1, f"trou entre {a[0]} et {b[0]}")
+
+
+class TestPrioritize(unittest.TestCase):
+    def test_nostalgia_beats_recent(self):
+        old = {"id": "1", "title": "Mon premier top 1 solo", "upload_date": "2018-03-02", "duration": 600}
+        new = {"id": "2", "title": "partie chill", "upload_date": "2022-03-02", "duration": 600}
+        self.assertGreater(prioritize.score(old)[0], prioritize.score(new)[0])
+        self.assertIn("mode Thanos (+3)", prioritize.score({"id": "3", "title": "THANOS !!"})[1])
+
+
+class TestBrief(unittest.TestCase):
+    base = {"id": "X", "source": "X.mp4", "series": "souvenir", "title": "t",
+            "segments": [{"start": 10, "end": 20}, {"start": 30, "end": 32, "speed": 0.5, "hold": 1}],
+            "hook": {"text": "Hook", "until": 2}, "end_question": "Tu y jouais ?"}
+
+    def test_timeline_and_shortcuts(self):
+        b = brief.normalize(self.base)
+        self.assertAlmostEqual(b["_total"], 10 + 4 + 1)
+        self.assertEqual(b["texts"][0]["style"], "hook")
+        self.assertEqual(b["texts"][-1]["start"], 15 - 2.5)
+        self.assertEqual(brief.check(b)[0], [])
+
+    def test_errors(self):
+        b = brief.normalize({**self.base, "segments": [{"start": 5, "end": 4}], "layout": "x"})
+        err, _ = brief.check(b)
+        self.assertTrue(any("fin <= début" in e for e in err))
+        self.assertTrue(any("layout" in e for e in err))
+
+    def test_duplicate_hook(self):
+        a = brief.normalize({**self.base, "short": "X_01"})
+        b = brief.normalize({**self.base, "short": "X_02", "title": "autre"})
+        self.assertTrue(any("hook identique" in e for e in brief.check(b, [a])[0]))
+
+    def test_devine_badge(self):
+        b = brief.normalize({**self.base, "series": "devine", "badge": "Saison 4"})
+        self.assertTrue(any("devine" in e for e in brief.check(b)[0]))
+
+
+@unittest.skipUnless(HAS_FFMPEG, "ffmpeg absent")
+class TestRender(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        from shorts.config import SOURCES
+        SOURCES.mkdir(parents=True, exist_ok=True)
+        cls.src = SOURCES / "SYN.mp4"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "testsrc2=size=640x360:rate=30:d=20",
+                        "-f", "lavfi", "-i", "sine=f=300:d=20", "-shortest", "-c:v", "libx264", "-preset",
+                        "ultrafast", "-c:a", "aac", str(cls.src)], check=True)
+
+    def _render(self, extra):
+        import render
+        p = TMP / f"SYN_{len(extra)}.json"
+        p.write_text(json.dumps({"id": "SYN", "source": "SYN.mp4", "series": "moment", "title": f"t{len(extra)}",
+                                 "segments": [{"start": 2, "end": 6}, {"start": 8, "end": 9, "speed": 0.5, "hold": 0.5}],
+                                 "hook": {"text": f"Un hook assez long pour tenir sur deux lignes {len(extra)}"},
+                                 **extra}), "utf-8")
+        out = render.render(p, draft=True)
+        dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of",
+                                    "csv=p=0", str(out)], capture_output=True, text=True).stdout)
+        self.assertAlmostEqual(dur, 4 + 2 + 0.5, delta=0.15)
+        self.assertTrue(out.with_suffix(".jpg").exists())
+        return out
+
+    def test_blur_clean(self):
+        self._render({"zooms": [{"at": 1, "dur": 0.5}], "badge": "Saison 4 · mai 2018"})
+
+    def test_fill_vhs(self):
+        self._render({"layout": "fill", "look": "vhs", "game_crop": {"x": 0.1, "w": 0.9},
+                      "badge": {"text": "Saison 4", "vhs_date": "MAI. 14 2018"},
+                      "captions": [{"text": "mot mot mot", "start": 1, "end": 2}]})
+
+
+if __name__ == "__main__":
+    unittest.main()

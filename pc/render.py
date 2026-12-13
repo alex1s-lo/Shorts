@@ -1,40 +1,75 @@
-"""PC : monte un Short à partir d'un brief écrit par Claude (briefs/<short_id>.json).
+"""PC : monte un Short à partir d'un brief (briefs/<short>.json). Format : docs/BRIEF.md
 
-python pc/render.py briefs/cAasi_4mexM_01.json      (un brief)
-python pc/render.py                                 (tous les briefs pas encore rendus)
-Format du brief : voir docs/BRIEF.md
+python pc/render.py                       tous les briefs pas encore rendus
+python pc/render.py briefs/x_01.json      un brief précis (re-rendu forcé)
+Options : --draft (540x960 rapide, pour vérifier), --force (tout refaire)
+
+Pour chaque Short : renders/<short>.mp4 + renders/<short>.jpg (planche de contrôle : 0,2 s, 1 s, 2 s, 3 s,
+milieu, fin) que l'agent DOIT regarder avant de proposer la publication.
 """
-import json
-import os
-import subprocess
+from __future__ import annotations
+
+import argparse
 import sys
 import tempfile
 import textwrap
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from shorts import queue  # noqa: E402
+from shorts import brief as briefs, media, queue, transcribe  # noqa: E402
 from shorts.config import BRIEFS, RENDERS, SOURCES  # noqa: E402
 
 W, H = 1080, 1920
-FONTS = ["C:/Windows/Fonts/arialbd.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
-         "/System/Library/Fonts/Supplemental/Arial Bold.ttf"]
+# Zones sûres (TikTok / Reels / Shorts) : rien d'important au-dessus de 210 px ni sous 1600 px,
+# ni dans les 140 px de droite entre 900 et 1700 px (boutons j'aime / commentaires).
+TOP_Y, BOTTOM_LIMIT = 250, 1560
+STYLE = {  # taille, couleur, bordure
+    "hook": (74, "white", 7), "big": (108, "white", 9), "plain": (56, "white", 6),
+    "question": (64, "0xFFE14D", 7), "caption": (66, "white", 7),
+}
+TMP = Path(tempfile.mkdtemp(prefix="shorts_"))
+_n = 0
 
 
-def esc(p: str) -> str:
-    return p.replace("\\", "/").replace(":", "\\:").replace("'", "\\'")
+def textfile(s: str) -> str:
+    global _n
+    _n += 1
+    p = TMP / f"t{_n}.txt"
+    p.write_text(s, "utf-8")
+    return media.esc(str(p))
 
 
-def probe(video: Path) -> tuple[int, int, float]:
-    out = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
-                          "stream=width,height,r_frame_rate", "-of", "csv=p=0", str(video)],
-                         capture_output=True, text=True, check=True).stdout.strip().split(",")
-    num, den = out[2].split("/")
-    return int(out[0]), int(out[1]), min(60.0, float(num) / float(den))
+def drawtext(text: str, x: str, y: float | str, size: int, color: str, border: int, start: float, end: float,
+             mono: bool = False, box: bool = False) -> str:
+    boxo = ":box=1:boxcolor=black@0.55:boxborderw=16" if box else ""
+    return (f"drawtext=textfile='{textfile(text)}'{media.font_opt(mono)}:fontsize={size}:fontcolor={color}:"
+            f"borderw={border}:bordercolor=black{boxo}:x={x}:y={y}:enable='between(t,{start:.2f},{end:.2f})'")
+
+
+def lines_for(text: str, size: int) -> list[str]:
+    width = max(8, int(980 / (size * 0.56)))
+    out = []
+    for para in text.split("\n"):
+        out += textwrap.wrap(para, width) or [""]
+    return out
+
+
+def text_block(t: dict, layout: str, top_y: int) -> list[str]:
+    size, color, border = STYLE[t["style"]]
+    size = int(size * t.get("scale", 1))
+    lines = lines_for(t["text"], size)
+    lh = int(size * 1.2)
+    if t["pos"] == "top":
+        y0 = top_y
+    elif t["pos"] == "middle":
+        y0 = 1290 if layout == "blur" else 1150
+    else:
+        y0 = BOTTOM_LIMIT - lh * len(lines)
+    return [drawtext(ln, "(w-text_w)/2", y0 + i * lh, size, color, border, t["start"], t["end"])
+            for i, ln in enumerate(lines)]
 
 
 def zoom_expr(zooms: list[dict]) -> str:
-    """Punch-in : zoom progressif vers `scale` puis retour, aux instants donnés (timeline du Short)."""
     e = "1"
     for z in zooms:
         a, d, s = z["at"], z.get("dur", 0.8), z.get("scale", 1.15)
@@ -42,66 +77,139 @@ def zoom_expr(zooms: list[dict]) -> str:
     return e
 
 
-def build(brief: dict, src: Path, out: Path, font: str | None) -> list[str]:
-    sw, sh, fps = probe(src)
-    segs = brief["segments"]
-    total = sum(s["end"] - s["start"] for s in segs)
+def atempo(speed: float) -> str:
+    parts = []
+    while speed < 0.5:
+        parts.append("atempo=0.5")
+        speed /= 0.5
+    while speed > 2.0:
+        parts.append("atempo=2.0")
+        speed /= 2.0
+    parts.append(f"atempo={speed:.4f}")
+    return ",".join(parts)
+
+
+def auto_captions(b: dict, src: Path) -> list[dict]:
+    """Sous-titres mot à mot (groupes de 3 mots max) recalés sur la timeline du Short."""
+    if not transcribe.available():
+        print("  ! sous-titres auto demandés mais faster-whisper absent (pip install faster-whisper)")
+        return []
+    out, offset = [], 0.0
+    for s in b["segments"]:
+        wav = TMP / f"seg{offset:.0f}.wav"
+        media.run(["ffmpeg", "-v", "error", "-y", "-ss", str(s["start"]), "-t", str(s["end"] - s["start"]),
+                   "-i", str(src), "-vn", "-ac", "1", "-ar", "16000", str(wav)])
+        ws = transcribe.words(wav, b.get("language", "fr")) or []
+        group: list[dict] = []
+        for w in ws + [None]:
+            if w is not None and len(group) < 3 and (not group or w["end"] - group[0]["start"] < 1.3):
+                group.append(w)
+                continue
+            if group:
+                out.append({"text": " ".join(g["w"] for g in group), "pos": "middle", "style": "caption",
+                            "start": offset + group[0]["start"] / s["speed"],
+                            "end": offset + group[-1]["end"] / s["speed"] + 0.05})
+            group = [w] if w is not None else []
+        offset += (s["end"] - s["start"]) / s["speed"] + s["hold"]
+    return out
+
+
+def build(b: dict, src: Path, out: Path, draft: bool = False) -> list[str]:
+    sw, sh, fps = media.probe(src)
+    segs, total = b["segments"], b["_total"]
     args = ["ffmpeg", "-v", "error", "-y"]
     for s in segs:
-        args += ["-ss", str(s["start"]), "-t", str(s["end"] - s["start"]), "-i", str(src)]
-    f = "".join(f"[{i}:v][{i}:a]" for i in range(len(segs)))
-    f += f"concat=n={len(segs)}:v=1:a=1[v0][a0];"
+        args += ["-ss", f"{s['start']:.3f}", "-t", f"{s['end'] - s['start']:.3f}", "-i", str(src)]
+    f = ""
+    for i, s in enumerate(segs):
+        hold = f",tpad=stop_mode=clone:stop_duration={s['hold']}" if s["hold"] else ""
+        apad = f",apad=pad_dur={s['hold']}" if s["hold"] else ""
+        f += (f"[{i}:v]setpts=(PTS-STARTPTS)/{s['speed']},fps={fps},setsar=1{hold}[sv{i}];"
+              f"[{i}:a]asetpts=PTS-STARTPTS,aresample=48000,{atempo(s['speed'])}{apad}[sa{i}];")
+    f += "".join(f"[sv{i}][sa{i}]" for i in range(len(segs))) + f"concat=n={len(segs)}:v=1:a=1[v0][a0];"
 
-    c = {"x": 0, "y": 0, "w": 1, "h": 1, **brief.get("game_crop", {})}
+    c = {"x": 0, "y": 0, "w": 1, "h": 1, **b["game_crop"]}
     cw, ch = int(sw * c["w"]) // 2 * 2, int(sh * c["h"]) // 2 * 2
-    f += f"[v0]crop={cw}:{ch}:{int(sw * c['x'])}:{int(sh * c['y'])},fps={fps},setsar=1[vc];"
-    z = zoom_expr(brief.get("zooms", []))
-    zp = f"zoompan=z='{z}':d=1:x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2':fps={fps}"
-
-    if brief.get("layout", "blur") == "fill":
+    f += f"[v0]crop={cw}:{ch}:{int(sw * c['x'])}:{int(sh * c['y'])}[vc];"
+    zp = f"zoompan=z='{zoom_expr(b['zooms'])}':d=1:x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2':fps={fps}"
+    if b["layout"] == "fill":
         f += f"[vc]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},{zp}:s={W}x{H}[v1];"
     else:
         fh = round(W * ch / cw / 2) * 2
         f += (f"[vc]split[a][b];[a]scale={W}:{H}:force_original_aspect_ratio=increase,"
-              f"crop={W}:{H},boxblur=20:2,eq=brightness=-0.15[bg];"
+              f"crop={W}:{H},boxblur=22:2,eq=brightness=-0.18:saturation=1.1[bg];"
               f"[b]scale={W}:{fh},{zp}:s={W}x{fh}[fg];[bg][fg]overlay=0:(H-h)/2[v1];")
 
-    last = "[v1]"
-    hook = brief.get("hook")
-    if hook and hook.get("text"):
-        tf = Path(tempfile.mkdtemp()) / "hook.txt"
-        tf.write_text("\n".join(textwrap.wrap(hook["text"], 18)), "utf-8")
-        ff = f":fontfile='{esc(font)}'" if font else ""
-        f += (f"[v1]drawtext=textfile='{esc(str(tf))}'{ff}:fontsize=78:fontcolor=white:"
-              f"borderw=7:bordercolor=black:line_spacing=12:x=(w-text_w)/2:y=h*0.13:"
-              f"enable='lt(t,{hook.get('until', 3)})'[v2];")
-        last = "[v2]"
-    f += f"[a0]afade=t=out:st={max(0, total - 0.4)}:d=0.4[a1]"
-    return args + ["-filter_complex", f, "-map", last, "-map", "[a1]", "-c:v", "libx264",
-                   "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p", "-c:a", "aac",
-                   "-b:a", "160k", "-movflags", "+faststart", str(out)]
+    post = []
+    if b["look"] == "vhs":
+        post.append("noise=alls=9:allf=t,eq=saturation=1.25:contrast=1.08:gamma=0.96,rgbashift=rh=3:bh=-3,"
+                    "drawgrid=w=iw:h=4:t=1:c=black@0.10,vignette=angle=PI/5")
+    top_y = TOP_Y
+    badge = b.get("badge")
+    if badge and b["look"] == "vhs":
+        post.append(drawtext("PLAY", "80", TOP_Y - 10, 46, "white", 3, 0, min(2.5, total), mono=True))
+        if badge.get("vhs_date"):
+            post.append(drawtext(badge["vhs_date"], "80", BOTTOM_LIMIT - 70, 50, "white", 3, 0, total, mono=True))
+        post.append(drawtext(badge["text"], "80", BOTTOM_LIMIT - 130, 38, "white@0.9", 3, 0, total, mono=True))
+        top_y = TOP_Y + 80
+    elif badge:
+        post.append(drawtext(badge["text"], "(w-text_w)/2", TOP_Y, 40, "white", 0, 0, total, box=True))
+        top_y = TOP_Y + 90
+    texts = list(b["texts"])
+    if b.get("captions") == "auto":
+        texts += auto_captions(b, src)
+    elif isinstance(b.get("captions"), list):
+        texts += [{"pos": "middle", "style": "caption", **c} for c in b["captions"]]
+    for t in texts:
+        post += text_block(t, b["layout"], top_y)
+    if draft:
+        post.append(f"scale={W // 2}:{H // 2}")
+    f += "[v1]" + (",".join(post) if post else "null") + "[vout];"
+    f += (f"[a0]loudnorm=I=-14:TP=-1.5:LRA=11,afade=t=in:d=0.05,"
+          f"afade=t=out:st={max(0, total - 0.4):.2f}:d=0.4[aout]")
+    enc = ["-preset", "ultrafast", "-crf", "28"] if draft else ["-preset", "medium", "-crf", "19"]
+    return args + ["-filter_complex", f, "-map", "[vout]", "-map", "[aout]", "-c:v", "libx264", *enc,
+                   "-pix_fmt", "yuv420p", "-r", str(fps), "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
+                   "-movflags", "+faststart", "-t", f"{total:.3f}", str(out)]
 
 
-def render(brief_path: Path) -> Path:
-    brief = json.loads(brief_path.read_text("utf-8"))
-    src = SOURCES / brief["source"]
+def control_sheet(video: Path, total: float, out: Path) -> None:
+    times = [0.2, 1, 2, 3, total / 2, max(0.2, total - 0.3)]
+    media.strip(video, [t for t in times if t < total], out, width=216, cols=6)
+
+
+def render(path: Path, draft: bool = False) -> Path:
+    b = briefs.load(path)
+    err, warn = briefs.check(b, briefs.all_briefs())
+    for w in warn:
+        print("  !", w)
+    if err:
+        raise SystemExit(f"Brief {path.name} invalide :\n  " + "\n  ".join(err))
+    src = Path(b["source"]) if Path(b["source"]).is_absolute() else SOURCES / b["source"]
+    if not src.exists():
+        raise SystemExit(f"Source introuvable : {src}")
     RENDERS.mkdir(parents=True, exist_ok=True)
-    out = RENDERS / f"{brief_path.stem}.mp4"
-    font = os.environ.get("SHORTS_FONT") or next((p for p in FONTS if Path(p).exists()), None)
-    subprocess.run(build(brief, src, out, font), check=True)
+    out = RENDERS / f"{b['short']}{'_draft' if draft else ''}.mp4"
+    media.run(build(b, src, out, draft))
+    control_sheet(out, b["_total"], out.with_suffix(".jpg"))
     return out
 
 
 def main() -> None:
-    paths = [Path(p) for p in sys.argv[1:]] or sorted(BRIEFS.glob("*.json"))
-    for p in paths:
-        out = RENDERS / f"{p.stem}.mp4"
-        if out.exists() and not sys.argv[1:]:
+    p = argparse.ArgumentParser()
+    p.add_argument("briefs", nargs="*", type=Path)
+    p.add_argument("--draft", action="store_true")
+    p.add_argument("--force", action="store_true")
+    a = p.parse_args()
+    paths = a.briefs or sorted(BRIEFS.glob("*.json"))
+    for path in paths:
+        if not a.briefs and not a.force and (RENDERS / f"{path.stem}.mp4").exists():
             continue
-        print("OK", render(p))
-        vid = json.loads(p.read_text("utf-8"))["id"]
-        if not any(not (RENDERS / f"{b.stem}.mp4").exists()
-                   for b in BRIEFS.glob(f"{vid}_*.json")):
+        print("…", path.name)
+        print("OK", render(path, a.draft))
+        vid = briefs.load(path)["id"]
+        if not a.draft and queue.get(vid) and all((RENDERS / f"{q.stem}.mp4").exists()
+                                                  for q in BRIEFS.glob(f"{vid}_*.json")):
             queue.set_state(vid, "rendered")
 
 

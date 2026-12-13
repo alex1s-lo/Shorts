@@ -1,0 +1,180 @@
+"""Lecture et vérification des briefs (briefs/<short>.json). Format : docs/BRIEF.md
+
+python -m shorts.brief check [fichiers...]   vérifie tous les briefs (ou ceux donnés)
+"""
+from __future__ import annotations
+
+import json
+import sys
+from datetime import date
+from pathlib import Path
+
+from shorts import catalog
+from shorts.config import ANALYSIS, BRIEFS
+from shorts.seasons import label
+
+SERIES = {"souvenir", "devine", "disparu", "premier", "moment", "classement", "autre"}
+LAYOUTS = {"blur", "fill"}
+LOOKS = {"clean", "vhs"}
+POSITIONS = {"top", "middle", "bottom"}
+STYLES = {"hook", "plain", "question", "caption", "big"}
+
+
+class BriefError(ValueError):
+    pass
+
+
+def load(path: Path) -> dict:
+    b = json.loads(Path(path).read_text("utf-8"))
+    b.setdefault("short", Path(path).stem)
+    return normalize(b)
+
+
+def normalize(b: dict) -> dict:
+    """Valeurs par défaut + raccourcis (hook, end_question) convertis en `texts`."""
+    b = dict(b)
+    b.setdefault("layout", "blur")
+    b.setdefault("look", "clean")
+    b.setdefault("zooms", [])
+    b.setdefault("game_crop", {})
+    b["segments"] = [{"speed": 1.0, "hold": 0.0, **s} for s in b.get("segments", [])]
+    texts = [dict(t) for t in b.get("texts", [])]
+    if b.get("hook", {}).get("text"):
+        h = b["hook"]
+        texts.insert(0, {"text": h["text"], "start": 0, "end": h.get("until", 3), "pos": "top", "style": "hook"})
+    total = timeline_length(b)
+    if b.get("end_question"):
+        q = b["end_question"]
+        q = {"text": q} if isinstance(q, str) else q
+        dur = q.get("dur", 2.5)
+        texts.append({"text": q["text"], "start": max(0, total - dur), "end": total, "pos": "top", "style": "question"})
+    for t in texts:
+        t.setdefault("start", 0)
+        t.setdefault("end", total)
+        t.setdefault("pos", "top")
+        t.setdefault("style", "plain")
+    b["texts"] = texts
+    b["_total"] = total
+    if b.get("badge") == "auto" or (isinstance(b.get("badge"), dict) and b["badge"].get("text") == "auto"):
+        b["badge"] = auto_badge(b)
+    elif isinstance(b.get("badge"), str):
+        b["badge"] = {"text": b["badge"]}
+    return b
+
+
+def timeline_length(b: dict) -> float:
+    return round(sum((s["end"] - s["start"]) / s.get("speed", 1.0) + s.get("hold", 0.0)
+                     for s in b.get("segments", [])), 3)
+
+
+def auto_badge(b: dict) -> dict | None:
+    v = catalog.get(b.get("id", ""))
+    d = (v or {}).get("upload_date") or b.get("played_date")
+    if not d:
+        return None
+    d = date.fromisoformat(d)
+    mois = ["JAN", "FEV", "MARS", "AVR", "MAI", "JUIN", "JUIL", "AOUT", "SEPT", "OCT", "NOV", "DEC"]
+    return {"text": label(d), "vhs_date": f"{mois[d.month - 1]}. {d.day:02d} {d.year}"}
+
+
+def check(b: dict, others: list[dict] | None = None) -> tuple[list[str], list[str]]:
+    """(erreurs bloquantes, avertissements)."""
+    err, warn = [], []
+    for k in ("id", "source", "segments"):
+        if not b.get(k):
+            err.append(f"champ manquant : {k}")
+    if b.get("layout") not in LAYOUTS:
+        err.append(f"layout inconnu : {b.get('layout')} (choix : {sorted(LAYOUTS)})")
+    if b.get("look") not in LOOKS:
+        err.append(f"look inconnu : {b.get('look')} (choix : {sorted(LOOKS)})")
+    if b.get("series") and b["series"] not in SERIES:
+        warn.append(f"série inconnue : {b['series']} (connues : {sorted(SERIES)})")
+    if not b.get("series"):
+        warn.append("pas de `series` : impossible d'apprendre quel format marche")
+    dur = None
+    a = ANALYSIS / b.get("id", "?") / "analysis.json"
+    if a.exists():
+        dur = json.loads(a.read_text("utf-8")).get("duration")
+    for i, s in enumerate(b.get("segments", [])):
+        if s["end"] <= s["start"]:
+            err.append(f"segment {i} : fin <= début")
+        if dur and s["end"] > dur + 0.01:
+            err.append(f"segment {i} : fin {s['end']} > durée de la source {dur}")
+        if not 0.25 <= s.get("speed", 1) <= 4:
+            err.append(f"segment {i} : vitesse hors de [0.25, 4]")
+    total = b.get("_total") or timeline_length(b)
+    if total > 180:
+        err.append(f"durée {total:.1f} s > 180 s (limite Shorts)")
+    elif total > 60:
+        warn.append(f"durée {total:.1f} s : long pour un Short, à justifier")
+    elif total < 7:
+        warn.append(f"durée {total:.1f} s : très court")
+    for t in b.get("texts", []):
+        if t.get("pos") not in POSITIONS:
+            err.append(f"texte « {t.get('text')} » : pos inconnue {t.get('pos')}")
+        if t.get("style") not in STYLES:
+            err.append(f"texte « {t.get('text')} » : style inconnu {t.get('style')}")
+        if t["end"] <= t["start"]:
+            err.append(f"texte « {t['text']} » : fin <= début")
+        if len(t.get("text", "")) > 70:
+            warn.append(f"texte long ({len(t['text'])} car.) : « {t['text'][:30]}… »")
+        if any(ord(c) > 0x2FFF for c in t.get("text", "")):
+            warn.append(f"emoji/symbole dans « {t['text'][:30]} » : ffmpeg ne l'affichera pas en couleur")
+    hooks = [t for t in b.get("texts", []) if t.get("style") == "hook"]
+    if not hooks:
+        warn.append("pas de hook texte au début")
+    elif hooks[0]["start"] > 0.5:
+        warn.append("le hook arrive après 0,5 s")
+    for z in b.get("zooms", []):
+        if z["at"] > total:
+            err.append(f"zoom à {z['at']} s après la fin ({total:.1f} s)")
+    if b.get("badge") is None and "badge" in b:
+        warn.append("badge auto impossible : pas de date (catalogue ou `played_date`)")
+    if b.get("series") == "devine" and b.get("badge"):
+        err.append("série « devine » avec un badge de saison : ça donne la réponse dès le début")
+    if not b.get("title"):
+        warn.append("pas de titre")
+    elif len(b["title"]) > 70:
+        warn.append(f"titre long ({len(b['title'])} car.)")
+    for o in others or []:
+        if o.get("short") == b.get("short"):
+            continue
+        if b.get("title") and o.get("title", "").strip().lower() == b["title"].strip().lower():
+            err.append(f"titre identique à {o['short']} (contenu répétitif)")
+        oh = [t["text"].lower() for t in o.get("texts", []) if t.get("style") == "hook"]
+        if hooks and hooks[0]["text"].lower() in oh:
+            err.append(f"hook identique à {o['short']} (contenu répétitif)")
+    return err, warn
+
+
+def all_briefs() -> list[dict]:
+    out = []
+    for p in sorted(BRIEFS.glob("*.json")):
+        try:
+            out.append(load(p))
+        except (json.JSONDecodeError, KeyError, TypeError) as e:
+            print(f"{p.name} : illisible ({e})")
+    return out
+
+
+def main() -> int:
+    args = sys.argv[1:]
+    if args and args[0] == "check":
+        args = args[1:]
+    paths = [Path(a) for a in args] or sorted(BRIEFS.glob("*.json"))
+    others = all_briefs()
+    bad = 0
+    for p in paths:
+        b = load(p)
+        err, warn = check(b, others)
+        print(f"{'ERREUR' if err else 'ok':6} {p.name}  ({b['_total']:.1f} s)")
+        for e in err:
+            print("   ✗", e)
+        for w in warn:
+            print("   !", w)
+        bad += bool(err)
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

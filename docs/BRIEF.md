@@ -1,29 +1,57 @@
-# Format d'un brief (briefs/<id>_<nn>.json)
+# Format d'un brief : `briefs/<id>_<nn>.json`
 
-Écrit par l'agent Claude, lu par `pc/render.py`. Un fichier = un Short.
+Un brief = un Short. Écrit par l'agent, vérifié par `python -m shorts.brief check`, monté par `pc/render.py`.
+Les temps des `segments` sont dans la **vidéo source** ; tous les autres temps (`texts`, `zooms`, `captions`)
+sont sur la **timeline du Short** (0 = première image du Short).
+
+## Exemple complet (série « souvenir », look VHS)
 
 ```json
 {
-  "id": "cAasi_4mexM",
-  "source": "cAasi_4mexM.mp4",
-  "segments": [{"start": 312.0, "end": 334.5}],
+  "id": "Q-xbWe5uB00",
+  "source": "Q-xbWe5uB00.mp4",
+  "series": "souvenir",
+  "hook_type": "date+lieu",
+  "segments": [
+    {"start": 412.0, "end": 431.5},
+    {"start": 431.5, "end": 433.0, "speed": 0.5, "hold": 1.2}
+  ],
   "layout": "blur",
+  "look": "vhs",
+  "badge": "auto",
   "game_crop": {"x": 0.08, "y": 0, "w": 0.92, "h": 1},
-  "hook": {"text": "Top 1 en duo… avec un inconnu", "until": 3},
-  "zooms": [{"at": 6.2, "dur": 0.8, "scale": 1.18}],
-  "title": "Top 1 avec un random qui m'a sauvé (2018)",
-  "description": "Saison 3, Tilted Towers.",
-  "hashtags": ["#fortnite", "#shorts", "#fortniteog"],
-  "rationale": "Pic de son à 318 s = kill final ; on démarre 6 s avant."
+  "hook": {"text": "Mai 2018. Le jour où j'ai eu le gant de Thanos.", "until": 3},
+  "texts": [{"text": "le bruit du gant…", "start": 9.0, "end": 11.0, "pos": "middle", "style": "plain"}],
+  "zooms": [{"at": 14.2, "dur": 0.8, "scale": 1.18}],
+  "captions": "auto",
+  "end_question": "Tu l'as eu, toi, le gant ?",
+  "title": "Le mode Thanos de Fortnite (mai 2018)",
+  "description": "Mode temporaire Infinity Gauntlet, saison 4. Ma partie de l'époque.",
+  "hashtags": ["#fortnite", "#shorts", "#fortniteog", "#thanos", "#nostalgie"],
+  "rationale": "Mode disparu très reconnaissable ; on commence sur le gant au sol, kill au ralenti puis image figée."
 }
 ```
 
-| Champ | Rôle |
-|---|---|
-| `segments` | Morceaux de la source (secondes), enchaînés dans l'ordre |
-| `layout` | `blur` (jeu entier + fond flouté) ou `fill` (plein écran recadré) |
-| `game_crop` | Partie de l'image gardée, en fractions (cacher pseudo/infos) |
-| `hook` | Texte en haut pendant `until` secondes |
-| `zooms` | Punch-in : `at` en secondes **sur la timeline du Short** |
-| `title`, `description`, `hashtags` | Métadonnées de publication |
-| `rationale` | Pourquoi ce moment / ce hook (pour apprendre des stats ensuite) |
+## Champs
+
+| Champ | Valeurs | Rôle |
+|---|---|---|
+| `id`, `source` | id YouTube, fichier dans `SOURCES` | Vidéo d'origine |
+| `series` | `souvenir`, `devine`, `disparu`, `premier`, `moment`, `classement`, `autre` | Format (docs/STRATEGIE.md) : sert à apprendre ce qui marche |
+| `hook_type` | texte libre court (`date+lieu`, `question`, `chiffre`, `défi`…) | Pour comparer les hooks dans les stats |
+| `segments` | `start`, `end` (s, source) ; `speed` (0,25 à 4, défaut 1) ; `hold` (s d'image figée à la fin) | Morceaux enchaînés dans l'ordre |
+| `layout` | `blur` (défaut) / `fill` | Jeu entier sur fond flouté / plein écran recadré |
+| `look` | `clean` (défaut) / `vhs` | VHS = grain, lignes, couleurs d'époque, « PLAY », date caméscope |
+| `badge` | `"auto"`, un texte, ou `{"text", "vhs_date"}` | Saison et date. `auto` = d'après la date du catalogue (ou `played_date` du brief). **Interdit en série `devine`.** |
+| `game_crop` | fractions `x y w h` | Garder une partie de l'image (cacher pseudo, infos) |
+| `hook` | `text`, `until` (s, défaut 3) | Raccourci : texte en haut dès 0 s |
+| `texts` | `text`, `start`, `end`, `pos` (`top`/`middle`/`bottom`), `style` (`hook`/`plain`/`question`/`caption`/`big`), `scale` | Textes à l'écran |
+| `zooms` | `at`, `dur` (0,8), `scale` (1,15) | Punch-in sur un moment |
+| `captions` | `"auto"` (faster-whisper) ou liste de `{text,start,end}` | Sous-titres sous le jeu |
+| `end_question` | texte, ou `{text, dur}` | Question jaune sur les dernières secondes (appel aux commentaires) |
+| `title`, `description`, `hashtags` | | Publication |
+| `rationale` | | Pourquoi ce moment et ce hook (relu lors des bilans) |
+
+## Zones sûres appliquées automatiquement
+Textes entre 250 px et 1560 px de haut, centrés ; rien sous 1600 px (interface TikTok/Reels/Shorts).
+Les emojis ne s'affichent pas en couleur dans ffmpeg : les garder pour le titre et la description.
