@@ -22,8 +22,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from shorts.catalog import CATALOG, load, merge, save  # noqa: E402
 
 
-def from_channel(url: str) -> list[dict]:
-    out = subprocess.run(["yt-dlp", "--flat-playlist", "-J", url], capture_output=True, text=True, check=True)
+def from_channel(url: str, cookies: str | None = None) -> list[dict]:
+    cmd = ["yt-dlp", "--flat-playlist", "-J"] + (["--cookies-from-browser", cookies] if cookies else [])
+    out = subprocess.run(cmd + [url], capture_output=True, text=True, check=True)
     data = json.loads(out.stdout)
     return [{"id": e["id"], "title": e.get("title"), "duration": e.get("duration"),
              "views": e.get("view_count")} for e in data.get("entries", []) if e.get("id")]
@@ -98,7 +99,7 @@ def main() -> None:
     if a.csv:
         items = merge(items, from_csv(a.csv))
     if a.channel:
-        items = merge(items, from_channel(a.channel))
+        items = merge(items, from_channel(a.channel, a.cookies_from))
     save(items)
     if a.details:
         for i, it in enumerate(items):

@@ -81,6 +81,7 @@ def main() -> None:
     p.add_argument("target", nargs="?")
     p.add_argument("--step", type=float)
     p.add_argument("--no-transcript", action="store_true")
+    p.add_argument("--limit", type=int, default=5, help="nombre max de vidéos, les plus vieilles d'abord")
     a = p.parse_args()
     kw = {"step": a.step, "transcript": not a.no_transcript}
     if a.target:
@@ -91,7 +92,7 @@ def main() -> None:
         if queue.get(f.stem):
             queue.set_state(f.stem, "analyzed")
         return
-    for item in queue.with_state("downloaded"):
+    for item in queue.with_state("downloaded")[:a.limit]:
         print("…", item["id"])
         print("OK", analyze(SOURCES / f'{item["id"]}.mp4', item["id"], **kw))
         queue.set_state(item["id"], "analyzed")
