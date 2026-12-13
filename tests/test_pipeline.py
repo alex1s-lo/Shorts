@@ -32,6 +32,15 @@ class TestQueue(unittest.TestCase):
             queue.set_state("abc", "nimporte", path=q)
 
 
+class TestEnglish(unittest.TestCase):
+    def test_french_blocked(self):
+        b = brief.normalize({"id": "x", "source": "x.mp4", "segments": [{"start": 0, "end": 10}],
+                             "hook": {"text": "Mon premier top 1 en 2018"}, "title": "Fortnite 2018"})
+        self.assertTrue(any("anglais" in e for e in brief.check(b)[0]))
+        b2 = brief.normalize({**b, "texts": [], "hook": {"text": "My first win in 2018"}})
+        self.assertFalse(any("anglais" in e for e in brief.check(b2)[0]))
+
+
 class TestChrono(unittest.TestCase):
     def test_oldest_first(self):
         from unittest import mock
@@ -66,7 +75,7 @@ class TestSeasons(unittest.TestCase):
         self.assertEqual(seasons.season_for(date(2018, 5, 20))[0], "C1S4")
         self.assertEqual(seasons.season_for(date(2017, 12, 14))[0], "C1S2")
         self.assertIsNone(seasons.season_for(date(2016, 1, 1)))
-        self.assertEqual(seasons.label(date(2018, 5, 20)), "Saison 4 · mai 2018")
+        self.assertEqual(seasons.label(date(2018, 5, 20)), "Season 4 · May 2018")
 
     def test_no_gaps_chapter1(self):
         s = [x for x in seasons.SEASONS if x[0].startswith("C1")]
@@ -85,7 +94,7 @@ class TestPrioritize(unittest.TestCase):
 class TestBrief(unittest.TestCase):
     base = {"id": "X", "source": "X.mp4", "series": "souvenir", "title": "t",
             "segments": [{"start": 10, "end": 20}, {"start": 30, "end": 32, "speed": 0.5, "hold": 1}],
-            "hook": {"text": "Hook", "until": 2}, "end_question": "Tu y jouais ?"}
+            "hook": {"text": "Hook", "until": 2}, "end_question": "Did you play back then?"}
 
     def test_timeline_and_shortcuts(self):
         b = brief.normalize(self.base)
@@ -117,11 +126,11 @@ class TestBrief(unittest.TestCase):
 
     def test_title_warnings(self):
         from shorts.titles import title_warnings
-        self.assertEqual(title_warnings("Le mode Thanos de Fortnite (mai 2018)"), [])
+        self.assertEqual(title_warnings("The Fortnite Thanos mode (May 2018)"), [])
         self.assertTrue(title_warnings("TOP 1 !!! #fortnite"))
 
     def test_devine_badge(self):
-        b = brief.normalize({**self.base, "series": "devine", "badge": "Saison 4"})
+        b = brief.normalize({**self.base, "series": "devine", "badge": "Season 4"})
         self.assertTrue(any("devine" in e for e in brief.check(b)[0]))
 
 
@@ -141,7 +150,7 @@ class TestRender(unittest.TestCase):
         p = TMP / f"SYN_{len(extra)}.json"
         p.write_text(json.dumps({"id": "SYN", "source": "SYN.mp4", "series": "moment", "title": f"t{len(extra)}",
                                  "segments": [{"start": 2, "end": 6}, {"start": 8, "end": 9, "speed": 0.5, "hold": 0.5}],
-                                 "hook": {"text": f"Un hook assez long pour tenir sur deux lignes {len(extra)}"},
+                                 "hook": {"text": f"A hook long enough to need two lines {len(extra)}"},
                                  **extra}), "utf-8")
         out = render.render(p, draft=True)
         dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of",
@@ -151,12 +160,12 @@ class TestRender(unittest.TestCase):
         return out
 
     def test_blur_clean(self):
-        self._render({"zooms": [{"at": 1, "dur": 0.5}], "badge": "Saison 4 · mai 2018"})
+        self._render({"zooms": [{"at": 1, "dur": 0.5}], "badge": "Season 4 · May 2018"})
 
     def test_fill_vhs(self):
         self._render({"layout": "fill", "look": "vhs", "game_crop": {"x": 0.1, "w": 0.9},
-                      "badge": {"text": "Saison 4", "vhs_date": "MAI. 14 2018"},
-                      "captions": [{"text": "mot mot mot", "start": 1, "end": 2}]})
+                      "badge": {"text": "Season 4", "vhs_date": "MAY. 14 2018"},
+                      "captions": [{"text": "word word word", "start": 1, "end": 2}]})
 
     def test_source_without_audio(self):
         from shorts.config import SOURCES
@@ -165,7 +174,7 @@ class TestRender(unittest.TestCase):
         import render
         p = TMP / "MUTE_01.json"
         p.write_text(json.dumps({"id": "MUTE", "source": "MUTE.mp4", "series": "moment", "title": "muet",
-                                 "segments": [{"start": 1, "end": 5, "hold": 1}], "hook": {"text": "sans son"}}))
+                                 "segments": [{"start": 1, "end": 5, "hold": 1}], "hook": {"text": "no sound"}}))
         self.assertTrue(render.render(p, draft=True).exists())
 
     def test_music_and_voice(self):

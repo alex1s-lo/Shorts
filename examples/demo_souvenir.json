@@ -19,10 +19,10 @@
   "look": "vhs",
   "badge": {
     "text": "DEMO · Big Buck Bunny (CC-BY)",
-    "vhs_date": "MAI. 30 2008"
+    "vhs_date": "MAY. 30 2008"
   },
   "hook": {
-    "text": "Mai 2008. Il sortait enfin de son terrier.",
+    "text": "May 2008. He finally left his burrow.",
     "until": 3
   },
   "zooms": [
@@ -34,15 +34,15 @@
   ],
   "texts": [
     {
-      "text": "le premier pas…",
+      "text": "the first step…",
       "start": 9.5,
       "end": 12.0,
       "pos": "middle",
       "style": "plain"
     }
   ],
-  "end_question": "Tu te souviens de ce jour-là ?",
-  "title": "Démo série souvenir (look VHS)",
+  "end_question": "Remember this day?",
+  "title": "Demo: memory series (VHS look)",
   "hashtags": [
     "#demo",
     "#shorts"
@@ -54,7 +54,7 @@
   },
   "captions": [
     {
-      "text": "il a dormi longtemps",
+      "text": "he slept for ages",
       "start": 5.5,
       "end": 8.0
     }

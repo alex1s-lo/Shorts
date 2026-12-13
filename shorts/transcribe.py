@@ -20,7 +20,7 @@ def available() -> bool:
         return False
 
 
-def words(media: Path, language: str | None = None) -> list[dict] | None:
+def words(media: Path, language: str | None = None, task: str = "transcribe") -> list[dict] | None:
     """[{"w": "mot", "start": 1.2, "end": 1.5}, ...] ou None si indisponible."""
     global _model
     if not available():
@@ -29,7 +29,7 @@ def words(media: Path, language: str | None = None) -> list[dict] | None:
     if _model is None:
         _model = WhisperModel(os.environ.get("SHORTS_WHISPER", "small"),
                               device=os.environ.get("SHORTS_WHISPER_DEVICE", "cpu"), compute_type="int8")
-    segs, _info = _model.transcribe(str(media), language=language, word_timestamps=True, vad_filter=True)
+    segs, _info = _model.transcribe(str(media), language=language, task=task, word_timestamps=True, vad_filter=True)
     out = []
     for s in segs:
         for w in s.words or []:

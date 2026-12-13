@@ -114,7 +114,9 @@ def auto_captions(b: dict, src: Path) -> list[dict]:
         wav = TMP / f"seg{offset:.0f}.wav"
         media.run(["ffmpeg", "-v", "error", "-y", "-ss", str(s["start"]), "-t", str(s["end"] - s["start"]),
                    "-i", str(src), "-vn", "-ac", "1", "-ar", "16000", str(wav)])
-        ws = transcribe.words(wav, b.get("language", "fr")) or []
+        # la voix d'époque est en français ; les Shorts sont en anglais -> Whisper traduit
+        task = "translate" if b.get("lang", "en") == "en" and b.get("language", "fr") != "en" else "transcribe"
+        ws = transcribe.words(wav, b.get("language", "fr"), task) or []
         group: list[dict] = []
         for w in ws + [None]:
             if w is not None and len(group) < 3 and (not group or w["end"] - group[0]["start"] < 1.3):

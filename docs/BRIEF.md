@@ -47,6 +47,7 @@ sont sur la **timeline du Short** (0 = première image du Short).
 | `hook` | `text`, `until` (s, défaut 3) | Raccourci : texte en haut dès 0 s |
 | `texts` | `text`, `start`, `end`, `pos` (`top`/`middle`/`bottom`), `style` (`hook`/`plain`/`question`/`caption`/`big`), `scale` | Textes à l'écran |
 | `zooms` | `at`, `dur` (0,8), `scale` (1,15) | Punch-in sur un moment |
+| `lang` | `"en"` (défaut) | Langue de ce qui est publié : anglais. Le validateur bloque le français à l'écran |
 | `captions` | `"auto"` (faster-whisper) ou liste de `{text,start,end}` | Sous-titres sous le jeu |
 | `end_question` | texte, ou `{text, dur}` | Question jaune sur les dernières secondes (appel aux commentaires) |
 | `music` | `file` (dans `D:\FortniteShorts\musique`), `volume` (0,15), `start`, `source` | Musique **libre de droits** dans le fichier (voir MUSIQUE.md) ; interdit au-delà de 60 s |

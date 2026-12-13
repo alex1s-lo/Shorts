@@ -4,6 +4,7 @@ python -m shorts.brief check [fichiers...]   vérifie tous les briefs (ou ceux d
 """
 from __future__ import annotations
 
+import re
 import json
 import sys
 from datetime import date
@@ -81,8 +82,17 @@ def auto_badge(b: dict) -> dict | None:
     if not d:
         return None
     d = date.fromisoformat(d)
-    mois = ["JAN", "FEV", "MARS", "AVR", "MAI", "JUIN", "JUIL", "AOUT", "SEPT", "OCT", "NOV", "DEC"]
+    mois = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"]
     return {"text": label(d), "vhs_date": f"{mois[d.month - 1]}. {d.day:02d} {d.year}"}
+
+
+# Les Shorts sont en anglais (choix de l'utilisateur, 13/12/2026) : on bloque le français à l'écran.
+_FR = re.compile(r"[éèêàùçœ]|\b(le|la|les|des|une|est|c'est|tu|je|j'ai|mon|ma|mes|pas|avec|pour|qui|quand|"
+                 r"jamais|toujours|saison|partie|encore|aussi|ce|cette)\b", re.I)
+
+
+def french_bits(text: str) -> list[str]:
+    return sorted({m.group(0).lower() for m in _FR.finditer(text or "")})
 
 
 def check(b: dict, others: list[dict] | None = None) -> tuple[list[str], list[str]]:
@@ -150,6 +160,16 @@ def check(b: dict, others: list[dict] | None = None) -> tuple[list[str], list[st
         err.append("musique + plus de 60 s : un Short de plus d'une minute avec une réclamation Content ID est bloqué")
     if mu.get("file") and not mu.get("source"):
         warn.append("musique sans `source` : noter d'où elle vient (ex. « Bibliothèque audio YouTube, licence libre »)")
+    if b.get("lang", "en") == "en":
+        caps = b.get("captions") if isinstance(b.get("captions"), list) else []
+        for where, txt in ([("texte", t.get("text", "")) for t in b.get("texts", [])]
+                           + [("sous-titre", c.get("text", "")) for c in caps]
+                           + [("titre", b.get("title") or ""), ("description", b.get("description") or "")]):
+            fr = french_bits(txt)
+            if fr:
+                err.append(f"{where} en français ? « {txt[:40]} » ({', '.join(fr[:4])}) : les Shorts sont en anglais")
+    if not b.get("sound_in_app"):
+        warn.append("pas de `sound_in_app` : choisir un son populaire à ajouter dans l'appli (study/README.md, docs/MUSIQUE.md)")
     if not b.get("title"):
         warn.append("pas de titre")
     else:

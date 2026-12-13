@@ -53,3 +53,31 @@ Le skill `veille-tendances` liste les sons repérés dans `docs/TENDANCES.md` ; 
 `D:\FortniteShorts\musique\` (jamais dans git). Dans le brief :
 `"music": {"file": "nostalgie_lofi.mp3", "volume": 0.15, "start": 12, "source": "Bibliothèque audio YouTube"}`.
 La musique boucle si elle est trop courte, baisse sous la voix off et arrive en fondu.
+
+## Les sons populaires : comment on les choisit (mis à jour le 13/12/2026)
+Oui, on utilise **les mêmes sons que les Shorts nostalgie qui marchent**, mais on les ajoute **dans l'appli**
+au moment de publier, jamais dans le fichier. C'est exactement ce que font ces chaînes : le son est alors
+sous licence de la plateforme, le Short est relié à la page du son (ça aide la découverte), et pas de
+réclamation Content ID sur le fichier.
+
+1. **Relevé automatique** : `python pc/study.py` note pour chaque Short populaire étudié le son utilisé
+   (métadonnées YouTube « Music in this video » ou description) et classe les sons par nombre de Shorts et
+   vues cumulées dans `study/README.md` (section « Sons les plus utilisés »).
+2. **Vérification dans l'appli** : au moment de publier, ouvrir le son dans TikTok/Shorts et regarder le
+   nombre de vidéos qui l'utilisent et s'il monte (TikTok : icône « tendance » ; Creative Center).
+3. Le brief indique le son choisi dans `sound_in_app` ; `package.py` le recopie dans les fichiers à poster.
+
+### Sons déjà repérés sur les montages Fortnite nostalgie (signaux, pas un classement)
+| Son | Ambiance | Série conseillée |
+|---|---|---|
+| « Somewhere Only We Know » (Keane) | mélancolie, « c'était mieux avant » | souvenir, disparu |
+| « Come and Go » (Juice WRLD) | montage Chapitre 1 | moment, premier |
+| « Habits (Stay High) » (Tove Lo) | montage nostalgique | souvenir |
+| « Party Girl » (StaySolidRocky) | associé à l'époque OG | journee |
+| « Blueberry Faygo », « Roxanne », « The Box » | montages de l'époque 2019-2020 | moment (Ch.1 fin / Ch.2) |
+| « Last Friday Night » (Katy Perry) | nostalgie fun | journee, tendance |
+| Musique du lobby / thème de saison | la plus nostalgique, mais seulement si elle est dans ta partie | souvenir |
+Sources : pages TikTok « Fortnite edits », « Fortnite montage songs », « Fortnite nostalgia songs »
+([1](https://www.tiktok.com/discover/fortnite-edits?lang=en), [2](https://www.tiktok.com/discover/best-fortnite-montage-songs),
+[3](https://www.tiktok.com/discover/fortnite-nostalgia-songs), [4](https://www.tiktok.com/discover/season-7-edit-fortnite-with-the-festive-lobby-music)).
+**Remplacer ce tableau par les données de `study/README.md` dès que `pc/study.py` a tourné.**

@@ -1,16 +1,16 @@
 {
   "id": "BBB", "source": "BBB.mp4", "series": "journee", "hook_type": "format tendance",
   "segments": [
-    {"start": 3.0, "end": 5.5, "label": "6 h 58 · le réveil du soleil"},
-    {"start": 15.5, "end": 18.0, "label": "7 h 03 · l'oiseau du coin"},
-    {"start": 35.0, "end": 37.5, "label": "7 h 10 · le terrier"},
-    {"start": 45.0, "end": 47.5, "label": "7 h 11 · on se réveille"},
-    {"start": 50.0, "end": 53.0, "speed": 0.5, "hold": 1.0, "label": "7 h 12 · enfin dehors"}
+    {"start": 3.0, "end": 5.5, "label": "6:58 AM · sunrise"},
+    {"start": 15.5, "end": 18.0, "label": "7:03 AM · the local bird"},
+    {"start": 35.0, "end": 37.5, "label": "7:10 AM · the burrow"},
+    {"start": 45.0, "end": 47.5, "label": "7:11 AM · waking up"},
+    {"start": 50.0, "end": 53.0, "speed": 0.5, "hold": 1.0, "label": "7:12 AM · finally outside"}
   ],
   "layout": "fill",
-  "hook": {"text": "Une journée random en 2008", "until": 2.5},
+  "hook": {"text": "A random day in 2008", "until": 2.5},
   "sound_in_app": "son tendance « a random day in » du moment",
-  "title": "Démo série journée (étiquettes par passage)",
+  "title": "Demo: random day series (timestamp labels)",
   "hashtags": ["#demo", "#shorts"],
   "rationale": "Exemple : micro-moments de 2-3 s, chacun avec son heure."
 }

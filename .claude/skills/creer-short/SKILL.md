@@ -5,7 +5,11 @@ description: Crée un ou plusieurs Shorts nostalgie Fortnite à partir d'une vid
 
 # Créer un Short
 
-Entrée : un id vidéo à l'état `analyzed` (sinon prendre le premier de `python -m shorts.queue` à cet état).
+**Langue : anglais** pour tout ce qui est publié (hook, textes, sous-titres, question, titre, description,
+hashtags). Ta voix d'époque en français est sous-titrée en anglais (`captions: "auto"` traduit, ou liste
+manuelle traduite par toi). **Ordre : chronologique**, la plus vieille vidéo `analyzed` d'abord.
+
+Entrée : un id vidéo à l'état `analyzed` (sinon le premier de `python -m shorts.queue` à cet état : la file est triée du plus vieux au plus récent).
 
 ## 1. Se mettre dans le contexte (toujours)
 - Lire `docs/PLAYBOOK.md`, `docs/STRATEGIE.md` (sections 3, 3 bis et 4), `docs/HOOKS.md`,
@@ -38,9 +42,9 @@ Entrée : un id vidéo à l'état `analyzed` (sinon prendre le premier de `pytho
   vérifier sur les aperçus).
 - `badge: "auto"` sauf en série `devine` ; `look: "vhs"` pour `souvenir`/`disparu` par défaut.
 - `end_question` adaptée ; `title` écrit pour la recherche (≠ hook, voir TITRES.md) ; 3-5 `hashtags`.
-- Son : garder le son du jeu ; `sound_in_app` = son tendance conseillé (docs/TENDANCES.md) si la série
-  s'y prête ; `music` seulement avec une piste libre de droits déjà dans `D:\FortniteShorts\musique`.
-- Série `premier` ou moment fort : écrire `voiceover.script` (10-15 s, à la 1re personne, ton naturel)
+- Son : garder le son du jeu ; `sound_in_app` = **toujours rempli** avec un son populaire des Shorts similaires
+  (`study/README.md` section « Sons », sinon docs/MUSIQUE.md et docs/TENDANCES.md) ; `music` seulement avec une piste libre de droits déjà dans `D:\FortniteShorts\musique`.
+- Série `premier` ou moment fort : écrire `voiceover.script` (10-15 s, en anglais simple, à la 1re personne, ton naturel)
   pour que l'utilisateur l'enregistre (`D:\FortniteShorts\voix\vo_<short>.m4a`).
 - `rationale` : pourquoi ce moment, ce hook, et la note /10 prévue (grille STRATEGIE section 4).
 - `python -m shorts.brief check` : zéro erreur ; traiter les avertissements.

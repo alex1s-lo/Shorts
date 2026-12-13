@@ -48,7 +48,7 @@ def package(short: str) -> Path:
     yt_tags = [t for t in (b.get("hashtags") or []) if t != "#shorts"][:3]
     (d / "youtube.txt").write_text(
         f"TITRE :\n{b.get('title', '')}\n\nDESCRIPTION :\n{b.get('description', '')}\n\n"
-        f"Partie complète : https://youtu.be/{b['id']}\n\n{' '.join(['#shorts'] + yt_tags)}\n\n"
+        f"Full game: https://youtu.be/{b['id']}\n\n{' '.join(['#shorts'] + yt_tags)}\n\n"
         f"VIDÉO LIÉE (« Related video » dans YouTube Studio) : https://youtu.be/{b['id']}\n" + sound_note(b), "utf-8")
     (d / "tiktok.txt").write_text(caption(b, ["#fortnitenostalgia", "#ogfortnite"]) + sound_note(b), "utf-8")
     (d / "instagram.txt").write_text(caption(b, ["#fortniteog", "#gaming"]) + sound_note(b), "utf-8")

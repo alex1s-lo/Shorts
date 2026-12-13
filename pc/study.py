@@ -8,7 +8,7 @@ Cherche des Shorts sur YouTube, garde les plus vus, et pour chacun produit dans 
 La vidéo est supprimée aussitôt : seul ce résumé reste (étude privée, rien n'est republié).
 Ensuite l'agent lit study/ et écrit ses leçons dans docs/ETUDE.md (skill « etudier-shorts »).
 
-python pc/study.py                              requêtes par défaut (nostalgie Fortnite FR + EN)
+python pc/study.py                              requêtes par défaut (nostalgie Fortnite, en anglais)
 python pc/study.py "fortnite 2018 nostalgie"    vos propres requêtes
 Options : --per-query 40  --keep 25  --min-views 100000  --cookies-from chrome (avec accord)
 """
@@ -29,7 +29,7 @@ STUDY = ROOT / "study"
 QUERIES = [
     "old fortnite nostalgia #shorts", "fortnite og nostalgia #shorts", "who remembers fortnite #shorts",
     "fortnite chapter 1 memories #shorts", "fortnite 2018 #shorts", "fortnite season 4 2018 #shorts",
-    "fortnite nostalgie #shorts", "fortnite ancienne saison #shorts", "tilted towers nostalgia #shorts",
+    "fortnite og memories edit #shorts", "fortnite chapter 1 edit #shorts", "tilted towers nostalgia #shorts",
     "fortnite then vs now #shorts", "guess the fortnite season #shorts", "fortnite og removed #shorts",
 ]
 
@@ -60,6 +60,19 @@ def fetch(vid: str, workdir: Path, cookies: str | None) -> tuple[dict, Path] | N
     return (info, out) if r.returncode == 0 and out.exists() else None
 
 
+def sound_from_description(desc: str) -> str | None:
+    """Repère un son cité dans la description (« Song: … », « Music: … », « sound: … », « 🎵 … »)."""
+    import re
+    m = re.search(r"(?im)^\s*(?:song|music|sound|musique|son|audio|🎵|🎶)\s*[:\-–]\s*(.+)$", desc)
+    return m.group(1).strip()[:80] if m else None
+
+
+def sound_of(m: dict) -> str | None:
+    if m.get("track"):
+        return f'{m["track"]} - {m["artist"]}' if m.get("artist") else m["track"]
+    return m.get("sound_in_description")
+
+
 def study_one(info: dict, video: Path) -> dict:
     vid = info["id"]
     d = STUDY / vid
@@ -83,6 +96,9 @@ def study_one(info: dict, video: Path) -> dict:
         "first_cut_s": cuts[0] if cuts else None,
         "description": (info.get("description") or "")[:400], "tags": (info.get("tags") or [])[:20],
         "language": info.get("language"),
+        # Musique / son utilisé (YouTube l'indique souvent : « Music in this video » ou piste du son Shorts)
+        "track": info.get("track"), "artist": info.get("artist") or ", ".join(info.get("artists") or []) or None,
+        "sound_in_description": sound_from_description(info.get("description") or ""),
     }
     ws = transcribe.words(video)
     if ws:
@@ -102,6 +118,19 @@ def write_index() -> None:
         t = (m.get("title") or "").replace("|", "/")
         lines.append(f'| {m.get("views", 0):,} | {m.get("views_per_day") or "?"} | {m["duration"]} s '
                      f'| {m["cuts_per_10s"]} | [{t}]({m["url"]}) `{m["id"]}` | {m.get("channel") or ""} |')
+    from collections import Counter
+    sounds = Counter(x for x in (sound_of(m) for m in metas) if x)
+    views = Counter()
+    for m in metas:
+        if sound_of(m):
+            views[sound_of(m)] += m.get("views") or 0
+    lines += ["", "## Sons les plus utilisés par ces Shorts", "",
+              "À ajouter **dans l'appli** au moment de publier (jamais dans le fichier). Voir docs/MUSIQUE.md.", "",
+              "| Son | Nb de Shorts | Vues cumulées |", "|---|---|---|"]
+    for snd, n in sounds.most_common(15):
+        lines.append(f"| {snd} | {n} | {views[snd]:,} |")
+    if not sounds:
+        lines.append("| (aucun son identifié dans les métadonnées : écouter les Shorts du haut du tableau) | | |")
     (STUDY / "README.md").write_text("\n".join(lines) + "\n", "utf-8")
 
 
