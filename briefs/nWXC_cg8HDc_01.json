@@ -1,0 +1,65 @@
+{
+  "id": "nWXC_cg8HDc",
+  "source": "nWXC_cg8HDc.mp4",
+  "lang": "en",
+  "series": "premier",
+  "hook_type": "premier+date",
+  "segments": [
+    {
+      "start": 972.0,
+      "end": 981.0
+    },
+    {
+      "start": 999.0,
+      "end": 1009.6
+    },
+    {
+      "start": 1009.6,
+      "end": 1012.7,
+      "speed": 0.7,
+      "hold": 1.5
+    }
+  ],
+  "layout": "blur",
+  "look": "vhs",
+  "game_crop": {
+    "x": 0.12,
+    "w": 0.76
+  },
+  "badge": "auto",
+  "hook": {
+    "text": "My very first solo win. 2018.",
+    "until": 3
+  },
+  "zooms": [
+    {
+      "at": 19.4,
+      "dur": 1.2,
+      "scale": 1.18
+    }
+  ],
+  "captions": [
+    {
+      "text": "only one left...",
+      "start": 7.0,
+      "end": 9.0
+    },
+    {
+      "text": "YES. Number one.",
+      "start": 19.3,
+      "end": 22.5
+    }
+  ],
+  "texts": [],
+  "end_question": "When was your first win?",
+  "title": "My first solo Fortnite win (Season 2, 2018)",
+  "hashtags": [
+    "#fortnite",
+    "#fortniteog",
+    "#chapter1",
+    "#nostalgia",
+    "#shorts"
+  ],
+  "sound_in_app": "Somewhere Only We Know (Keane), 10-15 %, ou le son nostalgie n°1 de study/README.md",
+  "rationale": "Vidéo « Premier top 1 solo ! » mise en ligne le 14/02/2018 (Saison 2). Fin de partie : combat au minigun (972-981, ta voix « il n'en reste plus qu'un » à 979), puis kill final et écran « Victoire royale » à 1009,5 s avec ton « Ouais, top 1 ». Figé sur l'écran de victoire. Série « premier » = histoire perso, la plus engageante. À vérifier au montage : ce qui se passe entre 981 et 999 (si le kill final y est, décaler le 2e segment). Note prévue : 8/10."
+}

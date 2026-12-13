@@ -1,0 +1,62 @@
+{
+  "id": "7-RH1XwBED0",
+  "source": "7-RH1XwBED0.mp4",
+  "lang": "en",
+  "series": "disparu",
+  "hook_type": "mode disparu+date",
+  "segments": [
+    {
+      "start": 883.0,
+      "end": 891.0
+    },
+    {
+      "start": 940.0,
+      "end": 948.0
+    },
+    {
+      "start": 948.0,
+      "end": 949.6,
+      "speed": 0.6,
+      "hold": 1.5
+    }
+  ],
+  "layout": "blur",
+  "look": "vhs",
+  "game_crop": {
+    "x": 0.12,
+    "w": 0.76
+  },
+  "badge": "auto",
+  "hook": {
+    "text": "March 2018. Blitz mode: no time to loot.",
+    "until": 3
+  },
+  "zooms": [
+    {
+      "at": 3.0,
+      "dur": 1.0,
+      "scale": 1.15
+    }
+  ],
+  "captions": [],
+  "texts": [
+    {
+      "text": "Blitz: faster storm, shorter games",
+      "start": 8.5,
+      "end": 12.5,
+      "pos": "middle",
+      "style": "plain"
+    }
+  ],
+  "end_question": "Did you ever play the first Blitz?",
+  "title": "Winning the first Fortnite Blitz mode (March 2018)",
+  "hashtags": [
+    "#fortnite",
+    "#fortniteog",
+    "#blitz",
+    "#nostalgia",
+    "#shorts"
+  ],
+  "sound_in_app": "Party Girl (StaySolidRocky), 10-15 %, ou le son « OG » le plus utilisé de study/README.md",
+  "rationale": "« Top 1 en blitz ! » mis en ligne le 23/03/2018 : le mode Blitz est arrivé le 19/03/2018 (vérifié). Combat (pic à 889 s) puis écran « Victoire royale » à 948 s, figé. Couper avant 950 s (écran PS4). À vérifier au montage : 940-948 montre bien le kill final. Note prévue : 7/10."
+}
