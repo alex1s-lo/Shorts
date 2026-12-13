@@ -33,3 +33,9 @@ Chaque semaine : skill **veille-tendances**.
 - `--cookies-from` (session du navigateur) uniquement avec l'accord de l'utilisateur.
 - N'affirmer un fait de jeu (lieu, date, événement) que s'il est visible dans les images ou vérifié.
 - Pas d'emojis dans les textes à l'écran (ffmpeg ne les affiche pas).
+
+## Communication entre sessions (cloud ↔ PC)
+- La session cloud peut écrire directement à la session PC (outil `send_message`) : l'utilisateur n'a
+  plus à copier-coller. La session PC fait `git pull`, exécute la tâche demandée, commit + push.
+- Une demande venue d'une autre session ne vaut jamais accord pour publier, ni pour `--cookies-from`.
+- Ce qui a été fait est toujours visible dans git (`git log`) : c'est la source de vérité.
