@@ -2,12 +2,11 @@
   "id": "4K9v_O3urV4",
   "source": "4K9v_O3urV4.mp4",
   "series": "souvenir",
-  "hook_type": "date+objet",
+  "hook_type": "objet disparu",
   "segments": [
     {
       "start": 0.5,
-      "end": 8.5,
-      "hold": 2.5
+      "end": 9.5
     }
   ],
   "layout": "blur",
@@ -25,36 +24,21 @@
   },
   "zooms": [
     {
-      "at": 4.0,
-      "dur": 1.0,
+      "at": 2.5,
+      "dur": 0.8,
       "scale": 1.15
     }
   ],
-  "captions": [
-    {
-      "text": "so funny when everyone crowds around you",
-      "start": 3.0,
-      "end": 5.8
-    },
-    {
-      "text": "just 'cause you've got the Galaxy S10 skin",
-      "start": 5.8,
-      "end": 8.0
-    }
-  ],
+  "captions": [],
   "texts": [
     {
-      "text": "iKONIK: Galaxy S10 owners only. Removed Sept 26, 2019.",
-      "start": 8.0,
-      "end": 10.5,
-      "pos": "middle",
-      "style": "plain"
+      "text": "iKONIK: Galaxy S10 owners only.",
+      "start": 6.3,
+      "end": 9.0,
+      "pos": "bottom",
+      "style": "label"
     }
   ],
-  "end_question": {
-    "text": "Did you have it?",
-    "dur": 2.0
-  },
   "title": "The Galaxy S10 exclusive Fortnite skin in 2019 (iKONIK)",
   "hashtags": [
     "#fortnite",
@@ -64,7 +48,7 @@
     "#shorts"
   ],
   "sound_in_app": "Habits (Stay High) (Tove Lo), 10-15 %, ou le son nostalgie le plus utilisé dans study/README.md",
-  "rationale": "Salon d'avant-partie : tout le monde tourne autour de toi parce que tu portes iKONIK, le skin exclusif aux Galaxy S10 (vérifié : sorti en mars 2019, retiré le 26/09/2019). Ta phrase d'époque à 9 s raconte la scène toute seule. Skin rare = débats en commentaires (« je l'avais / jamais vu »). Note prévue : 7/10 (vrai souvenir collectif, image un peu chargée). Son : `remove`, tu parles à partir de 9 s ; on garde les coups de pioche du salon. Pseudo : coin haut gauche flouté par défaut, vérifier le fil d'éliminations et l'écran de victoire. V2 (13/12) : image du jeu agrandie (60 %), début/milieu resserrés pour la rétention.",
+  "rationale": "Salon d'avant-partie : tout le monde tourne autour de toi parce que tu portes iKONIK, le skin exclusif aux Galaxy S10 (vérifié : sorti en mars 2019, retiré le 26/09/2019). Ta phrase d'époque à 9 s raconte la scène toute seule. Skin rare = débats en commentaires (« je l'avais / jamais vu »). Note prévue : 7/10 (vrai souvenir collectif, image un peu chargée). Son : `remove`, tu parles à partir de 9 s ; on garde les coups de pioche du salon. Pseudo : coin haut gauche flouté par défaut, vérifier le fil d'éliminations et l'écran de victoire. V2 (13/12) : image du jeu agrandie (60 %), début/milieu resserrés pour la rétention. V3 (13/12, planches 0,5 s) : la planche 0-11,5 s montre une mêlée de pioches continue de 0 à 9,5 s, puis le bus (10 s, plan fixe). Format court en boucle (code 6 de docs/ETUDE.md : 9wafxM-vA0E, 9 s, 17 M) au lieu d'une image figée : 9 s, la fin coupe en pleine mêlée et le Short repart sur la même mêlée. Ta phrase d'époque devient la narration. Sans question de fin (test de la fin en boucle, docs/POLITIQUE.md). Note visée : 7,5/10.",
   "lang": "en",
   "voice": "remove",
   "hide": [
@@ -80,5 +64,28 @@
       "w": 0.32,
       "h": 0.2
     }
+  ],
+  "ending": "boucle",
+  "shakes": [],
+  "flashes": [],
+  "auto_sfx": false,
+  "sfx": [],
+  "narration": [
+    {
+      "text": "So funny when everyone crowds around you",
+      "start": 0.6,
+      "end": 3.6
+    },
+    {
+      "text": "just because you have the Galaxy S10 skin",
+      "start": 3.8,
+      "end": 6.6
+    }
+  ],
+  "timeline": [
+    "0.0 : tout le monde tape autour de toi au salon (pioches qui volent dès 0,5 s) ; hook en haut",
+    "0.6-6.6 : ta phrase d'époque traduite, mot à mot (« tout le monde vient autour de toi parce que t'as le skin Galaxy S10 »)",
+    "2.5 : punch-in quand la pioche passe devant ; 6.3 bandeau du fait vérifié",
+    "9.0 : coupe sèche avant le bus, pendant la mêlée : la vidéo repart sur la même mêlée (boucle)"
   ]
 }

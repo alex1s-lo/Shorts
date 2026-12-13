@@ -5,18 +5,18 @@
   "hook_type": "objet disparu",
   "segments": [
     {
-      "start": 1233.0,
-      "end": 1241.0
+      "start": 1234.0,
+      "end": 1238.5
     },
     {
-      "start": 1241.0,
-      "end": 1245.0,
+      "start": 1239.5,
+      "end": 1244.5
+    },
+    {
+      "start": 1244.5,
+      "end": 1247.5,
       "speed": 0.6,
-      "hold": 0.8
-    },
-    {
-      "start": 1245.0,
-      "end": 1248.0
+      "hold": 0.6
     }
   ],
   "layout": "blur",
@@ -34,27 +34,13 @@
   },
   "zooms": [
     {
-      "at": 10.5,
-      "dur": 1.2,
-      "scale": 1.2
+      "at": 9.6,
+      "dur": 1.0,
+      "scale": 1.18
     }
   ],
-  "captions": [
-    {
-      "text": "fire the missiles!",
-      "start": 10.0,
-      "end": 13.5
-    }
-  ],
-  "texts": [
-    {
-      "text": "Added in August 2019. Removed in Chapter 2.",
-      "start": 14.5,
-      "end": 18.5,
-      "pos": "middle",
-      "style": "plain"
-    }
-  ],
+  "captions": [],
+  "texts": [],
   "end_question": "Did you hate it too?",
   "title": "The B.R.U.T.E., Fortnite's most hated item (2019)",
   "hashtags": [
@@ -65,7 +51,7 @@
     "#shorts"
   ],
   "sound_in_app": "Somewhere Only We Know (Keane), 10-15 %, ou le son nostalgie le plus utilisé dans study/README.md",
-  "rationale": "Le B.R.U.T.E. (mech, Saison X) est l'objet le plus détesté de l'histoire du jeu : sujet connu de tous, et revenu dans l'actu avec Fortnite OG Saison X (sept. 2026). Moment choisi : tirs de missiles (pic sonore à 1243 s, planche m06), avec ta vraie voix « balance les missiles ». Ralenti + image figée sur la salve. Faits vérifiés : ajouté en août 2019, retiré au début du chapitre 2. Note prévue : 7/10 (sujet fort, mais action vue de loin). Son : `remove`, ton pote parle pendant les missiles ; les explosions font le moment. Pseudo : coin haut gauche flouté par défaut, vérifier le fil d'éliminations et l'écran de victoire. V2 (13/12) : image du jeu agrandie (60 %), début/milieu resserrés pour la rétention.",
+  "rationale": "Le B.R.U.T.E. (mech, Saison X) est l'objet le plus détesté de l'histoire du jeu : sujet connu de tous, et revenu dans l'actu avec Fortnite OG Saison X (sept. 2026). Moment choisi : tirs de missiles (pic sonore à 1243 s, planche m06), avec ta vraie voix « balance les missiles ». Ralenti + image figée sur la salve. Faits vérifiés : ajouté en août 2019, retiré au début du chapitre 2. Note prévue : 7/10 (sujet fort, mais action vue de loin). Son : `remove`, ton pote parle pendant les missiles ; les explosions font le moment. Pseudo : coin haut gauche flouté par défaut, vérifier le fil d'éliminations et l'écran de victoire. V2 (13/12) : image du jeu agrandie (60 %), début/milieu resserrés pour la rétention. V3 (13/12, planches 0,5 s) : départ sur une explosion à 1234,5 s (0,5 s dans le Short), salve de missiles à 1244,5 s au ralenti, impacts à 1246 et 1247 s ; on coupe avant la sortie du robot (1249 s). Les faits passent en narration mot à mot. 15,1 s. Note visée : 8/10.",
   "lang": "en",
   "voice": "remove",
   "hide": [
@@ -81,5 +67,57 @@
       "w": 0.32,
       "h": 0.2
     }
+  ],
+  "ending": "question",
+  "shakes": [
+    {
+      "at": 0.5
+    },
+    {
+      "at": 12.0
+    },
+    {
+      "at": 13.7
+    }
+  ],
+  "flashes": [
+    0.5,
+    12.0
+  ],
+  "auto_sfx": true,
+  "sfx": [
+    {
+      "at": 9.4,
+      "type": "riser"
+    }
+  ],
+  "narration": [
+    {
+      "text": "Season X, 2019.",
+      "start": 1.6,
+      "end": 3.0
+    },
+    {
+      "text": "Added in August 2019.",
+      "start": 5.2,
+      "end": 6.8
+    },
+    {
+      "text": "Gone in Chapter 2.",
+      "start": 7.0,
+      "end": 8.6
+    },
+    {
+      "text": "Fire the missiles!",
+      "start": 9.6,
+      "end": 11.0
+    }
+  ],
+  "timeline": [
+    "0.0 : le B.R.U.T.E. tire déjà ; 0.5 explosion (tremblement + flash) ; hook en haut",
+    "1.6 « Season X, 2019. » ; 3.5 il décolle (réacteurs) ; 4.5 coupe (1239,5 s), tirs à 5.0 et 8.0",
+    "5.2-8.6 : les deux faits vérifiés, mot à mot",
+    "9.5 : salve de missiles au ralenti, punch-in, « Fire the missiles! » (paroles d'époque traduites)",
+    "12.0 et 13.7 : impacts (tremblements) ; figé 0,6 s ; question de fin"
   ]
 }

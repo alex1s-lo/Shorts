@@ -3,50 +3,44 @@
   "source": "nWXC_cg8HDc.mp4",
   "lang": "en",
   "series": "souvenir",
-  "hook_type": "époque (montage)",
+  "hook_type": "adieu",
   "segments": [
     {
       "id": "Q-xbWe5uB00",
       "start": 8.0,
-      "end": 11.0,
-      "label": "Feb 2018 · the drop"
+      "end": 10.5
     },
     {
       "id": "cAasi_4mexM",
       "start": 49.0,
-      "end": 52.0,
-      "label": "Jan 2018 · gliding in"
+      "end": 51.5
     },
     {
       "id": "Q-xbWe5uB00",
       "start": 38.5,
-      "end": 41.5,
-      "label": "Retail Row"
+      "end": 40.8
     },
     {
       "id": "qB3gevNcbZ4",
-      "start": 223.0,
-      "end": 226.0,
-      "label": "Tilted Towers"
+      "start": 224.0,
+      "end": 227.0
     },
     {
       "id": "Q-xbWe5uB00",
-      "start": 163.5,
-      "end": 166.5,
-      "label": "Salty Springs"
+      "start": 164.5,
+      "end": 167.5
     },
     {
       "id": "nWXC_cg8HDc",
       "start": 972.0,
-      "end": 975.0,
-      "label": "the legendary minigun"
+      "end": 975.0
     },
     {
       "id": "nWXC_cg8HDc",
       "start": 1008.5,
-      "end": 1012.5,
-      "hold": 1.5,
-      "label": "Victory Royale"
+      "end": 1010.5,
+      "speed": 0.7,
+      "hold": 1.0
     }
   ],
   "layout": "blur",
@@ -60,13 +54,13 @@
     "text": "Fortnite · Season 2-3 · 2018"
   },
   "hook": {
-    "text": "Fortnite in early 2018 hit different.",
-    "until": 3
+    "text": "Goodbye to the Fortnite we grew up with.",
+    "until": 2.5
   },
   "zooms": [
     {
-      "at": 20.5,
-      "dur": 1.2,
+      "at": 13.6,
+      "dur": 0.8,
       "scale": 1.15
     }
   ],
@@ -81,8 +75,8 @@
     "#nostalgia",
     "#shorts"
   ],
-  "sound_in_app": "Somewhere Only We Know (Keane) ou le son nostalgie n°1 de study/README.md, à 40-60 % : c'est un montage, la musique porte (son du jeu en dessous)",
-  "rationale": "Format le plus courant des Shorts nostalgie qui marchent : montage rapide de plusieurs moments d'époque sur une musique sentimentale (ajoutée dans l'appli). 7 plans de 3 s tirés de 4 vidéos de janvier à mars 2018 : saut du bus, planeur, Retail Row, Tilted Towers, Salty Springs, minigun légendaire, Victoire royale figée. Image du jeu agrandie (game_crop 60 %). Chaque lieu nommé doit être VISIBLE (étiquette de la mini-carte) : à vérifier au montage, sinon changer l'étiquette ou le plan. Temps choisis d'après les planches aperçu (pas de 9 à 15 s) : recaler chaque plan sur l'image la plus parlante. Voix retirées. Note prévue : 8/10. CORRIGÉ AU MONTAGE (V2) : plan 1 = 8-11 s de Q-xb (0,5-3,5 s montrait la bannière de la partie précédente) ; plan 2 = 49-52 s de cAasi (45-48 s = carte) ; Retail Row 38,5-41,5 (rue ; 44-47 = intérieur d'une maison) ; Tilted Towers 223-226 ; Salty Springs 163,5-166,5. Noms de lieux vérifiés sur la mini-carte de la source, mais la mini-carte (x > 0,82) sort du cadre avec game_crop 0,2-0,8 : les lieux sont annoncés par les étiquettes texte.",
+  "sound_in_app": "House of Memories (Panic! At The Disco), version accélérée (sped up) : le son nostalgie n°1 de l'étude (docs/ETUDE.md, wBq4OG88vso), à 50-70 % : c'est un montage, la musique porte ; son du jeu en dessous",
+  "rationale": "Format le plus courant des Shorts nostalgie qui marchent : montage rapide de plusieurs moments d'époque sur une musique sentimentale (ajoutée dans l'appli). 7 plans de 3 s tirés de 4 vidéos de janvier à mars 2018 : saut du bus, planeur, Retail Row, Tilted Towers, Salty Springs, minigun légendaire, Victoire royale figée. Image du jeu agrandie (game_crop 60 %). Chaque lieu nommé doit être VISIBLE (étiquette de la mini-carte) : à vérifier au montage, sinon changer l'étiquette ou le plan. Temps choisis d'après les planches aperçu (pas de 9 à 15 s) : recaler chaque plan sur l'image la plus parlante. Voix retirées. Note prévue : 8/10. CORRIGÉ AU MONTAGE (V2) : plan 1 = 8-11 s de Q-xb (0,5-3,5 s montrait la bannière de la partie précédente) ; plan 2 = 49-52 s de cAasi (45-48 s = carte) ; Retail Row 38,5-41,5 (rue ; 44-47 = intérieur d'une maison) ; Tilted Towers 223-226 ; Salty Springs 163,5-166,5. Noms de lieux vérifiés sur la mini-carte de la source, mais la mini-carte (x > 0,82) sort du cadre avec game_crop 0,2-0,8 : les lieux sont annoncés par les étiquettes texte. V3 (13/12, planches 0,5 s) : format « adieu, un lieu par phrase » (code 3 de docs/ETUDE.md, jwDKcsbkyiw, 3,4 M) : chaque plan est un adieu en texte mot à mot, puis « Hello, Victory Royale » sur la victoire. Plans recalés sur les planches (Retail Row coupé à 40,8 s avant la carte ouverte ; Tilted 224-227 s dans la rue). Son : House of Memories accéléré, vu dans l'étude. Durée 20.2 s. Note visée : 8,5/10.",
   "hide": [
     {
       "x": 0,
@@ -96,5 +90,62 @@
       "w": 0.32,
       "h": 0.2
     }
+  ],
+  "narration": [
+    {
+      "text": "Goodbye, sky full of players.",
+      "start": 0.25,
+      "end": 2.0
+    },
+    {
+      "text": "Goodbye, purple skies.",
+      "start": 2.75,
+      "end": 4.5
+    },
+    {
+      "text": "Goodbye, Retail Row.",
+      "start": 5.25,
+      "end": 7.0
+    },
+    {
+      "text": "Goodbye, Tilted Towers.",
+      "start": 7.55,
+      "end": 9.3
+    },
+    {
+      "text": "Goodbye, Salty Springs.",
+      "start": 10.55,
+      "end": 12.3
+    },
+    {
+      "text": "Goodbye, minigun.",
+      "start": 13.55,
+      "end": 15.3
+    },
+    {
+      "text": "Hello, Victory Royale.",
+      "start": 17.01,
+      "end": 18.61
+    }
+  ],
+  "ending": "question",
+  "flashes": [
+    17.01
+  ],
+  "auto_sfx": true,
+  "sfx": [
+    {
+      "at": 17.01,
+      "type": "ding"
+    }
+  ],
+  "timeline": [
+    "0.0 : chute libre, ciel plein de joueurs (Q-xb 8 s)",
+    "2.5 : planeur sous le ciel violet (cAasi 49 s)",
+    "5.0 : Retail Row, la rue (Q-xb 38,5 s ; carte ouverte à 41 s : coupé avant)",
+    "7.3 : Tilted Towers, la rue (qB3g 224 s)",
+    "10.3 : Salty Springs (Q-xb 164,5 s)",
+    "13.3 : minigun qui tire (nWXC 972 s), punch-in",
+    "16.3 : bannière Victoire royale (nWXC 1009 s) au ralenti, flash + ding, figée 1 s, question"
   ]
 }
