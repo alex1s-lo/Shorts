@@ -26,6 +26,10 @@ from shorts import media, transcribe  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 STUDY = ROOT / "study"
+QUERIES_GENERAL = [  # le haut du panier Fortnite tout court (le but reste le max de vues)
+    "fortnite #shorts", "fortnite funny moments #shorts", "fortnite clip #shorts", "fortnite edit #shorts",
+    "fortnite og #shorts", "fortnite meme #shorts",
+]
 QUERIES = [
     "old fortnite nostalgia #shorts", "fortnite og nostalgia #shorts", "who remembers fortnite #shorts",
     "fortnite chapter 1 memories #shorts", "fortnite 2018 #shorts", "fortnite season 4 2018 #shorts",
@@ -50,7 +54,8 @@ def search(q: str, n: int, cookies: str | None) -> list[dict]:
 
 def fetch(vid: str, workdir: Path, cookies: str | None) -> tuple[dict, Path] | None:
     url = f"https://www.youtube.com/shorts/{vid}"
-    r = ytdlp(["-J", "--skip-download", url], cookies)
+    r = ytdlp(["-J", "--skip-download", "--write-comments", "--extractor-args",
+               "youtube:max_comments=40,all,0,0;comment_sort=top", url], cookies)
     if r.returncode:
         return None
     info = json.loads(r.stdout)
@@ -78,9 +83,16 @@ def study_one(info: dict, video: Path) -> dict:
     d = STUDY / vid
     d.mkdir(parents=True, exist_ok=True)
     dur = media.duration(video)
-    media.strip(video, [t for t in (0, 0.5, 1, 1.5, 2, 3) if t < dur], d / "debut.jpg", width=180)
-    media.strip(video, [dur * (i + 0.5) / 12 for i in range(12)], d / "apercu.jpg", width=150, cols=6)
+    # « Regarder » vraiment : les 3 premières secondes image par image (hook visuel + texte lisible),
+    # une image par plan (le montage), la fin (boucle ? question ?), et une vue d'ensemble.
+    media.strip(video, [t / 4 for t in range(13) if t / 4 < dur], d / "debut.jpg", width=270, cols=5)
     cuts = media.scene_cuts(video, 0.3)
+    shots = [0.1] + [c + 0.15 for c in cuts if c + 0.15 < dur]
+    if len(shots) > 30:  # on garde 30 plans répartis
+        shots = [shots[round(i * (len(shots) - 1) / 29)] for i in range(30)]
+    media.strip(video, shots, d / "plans.jpg", width=200, cols=6)
+    media.strip(video, [t for t in (dur - 3, dur - 2, dur - 1, dur - 0.3) if t > 0], d / "fin.jpg", width=270)
+    media.strip(video, [dur * (i + 0.5) / 12 for i in range(12)], d / "apercu.jpg", width=150, cols=6)
     up = info.get("upload_date")
     age = (date.today() - date(int(up[:4]), int(up[4:6]), int(up[6:]))).days if up else None
     views = info.get("view_count") or 0
@@ -99,11 +111,20 @@ def study_one(info: dict, video: Path) -> dict:
         # Musique / son utilisé (YouTube l'indique souvent : « Music in this video » ou piste du son Shorts)
         "track": info.get("track"), "artist": info.get("artist") or ", ".join(info.get("artists") or []) or None,
         "sound_in_description": sound_from_description(info.get("description") or ""),
+        "shots": len(cuts) + 1, "avg_shot_s": round(dur / (len(cuts) + 1), 2),
+        "loudness_db_per_s": media.loudness(video, 1.0)[:180],
     }
+    comments = sorted(info.get("comments") or [], key=lambda c: -(c.get("like_count") or 0))[:25]
+    if comments:  # ce que les gens disent = pourquoi ça marche (nostalgie ? débat ? blague ?)
+        (d / "commentaires.txt").write_text("\n".join(
+            f'[{c.get("like_count") or 0} likes] {(c.get("text") or "").replace(chr(10), " ")[:200]}'
+            for c in comments) + "\n", "utf-8")
     ws = transcribe.words(video)
     if ws:
         (d / "transcription.txt").write_text(transcribe.as_text(ws) + "\n", "utf-8")
         meta["words_in_first_3s"] = " ".join(w["w"] for w in ws if w["start"] < 3)
+        meta["speech_seconds"] = round(sum(w["end"] - w["start"] for w in ws), 1)
+        meta["speech_ratio"] = round(meta["speech_seconds"] / max(dur, 1), 2)
     (d / "meta.json").write_text(json.dumps(meta, indent=1, ensure_ascii=False) + "\n", "utf-8")
     return meta
 
@@ -138,18 +159,22 @@ def main() -> None:
     p = argparse.ArgumentParser()
     p.add_argument("queries", nargs="*")
     p.add_argument("--per-query", type=int, default=40)
-    p.add_argument("--keep", type=int, default=25)
+    p.add_argument("--keep", type=int, default=40)
+    p.add_argument("--general", action="store_true", help="ajoute les requêtes Fortnite générales (pas que nostalgie)")
     p.add_argument("--min-views", type=int, default=100_000)
     p.add_argument("--cookies-from")
     a = p.parse_args()
     seen: dict[str, dict] = {}
-    for q in a.queries or QUERIES:
+    for q in a.queries or (QUERIES + (QUERIES_GENERAL if a.general else [])):
         for e in search(q, a.per_query, a.cookies_from):
             seen.setdefault(e["id"], e)
         print(f"{q!r}: {len(seen)} Shorts uniques")
     done = {p.name for p in STUDY.iterdir() if (p / "meta.json").exists()}
     todo = sorted((e for e in seen.values() if (e.get("view_count") or 0) >= a.min_views and e["id"] not in done),
                   key=lambda e: -(e.get("view_count") or 0))[:a.keep]
+    # + quelques Shorts « moyens » (10-50 k vues) des mêmes requêtes : comparer avec ce qui ne décolle pas
+    mid = [e for e in seen.values() if 10_000 <= (e.get("view_count") or 0) < 50_000 and e["id"] not in done]
+    todo += sorted(mid, key=lambda e: -(e.get("view_count") or 0))[:max(5, a.keep // 5)]
     tmp = Path(tempfile.mkdtemp())
     try:
         for e in todo:
