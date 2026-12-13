@@ -1,0 +1,38 @@
+{
+ "duration": 23.5,
+ "motion_first_1s": 0.0255,
+ "motion_median": 0.0282,
+ "still_stretches": [],
+ "loop_similarity": 0.18,
+ "lufs": -15.4,
+ "words_heard": 0,
+ "words_sample": "",
+ "score": 10.0,
+ "notes": [
+  "fin très différente du début : la relance en boucle se voit (acceptable si la fin est forte)",
+  "la piste voix (Demucs) n'est pas vide : 5.0 s, à écouter (souvent des bruits du jeu, parfois une voix)"
+ ],
+ "audio": {
+  "audio_analyzed": true,
+  "stems": true,
+  "voice_seconds": 5.0,
+  "voice_ratio": 0.21,
+  "voice_first_s": 0.49,
+  "beat_seconds": 7.2,
+  "beat_ratio": 0.31,
+  "beat_from_start": false,
+  "voice_vs_music_db": -6.9,
+  "bpm": 128.8,
+  "cuts_on_beat_ratio": 0.4,
+  "audio_hits_s": [
+   3.04,
+   8.48,
+   9.87,
+   12.33,
+   14.54
+  ],
+  "dead_air_seconds": 1.4,
+  "sound_in_first_0_5s_db": -2.0,
+  "loop_level_gap_db": 85.4
+ }
+}

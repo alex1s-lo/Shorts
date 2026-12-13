@@ -44,8 +44,15 @@ def ytdlp(args: list[str], cookies: str | None) -> subprocess.CompletedProcess:
 
 
 def search(q: str, n: int, cookies: str | None, recent: bool = False) -> list[dict]:
-    """recent=True : les plus récents d'abord (ytsearchdate) au lieu des plus pertinents."""
-    r = ytdlp(["--flat-playlist", "-J", f"ytsearch{'date' if recent else ''}{n}:{q}"], cookies)
+    """recent=True : les plus récents d'abord au lieu des plus pertinents.
+    (« ytsearchdate » n'existe plus dans yt-dlp 2026 : on passe par l'URL de recherche triée par date, Shorts / < 4 min.)"""
+    if recent:
+        from urllib.parse import quote_plus
+        args = ["--flat-playlist", "-J", "--playlist-end", str(n),
+                f"https://www.youtube.com/results?search_query={quote_plus(q)}&sp=CAISAhgB"]
+    else:
+        args = ["--flat-playlist", "-J", f"ytsearch{n}:{q}"]
+    r = ytdlp(args, cookies)
     if r.returncode:
         print("  recherche échouée :", q, r.stderr.strip()[-200:])
         return []

@@ -1,0 +1,34 @@
+{
+ "duration": 10.5,
+ "motion_first_1s": 0.0233,
+ "motion_median": 0.0242,
+ "still_stretches": [],
+ "loop_similarity": 0.74,
+ "lufs": -16.5,
+ "words_heard": 0,
+ "words_sample": "",
+ "score": 10.0,
+ "notes": [],
+ "audio": {
+  "audio_analyzed": true,
+  "stems": true,
+  "voice_seconds": 0.4,
+  "voice_ratio": 0.04,
+  "voice_first_s": 0.65,
+  "beat_seconds": 7.9,
+  "beat_ratio": 0.75,
+  "beat_from_start": true,
+  "voice_vs_music_db": -14.5,
+  "bpm": 184.6,
+  "audio_hits_s": [
+   0.95,
+   2.65,
+   4.2,
+   5.25,
+   7.11
+  ],
+  "dead_air_seconds": 2.5,
+  "sound_in_first_0_5s_db": -3.3,
+  "loop_level_gap_db": 85.0
+ }
+}

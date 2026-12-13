@@ -57,7 +57,7 @@ RECENT_QUERIES = study.QUERIES[:6] + study.QUERIES_GENERAL[:4]
 TIKTOK_TAGS = ["fortniteog", "fortnitenostalgia", "fortnite", "fortniteclips", "ogfortnite"]
 SEED_WATCH, WATCH, SKIP = 12, (6, 10), (1.0, 2.0)  # secondes : régler le fil, regarder, swiper
 BASE = "https://www.youtube.com"
-CONSENT_BUTTONS = ["Tout refuser", "Reject all", "Refuser tout", "Tout accepter", "Accept all"]
+CONSENT_BUTTONS = ["Tout refuser", "Reject all", "Refuser tout"]  # refuser seulement, jamais « tout accepter »
 
 
 def _exe() -> dict:
@@ -68,11 +68,16 @@ def _exe() -> dict:
 
 # ---------- 1. Le fil YouTube Shorts ----------
 def _dismiss_consent(page) -> None:
+    for _ in range(10):  # la redirection vers consent.youtube.com peut prendre quelques secondes
+        if "consent." in page.url:
+            break
+        time.sleep(0.5)
     for label in CONSENT_BUTTONS:  # bandeau cookies (UE) : on refuse si possible
         try:
             b = page.get_by_role("button", name=label)
             if b.count():
-                b.first.click(timeout=2000)
+                b.first.click(timeout=3000)
+                page.wait_for_load_state("domcontentloaded", timeout=15000)
                 time.sleep(1.5)
                 return
         except Exception:  # noqa: BLE001

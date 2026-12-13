@@ -47,6 +47,19 @@ Le haut du feed (3 s de hook) est surtout du texte sur fond flouté. Prudence : 
 - 7-RH : bannière à 947-948 s, écran PS4 dès 949 s : fin à 948,3 s.
 - Test `test_voice_removed_and_name_blurred` : cache `novoice_*` vidé avant le rendu (échouait avec Demucs installé).
 
+## Veille / scroll / QC (13 déc. 2026)
+- Playwright + Chromium installés. 30 tests OK.
+- `scroll.py --intensif` : **fil Shorts bloqué** (0 Short servi). YouTube redirige le navigateur anonyme vers `consent.youtube.com`
+  (corrigé : on clique « Reject all », attente de la redirection), puis vers `/watch?v=` même en profil mobile : pas de swipe possible.
+  **TikTok : 0 vidéo sur 12 hashtags** (probablement bloqué). Aucun contournement tenté (pas de captcha, pas de connexion).
+- Correctif : `ytsearchdate` n'existe plus dans yt-dlp 2026.12.12 → `study.search(recent=True)` passe par l'URL de recherche triée par date.
+  Résultat sans cookies : 21 vidéos mesurées, 0 pépite récente. Rapport : `data/veille/2026-12-13.md`.
+- `scroll.py` : « Tout accepter » retiré de CONSENT_BUTTONS (refus uniquement).
+- `pc/qc.py` sur les 6 rendus V2 : 4K9v_01 10, 4K9v_02 10, 7-RH 10, montage 10, cAasi 9 (image fixe 11-16,5 s), nWXC 9 (image fixe 18,6-23,5 s).
+  Pistes voix Demucs non vides (7-RH 5,5 s, montage 5 s, nWXC 2 s) : à écouter ; Whisper n'y trouve aucun mot.
+- **`cycle.py` NON lancé** : Opera GX est ouvert, sa base de cookies est verrouillée (le téléchargement yt-dlp en a besoin).
+  À relancer quand l'utilisateur autorise de refermer Opera, ou sans cookies si YouTube l'accepte.
+
 ## Pas fait / à surveiller
 - Analyses 2019 (`5fnQOU8Jl_A`, `JHAgWr9ZGok`) en local, non commitées.
 - Rien ne bloque.

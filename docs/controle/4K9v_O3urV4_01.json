@@ -1,0 +1,36 @@
+{
+ "duration": 18.5,
+ "motion_first_1s": 0.0682,
+ "motion_median": 0.0447,
+ "still_stretches": [],
+ "loop_similarity": 0.08,
+ "lufs": -14.8,
+ "words_heard": 0,
+ "words_sample": "",
+ "score": 10.0,
+ "notes": [
+  "fin très différente du début : la relance en boucle se voit (acceptable si la fin est forte)"
+ ],
+ "audio": {
+  "audio_analyzed": true,
+  "stems": true,
+  "voice_seconds": 0.8,
+  "voice_ratio": 0.04,
+  "voice_first_s": 6.76,
+  "beat_seconds": 16.6,
+  "beat_ratio": 0.9,
+  "beat_from_start": true,
+  "voice_vs_music_db": -17.4,
+  "bpm": null,
+  "audio_hits_s": [
+   0.02,
+   4.37,
+   9.2,
+   14.0,
+   15.46
+  ],
+  "dead_air_seconds": 0.8,
+  "sound_in_first_0_5s_db": -5.8,
+  "loop_level_gap_db": 4.9
+ }
+}
