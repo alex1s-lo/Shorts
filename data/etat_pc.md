@@ -60,6 +60,14 @@ Le haut du feed (3 s de hook) est surtout du texte sur fond flouté. Prudence : 
 - **`cycle.py` NON lancé** : Opera GX est ouvert, sa base de cookies est verrouillée (le téléchargement yt-dlp en a besoin).
   À relancer quand l'utilisateur autorise de refermer Opera, ou sans cookies si YouTube l'accepte.
 
+## Passage `scroll.py --intensif` + `cycle.py` avec cookies Opera GX (13 déc. 2026, accord de l'utilisateur dans la session PC)
+- **Pépites : 0. Outliers (x3 la médiane de la chaîne) : 0** sur toutes les chaînes des 48 Shorts étudiés (liste dans le journal).
+  Vidéos mesurées : 0 (le même scroll sans cookies, plus tôt, en avait mesuré 21 : la recherche « plus vus de la semaine/du mois »
+  semble ne rien renvoyer avec les cookies ; à vérifier côté code, je n'ai pas creusé). Fil Shorts et TikTok restent bloqués.
+- `cycle.py` : 1 vidéo de plus téléchargée et analysée (`iyXOfGTe7Zs`, en attente de brief). Tableau : `data/tableau.md`
+  (4 rendues, 3 analysées, 4 téléchargées, 6 à télécharger). Planches détaillées 0,5 s dans `analysis/*/detail_*.jpg`.
+- Tests : 33 OK. Les analyses 2019 (`5fnQOU8Jl_A`, `JHAgWr9ZGok`) restent hors git.
+
 ## Pas fait / à surveiller
 - Analyses 2019 (`5fnQOU8Jl_A`, `JHAgWr9ZGok`) en local, non commitées.
 - Rien ne bloque.

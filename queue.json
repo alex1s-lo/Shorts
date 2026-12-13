@@ -1,13 +1,13 @@
 [
   {
     "id": "cAasi_4mexM",
-    "state": "briefed",
+    "state": "rendered",
     "note": "PRIORITÉ 3 : top 1 en duo non prévu",
     "upload_date": "2018-01-26"
   },
   {
     "id": "nWXC_cg8HDc",
-    "state": "briefed",
+    "state": "rendered",
     "note": "PRIORITÉ 1 : premier top 1 solo (série « premier »)",
     "upload_date": "2018-02-14"
   },
@@ -25,13 +25,13 @@
   },
   {
     "id": "7-RH1XwBED0",
-    "state": "briefed",
+    "state": "rendered",
     "note": "PRIORITÉ 2 : mode Blitz (disparu), 2018",
     "upload_date": "2018-03-23"
   },
   {
     "id": "iyXOfGTe7Zs",
-    "state": "to_download",
+    "state": "analyzed",
     "note": "PRIORITÉ 2 : jouer avec un ennemi (histoire)",
     "upload_date": "2018-04-25"
   },

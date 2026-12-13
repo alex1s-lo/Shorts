@@ -87,5 +87,6 @@
  ],
  "dead_air_seconds": 3.5,
  "sound_in_first_0_5s_db": -35.9,
- "loop_level_gap_db": 44.7
+ "loop_level_gap_db": 44.7,
+ "channel_url": "https://www.youtube.com/channel/UClG8odDC8TS6Zpqk9CGVQiQ"
 }

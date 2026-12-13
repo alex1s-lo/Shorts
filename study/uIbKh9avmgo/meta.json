@@ -125,5 +125,6 @@
  "sound_in_first_0_5s_db": -12.4,
  "loop_level_gap_db": 12.0,
  "words_per_second": 0.03,
- "first_word_s": 0.0
+ "first_word_s": 0.0,
+ "channel_url": "https://www.youtube.com/channel/UC6RqO-JsQCharaXWWxKXk0Q"
 }
