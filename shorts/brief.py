@@ -48,7 +48,8 @@ def normalize(b: dict) -> dict:
         d = (sg["end"] - sg["start"]) / sg["speed"] + sg["hold"]
         if sg.get("label"):
             texts.append({"text": sg["label"], "start": round(off, 2), "end": round(off + d, 2),
-                          "pos": sg.get("label_pos", "middle"), "style": "plain"})
+                          "pos": sg.get("label_pos", "bottom" if b["layout"] == "fill" else "middle"),
+                          "style": "plain"})
         off += d
     if b.get("end_question"):
         q = b["end_question"]
