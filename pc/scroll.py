@@ -44,6 +44,15 @@ VEILLE = ROOT / "data" / "veille"
 NICHE = re.compile(r"fortnite|fortnight|\bog\b|chapter ?1|season ?\d|tilted|battle ?pass|victory royale|"
                    r"\bv-?bucks\b|emote|gaming|nostalg", re.I)
 SEEDS_QUERIES = ["fortnite og nostalgia #shorts", "fortnite 2018 #shorts", "fortnite #shorts"]
+# Mode intensif (phase d'apprentissage) : plusieurs « bulles » de l'algorithme, chacune dans un profil vierge
+BUBBLES = {
+    "nostalgie": ["fortnite og nostalgia #shorts", "fortnite chapter 1 memories #shorts", "old fortnite #shorts"],
+    "fortnite": ["fortnite #shorts", "fortnite funny moments #shorts", "fortnite clip #shorts"],
+    "gaming_nostalgie": ["gaming nostalgia #shorts", "childhood games nostalgia #shorts", "2018 nostalgia #shorts"],
+    "edits": ["fortnite edit #shorts", "fortnite montage #shorts", "fortnite og edit #shorts"],
+}
+TIKTOK_TAGS_PLUS = ["fortnitememories", "fortnitechapter1", "fortniteedit", "gamingnostalgia", "fortnitefunny",
+                    "fortnite2018", "nostalgia"]
 RECENT_QUERIES = study.QUERIES[:6] + study.QUERIES_GENERAL[:4]
 TIKTOK_TAGS = ["fortniteog", "fortnitenostalgia", "fortnite", "fortniteclips", "ogfortnite"]
 SEED_WATCH, WATCH, SKIP = 12, (6, 10), (1.0, 2.0)  # secondes : régler le fil, regarder, swiper
@@ -85,9 +94,9 @@ def _current_short(page) -> dict | None:
     return {"id": m.group(1), "title": title, "channel": channel, "url": f"https://www.youtube.com/shorts/{m.group(1)}"}
 
 
-def scroll_feed(n: int, seeds: list[str], headless: bool = True) -> list[dict]:
+def scroll_feed(n: int, seeds: list[str], headless: bool = True, bubble: str = "") -> list[dict]:
     from playwright.sync_api import sync_playwright
-    prof = WORK / "scroll_profile"  # profil vierge, jamais ton compte
+    prof = WORK / f"scroll_profile{'_' + bubble if bubble else ''}"  # profil vierge, jamais ton compte
     seen: list[dict] = []
     with sync_playwright() as pw:
         ctx = pw.chromium.launch_persistent_context(str(prof), headless=headless, locale="en-US",
@@ -114,6 +123,7 @@ def scroll_feed(n: int, seeds: list[str], headless: bool = True) -> list[dict]:
             last = s["id"]
             s["niche"] = bool(NICHE.search(f"{s['title']} {s.get('channel') or ''}"))
             s["rank"] = i
+            s["bubble"] = bubble or "fil"
             seen.append(s)
             # comme un vrai spectateur de la niche : on regarde ce qui nous intéresse, on swipe le reste
             time.sleep(random.uniform(*WATCH) if s["niche"] else random.uniform(*SKIP))
@@ -208,7 +218,11 @@ def report(items: list[dict], feed: list[dict], hot: list[dict], today: date | N
     niche = [f for f in feed if f.get("niche")]
     lines = [f"# Veille du {today.isoformat()} (pc/scroll.py)", "",
              f"Fil Shorts : {len(feed)} Shorts servis, dont {len(niche)} de la niche "
-             f"({round(100 * len(niche) / max(len(feed), 1))} %). Vidéos mesurées : {len(items)}.", "",
+             f"({round(100 * len(niche) / max(len(feed), 1))} %). Vidéos mesurées : {len(items)}.", ""]
+    for bub in sorted({f.get("bubble", "fil") for f in feed}):
+        fb = [f for f in feed if f.get("bubble", "fil") == bub]
+        lines.append(f"- bulle « {bub} » : {len(fb)} Shorts, {sum(f['niche'] for f in fb)} de la niche")
+    lines += ["",
              "## Pépites récentes (étudiées en détail dans study/)", "",
              "| Vues/jour | Vues | Âge | Vues/abonnés | Plateforme | Titre | Son |", "|---|---|---|---|---|---|---|"]
     for d in hot:
@@ -242,28 +256,37 @@ def main() -> None:
     p.add_argument("--no-tiktok", action="store_true")
     p.add_argument("--show", action="store_true", help="voir le navigateur (sinon invisible)")
     p.add_argument("--cookies-from", help="pour yt-dlp seulement (accord de l'utilisateur), jamais le navigateur")
+    p.add_argument("--intensif", action="store_true",
+                   help="phase d'apprentissage : 4 bulles x 100 Shorts, plus de TikTok et de récents, 40 pépites")
     a = p.parse_args()
+    if a.intensif:
+        a.feed, a.study, a.days = max(a.feed, 100), max(a.study, 40), max(a.days, 30)
     ck = a.cookies_from
     urls: dict[str, dict] = {}
     feed: list[dict] = []
     if not a.no_browser:
-        seeds = [e["id"] for q in SEEDS_QUERIES for e in study.search(q, 5, ck)]
-        random.shuffle(seeds)
-        try:
-            feed = scroll_feed(a.feed, seeds, headless=not a.show)
-        except Exception as e:  # noqa: BLE001
-            print("  ! fil Shorts impossible :", str(e)[:200], "(pip install playwright ; python -m playwright install chromium)")
+        bubbles = BUBBLES if a.intensif else {"": SEEDS_QUERIES}
+        for name, queries in bubbles.items():
+            seeds = [e["id"] for q in queries for e in study.search(q, 5, ck)]
+            random.shuffle(seeds)
+            print(f"\n--- fil {name or 'Shorts'} ({a.feed} Shorts) ---")
+            try:
+                feed += scroll_feed(a.feed, seeds, headless=not a.show, bubble=name)
+            except Exception as e:  # noqa: BLE001
+                print("  ! fil Shorts impossible :", str(e)[:200],
+                      "(pip install playwright ; python -m playwright install chromium)")
         for f in feed:
             if f["niche"]:
-                urls.setdefault(f["url"], {"seen_in": "fil"})
+                urls.setdefault(f["url"], {"seen_in": f"fil {f['bubble']}"})
         if not a.no_tiktok:
+            tags = TIKTOK_TAGS + (TIKTOK_TAGS_PLUS if a.intensif else [])
             try:
-                for t in tiktok_tags(TIKTOK_TAGS, headless=not a.show):
+                for t in tiktok_tags(tags, per_tag=60 if a.intensif else 30, headless=not a.show):
                     urls.setdefault(t["url"], {"seen_in": f"tiktok #{t['tag']}"})
             except Exception as e:  # noqa: BLE001
                 print("  ! TikTok impossible :", str(e)[:200])
-    for q in RECENT_QUERIES:
-        for e in study.search(q, 40, ck, recent=True):
+    for q in (study.QUERIES + study.QUERIES_GENERAL) if a.intensif else RECENT_QUERIES:
+        for e in study.search(q, 80 if a.intensif else 40, ck, recent=True):
             if (e.get("view_count") or 0) >= 5_000:
                 urls.setdefault(f"https://www.youtube.com/shorts/{e['id']}", {"seen_in": f"récents : {q}"})
     print(f"\n{len(urls)} vidéos à mesurer")

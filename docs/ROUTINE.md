@@ -24,6 +24,10 @@ Tableau de bord toujours à jour : `data/tableau.md` (ce qui est prêt, ce qui m
   Shorts comme un spectateur de la niche (navigateur anonyme, jamais ton compte), regarde les Shorts Fortnite
   récents et les hashtags TikTok, repère les **pépites** (Shorts récents qui explosent, surtout sur de petites
   chaînes) et les **sons qui montent**, et fait étudier les pépites en détail. Rapport : `data/veille/`.
+- **Phase d'apprentissage (maintenant)** : `python pc/scroll.py --intensif` : 4 bulles de l'algorithme
+  (nostalgie Fortnite, Fortnite tout court, nostalgie gaming, edits) x 100 Shorts, 12 hashtags TikTok,
+  tous les Shorts récents des requêtes, 40 pépites étudiées en détail (2-3 h de PC). À relancer chaque jour
+  tant qu'on n'a pas publié nos 10 premiers Shorts, puis une fois par semaine.
 - **Chaque mois** : nouvelle étude des Shorts qui marchent (`pc/study.py --general`, puis skill
   `etudier-shorts`) : les codes changent vite.
 
