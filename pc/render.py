@@ -69,7 +69,7 @@ def lines_for(text: str, size: int) -> list[str]:
     return out
 
 
-def text_block(t: dict, layout: str, top_y: int) -> list[str]:
+def text_block(t: dict, middle_y: int, top_y: int) -> list[str]:
     size, color, border = STYLE[t["style"]]
     size = int(size * t.get("scale", 1))
     lines = lines_for(t["text"], size)
@@ -77,7 +77,7 @@ def text_block(t: dict, layout: str, top_y: int) -> list[str]:
     if t["pos"] == "top":
         y0 = top_y
     elif t["pos"] == "middle":
-        y0 = 1290 if layout == "blur" else 1150
+        y0 = middle_y
     else:
         y0 = BOTTOM_LIMIT - lh * len(lines)
     return [drawtext(ln, "(w-text_w)/2", y0 + i * lh, size, color, border, t["start"], t["end"])
@@ -152,10 +152,12 @@ def build(b: dict, src: Path, out: Path, draft: bool = False) -> list[str]:
     cw, ch = int(sw * c["w"]) // 2 * 2, int(sh * c["h"]) // 2 * 2
     f += f"[v0]crop={cw}:{ch}:{int(sw * c['x'])}:{int(sh * c['y'])}[vc];"
     zp = f"zoompan=z='{zoom_expr(b['zooms'])}':d=1:x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2':fps={fps}"
+    middle_y = 1150
     if b["layout"] == "fill":
         f += f"[vc]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},{zp}:s={W}x{H}[v1];"
     else:
-        fh = round(W * ch / cw / 2) * 2
+        fh = min(H, round(W * ch / cw / 2) * 2)
+        middle_y = min(BOTTOM_LIMIT - 200, (H + fh) // 2 + 30)  # juste sous l'image du jeu
         f += (f"[vc]split[a][b];[a]scale={W}:{H}:force_original_aspect_ratio=increase,"
               f"crop={W}:{H},boxblur=22:2,eq=brightness=-0.10:saturation=1.15[bg];"
               f"[b]scale={W}:{fh},{zp}:s={W}x{fh}[fg];[bg][fg]overlay=0:(H-h)/2[v1];")
@@ -167,10 +169,11 @@ def build(b: dict, src: Path, out: Path, draft: bool = False) -> list[str]:
     top_y = TOP_Y
     badge = b.get("badge")
     if badge and b["look"] == "vhs":
+        # Caméscope : « PLAY » en haut à gauche, date en haut à droite, saison discrète en bas.
         post.append(drawtext("PLAY", "80", TOP_Y - 10, 46, "white", 3, 0, min(2.5, total), mono=True))
         if badge.get("vhs_date"):
-            post.append(drawtext(badge["vhs_date"], "80", BOTTOM_LIMIT - 70, 50, "white", 3, 0, total, mono=True))
-        post.append(drawtext(badge["text"], "80", BOTTOM_LIMIT - 130, 38, "white@0.9", 3, 0, total, mono=True))
+            post.append(drawtext(badge["vhs_date"], "w-text_w-80", TOP_Y - 10, 46, "white", 3, 0, total, mono=True))
+        post.append(drawtext(badge["text"], "80", BOTTOM_LIMIT - 40, 34, "white@0.85", 3, 0, total, mono=True))
         top_y = TOP_Y + 80
     elif badge:
         post.append(drawtext(badge["text"], "(w-text_w)/2", TOP_Y, 40, "white", 0, 0, total, box=True))
@@ -181,7 +184,7 @@ def build(b: dict, src: Path, out: Path, draft: bool = False) -> list[str]:
     elif isinstance(b.get("captions"), list):
         texts += [{"pos": "middle", "style": "caption", **c} for c in b["captions"]]
     for t in texts:
-        post += text_block(t, b["layout"], top_y)
+        post += text_block(t, middle_y, top_y)
     if draft:
         post.append(f"scale={W // 2}:{H // 2}")
     f += "[v1]" + (",".join(post) if post else "null") + "[vout];"

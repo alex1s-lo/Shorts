@@ -1,13 +1,62 @@
 {
-  "id": "BBB", "source": "BBB.mp4", "series": "souvenir", "hook_type": "date+lieu",
-  "segments": [{"start": 41.0, "end": 51.0}, {"start": 51.0, "end": 53.0, "speed": 0.5, "hold": 1.2}],
-  "layout": "blur", "look": "vhs",
-  "badge": {"text": "DEMO · Big Buck Bunny (CC-BY)", "vhs_date": "MAI. 30 2008"},
-  "hook": {"text": "Mai 2008. Il sortait enfin de son terrier.", "until": 3},
-  "zooms": [{"at": 4.0, "dur": 1.0, "scale": 1.18}],
-  "texts": [{"text": "le premier pas…", "start": 9.5, "end": 12.0, "pos": "middle", "style": "plain"}],
+  "id": "BBB",
+  "source": "BBB.mp4",
+  "series": "souvenir",
+  "hook_type": "date+lieu",
+  "segments": [
+    {
+      "start": 41.0,
+      "end": 51.0
+    },
+    {
+      "start": 51.0,
+      "end": 53.0,
+      "speed": 0.5,
+      "hold": 1.2
+    }
+  ],
+  "layout": "blur",
+  "look": "vhs",
+  "badge": {
+    "text": "DEMO · Big Buck Bunny (CC-BY)",
+    "vhs_date": "MAI. 30 2008"
+  },
+  "hook": {
+    "text": "Mai 2008. Il sortait enfin de son terrier.",
+    "until": 3
+  },
+  "zooms": [
+    {
+      "at": 4.0,
+      "dur": 1.0,
+      "scale": 1.18
+    }
+  ],
+  "texts": [
+    {
+      "text": "le premier pas…",
+      "start": 9.5,
+      "end": 12.0,
+      "pos": "middle",
+      "style": "plain"
+    }
+  ],
   "end_question": "Tu te souviens de ce jour-là ?",
   "title": "Démo série souvenir (look VHS)",
-  "hashtags": ["#demo", "#shorts"],
-  "rationale": "Exemple du rendu : hook daté, zoom à 4 s, ralenti + image figée, question finale."
+  "hashtags": [
+    "#demo",
+    "#shorts"
+  ],
+  "rationale": "Exemple du rendu : hook daté, zoom à 4 s, ralenti + image figée, question finale.",
+  "game_crop": {
+    "x": 0.12,
+    "w": 0.76
+  },
+  "captions": [
+    {
+      "text": "il a dormi longtemps",
+      "start": 5.5,
+      "end": 8.0
+    }
+  ]
 }
