@@ -204,6 +204,8 @@ class TestRender(unittest.TestCase):
             MUSIC.mkdir(parents=True, exist_ok=True)
             subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "sine=f=500:d=3",
                             str(MUSIC / "m2.mp3")], check=True)
+            for f in (TMP / "work" / "cache").glob("novoice_*"):  # un test précédent a pu mettre en cache (vrai Demucs)
+                f.unlink()
             self._render({"music": {"file": "m2.mp3", "source": "test"}, "hide": [{"x": 0, "y": 0, "w": 0.3, "h": 0.2},
                           {"x": 0.7, "y": 0.8, "w": 0.3, "h": 0.2}], "q": 1, "r": 2, "s": 3, "t": 4})
             self.assertEqual(rm.call_count, 2)
