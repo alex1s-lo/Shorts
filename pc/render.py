@@ -158,6 +158,8 @@ def build(b: dict, src: Path, out: Path, draft: bool = False) -> list[str]:
     f = ""
     audio = media.has_audio(src)
     clean: list[Path | None] = []
+    if b.get("voice") == "mute":  # son du jeu coupé : seule la musique / le son de l'appli restera
+        audio = False
     if audio and b.get("voice", "remove") == "remove":
         clean = [voiceless(b, src, s) for s in segs]
         for c in clean:

@@ -5,9 +5,18 @@ description: Crée un ou plusieurs Shorts nostalgie Fortnite à partir d'une vid
 
 # Créer un Short
 
-**Jamais sa voix ni son pseudo** : le rendu retire les voix et floute le coin haut gauche par défaut
-(`voice`, `hide` dans docs/BRIEF.md) ; ajouter dans `hide` toute autre zone où un pseudo est lisible (fil
-d'éliminations, liste d'escouade, écran de fin). Pas de `voiceover`. Ses paroles d'époque = texte traduit.
+**Jamais sa voix ni son pseudo.** C'est à toi de choisir, Short par Short, la meilleure façon (l'utilisateur
+te laisse décider, mais chaque choix doit être réfléchi et expliqué dans `rationale`) :
+- **Son** (`voice`), par ordre de préférence :
+  1. `keep` : choisir un passage **où personne ne parle** (regarder les horodatages de `transcription.txt`) ;
+     le son d'époque intact est le plus nostalgique. Le validateur refuse `keep` si on parle dans le passage.
+  2. `remove` : le moment est parfait mais on y parle ; Demucs retire les voix (vérifier au montage qu'il ne
+     reste rien d'audible).
+  3. `mute` : beaucoup de paroles, ou son du jeu sans intérêt ; le Short repose sur le son ajouté dans l'appli.
+- **Pseudo** (`hide`, `game_crop`) : le coin haut gauche est flouté par défaut ; regarder chaque image du
+  passage (fil d'éliminations, liste d'escouade, écran de victoire, spectateurs) et ajouter une zone `hide` ou
+  recadrer avec `game_crop` (recadrer aussi agrandit le jeu : souvent le meilleur des deux).
+- Pas de `voiceover`. Ses paroles d'époque peuvent devenir du **texte** traduit, jamais du son.
 
 **Langue : anglais** pour tout ce qui est publié (hook, textes, sous-titres, question, titre, description,
 hashtags). Ta voix d'époque en français est sous-titrée en anglais (`captions: "auto"` traduit, ou liste

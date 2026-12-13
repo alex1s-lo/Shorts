@@ -2,6 +2,8 @@
 
 But : transformer les vieilles vidéos Fortnite de l'utilisateur (491 sur sa chaîne, surtout 2018) en Shorts
 **nostalgie** qui ont une vraie chance de faire des vues sur YouTube Shorts, TikTok et Instagram Reels.
+**Objectif de chaque Short : le maximum de vues.** On copie ce qui marche et ce qui est populaire
+(formats, hooks, sons, durées relevés dans `study/` et docs/ETUDE.md, tendances, puis nos propres chiffres).
 Un Short = un brief réfléchi par un agent, pas du volume. L'utilisateur débute : expliquer simplement.
 
 ## Où tourne quoi
@@ -30,7 +32,8 @@ Chaque semaine : skill **veille-tendances**.
 - **Ordre chronologique (choix de l'utilisateur)** : les Shorts se font des plus vieilles vidéos aux plus
   récentes. `python -m shorts.queue chrono N` ajoute les N plus vieilles du catalogue et trie la file ;
   download/analyze traitent la file dans cet ordre (`--limit`, 5 par défaut). Les compilations 2019 attendent leur tour.
-- Téléchargement : l'utilisateur a accepté `--cookies-from` (option A) le 13/12/2026.
+- Téléchargement : l'utilisateur a accepté `--cookies-from` (option A, Opera GX) le 13/12/2026, y compris pour
+  `pc/study.py` (étude de Shorts populaires d'autres chaînes : rien n'est republié, les vidéos sont supprimées).
 - **Jamais la voix de l'utilisateur (ni de ses potes), jamais son pseudo** (choix du 13/12/2026) : le rendu
   retire les voix (`voice: "remove"`, Demucs) et floute le coin haut gauche (`hide`). Pas de voix off de lui.
   Ses paroles d'époque peuvent servir de texte à l'écran (traduites), jamais de son.
