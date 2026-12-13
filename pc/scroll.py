@@ -292,7 +292,8 @@ def diag(ck: str | None) -> None:
             r = study.search("fortnite og nostalgia", 20, cookies, recent)
             print(f"recherche recent={recent!r} : {len(r)} vidéos ; 1re : "
                   f"{ {k: r[0].get(k) for k in ('id', 'title', 'duration', 'view_count', 'url', 'channel_url')} if r else '-'}")
-        ch = "https://www.youtube.com/@KobesShorts"
+        known = details("https://www.youtube.com/shorts/jwDKcsbkyiw", cookies) or {}
+        ch = known.get("channel_url") or "https://www.youtube.com/@KobesShorts"
         raw = study.ytdlp(["--flat-playlist", "-J", "--playlist-end", "8", ch + "/shorts"], cookies)
         print(f"chaîne brute : code {raw.returncode} ; erreur : {raw.stderr.strip()[-200:]}")
         if raw.returncode == 0:

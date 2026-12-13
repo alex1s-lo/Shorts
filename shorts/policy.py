@@ -182,17 +182,28 @@ def decision(n: int, p: float) -> str:
     return "continuer"
 
 
+JOKER_SHARE = 0.15  # part de Shorts « joker » : tirés au hasard pur, pour découvrir ce que le modèle ne soupçonne pas
+
+
 def recipes(bel: dict, n: int = 7, rng: random.Random | None = None, max_same_series: int = 3) -> list[dict]:
-    """n recettes de Shorts par Thompson sampling (ce qui marche revient, l'incertain est encore essayé)."""
+    """n recettes. Deux sources d'aléatoire, comme en apprentissage par renforcement :
+    - Thompson sampling : on tire une valeur au hasard dans la croyance de chaque option et on prend la meilleure
+      (ce qui marche revient souvent, l'incertain est encore essayé, ce qui rate disparaît) ;
+    - jokers (au moins 1 sur 7) : toutes les options tirées au hasard pur, et l'agent y essaie une idée NOUVELLE
+      (format vu dans la veille, idée hors des cases) : c'est ce qui évite de tourner en rond sur un « bon » local."""
     rng = rng or random.Random()
+    jokers = set(rng.sample(range(n), max(1, round(n * JOKER_SHARE)))) if n else set()
     out, count = [], {}
-    for _ in range(n):
-        r = {}
+    for i in range(n):
+        r = {"type": "joker" if i in jokers else "thompson"}
         for dim in RECIPE_DIMS:
             arms = {a: s for a, s in bel[dim].items() if a in ARMS[dim]}
             if dim == "series":
                 arms = {a: s for a, s in arms.items() if count.get(a, 0) < max_same_series} or arms
-            r[dim] = max(arms, key=lambda a: rng.gauss(arms[a]["mean"], arms[a]["sd"]))
+            if i in jokers:
+                r[dim] = rng.choice(sorted(arms))
+            else:
+                r[dim] = max(arms, key=lambda a: rng.gauss(arms[a]["mean"], arms[a]["sd"]))
         count[r["series"]] = count.get(r["series"], 0) + 1
         out.append(r)
     return out
@@ -237,9 +248,11 @@ def report(obs: list[tuple[dict, float]], n: int = 7, seed: int | None = None) -
     lines += ["## Recettes pour les prochains Shorts (à suivre par preparer-semaine et creer-short)", "",
               "Chaque recette dit QUOI essayer ; le clip choisi doit s'y prêter vraiment (sinon prendre la "
               "recette suivante, jamais forcer un faux souvenir).", "",
-              "| # | " + " | ".join(RECIPE_DIMS) + " |", "|---|" + "---|" * len(RECIPE_DIMS)]
+              "**joker** = tiré au hasard pur : y essayer en plus une idée nouvelle (un format vu dans `data/veille/` "
+              "ou une intuition hors des cases) et la décrire dans `rationale` ; si elle marche, on l'ajoute aux options.", "",
+              "| # | type | " + " | ".join(RECIPE_DIMS) + " |", "|---|---|" + "---|" * len(RECIPE_DIMS)]
     for i, r in enumerate(rec, 1):
-        lines.append(f"| {i} | " + " | ".join(r[d] for d in RECIPE_DIMS) + " |")
+        lines.append(f"| {i} | {r['type']} | " + " | ".join(r[d] for d in RECIPE_DIMS) + " |")
     best_day = max(bel["jour"], key=lambda a: bel["jour"][a]["mean"])
     best_slot = max(bel["créneau"], key=lambda a: bel["créneau"][a]["mean"])
     lines += ["", f"Publication : jour estimé le meilleur **{best_day}**, créneau **{best_slot}** "

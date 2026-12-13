@@ -384,7 +384,10 @@ class TestPolicy(unittest.TestCase):
         self.assertGreater(pb["oui"], 0.9)
         self.assertEqual(policy.decision(bel["narration"]["oui"]["n"], pb["oui"]), "exploiter")
         rec = policy.recipes(bel, 50, rnd.Random(1))
-        self.assertGreater(sum(r["narration"] == "oui" for r in rec), 40)
+        thompson = [r for r in rec if r["type"] == "thompson"]
+        self.assertEqual(len(rec) - len(thompson), round(50 * policy.JOKER_SHARE))  # jokers au hasard pur
+        self.assertGreater(sum(r["narration"] == "oui" for r in thompson), 0.9 * len(thompson))
+        self.assertEqual(sum(r["type"] == "joker" for r in policy.recipes(bel, 7, rnd.Random(4))), 1)
         self.assertTrue(all(sum(r["series"] == s for r in rec[:7]) <= 3 for s in policy.ARMS["series"]))
         # sans données : tout est à explorer, et les recettes varient
         bel0 = policy.beliefs([])

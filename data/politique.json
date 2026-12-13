@@ -305,74 +305,81 @@
  },
  "recipes": [
   {
-   "series": "disparu",
+   "type": "thompson",
+   "series": "tendance",
+   "hook": "pov",
+   "format": "clip",
+   "durée": "15-25 s",
+   "narration": "oui",
+   "fin": "boucle",
+   "son calé": "non",
+   "look": "clean"
+  },
+  {
+   "type": "thompson",
+   "series": "classement",
+   "hook": "question",
+   "format": "montage",
+   "durée": "25-40 s",
+   "narration": "oui",
+   "fin": "sèche",
+   "son calé": "oui",
+   "look": "clean"
+  },
+  {
+   "type": "thompson",
+   "series": "moment",
    "hook": "situation",
    "format": "clip",
-   "durée": "15-25 s",
+   "durée": "<15 s",
+   "narration": "non",
+   "fin": "boucle",
+   "son calé": "oui",
+   "look": "clean"
+  },
+  {
+   "type": "joker",
+   "series": "moment",
+   "hook": "date+lieu",
+   "format": "montage",
+   "durée": "<15 s",
+   "narration": "oui",
+   "fin": "sèche",
+   "son calé": "oui",
+   "look": "vhs"
+  },
+  {
+   "type": "thompson",
+   "series": "disparu",
+   "hook": "adieu",
+   "format": "clip",
+   "durée": "25-40 s",
    "narration": "non",
    "fin": "question",
-   "son calé": "oui",
-   "look": "vhs"
-  },
-  {
-   "series": "journee",
-   "hook": "défi",
-   "format": "montage",
-   "durée": "15-25 s",
-   "narration": "non",
-   "fin": "boucle",
-   "son calé": "oui",
-   "look": "clean"
-  },
-  {
-   "series": "moment",
-   "hook": "question",
-   "format": "clip",
-   "durée": "<15 s",
-   "narration": "non",
-   "fin": "boucle",
-   "son calé": "oui",
-   "look": "vhs"
-  },
-  {
-   "series": "journee",
-   "hook": "question",
-   "format": "montage",
-   "durée": "<15 s",
-   "narration": "non",
-   "fin": "boucle",
    "son calé": "non",
    "look": "clean"
   },
   {
-   "series": "tendance",
-   "hook": "date+lieu",
+   "type": "thompson",
+   "series": "premier",
+   "hook": "aucun",
    "format": "clip",
-   "durée": "<15 s",
+   "durée": "25-40 s",
    "narration": "oui",
-   "fin": "sèche",
-   "son calé": "oui",
-   "look": "clean"
-  },
-  {
-   "series": "tendance",
-   "hook": "réaction",
-   "format": "clip",
-   "durée": "15-25 s",
-   "narration": "non",
-   "fin": "sèche",
+   "fin": "question",
    "son calé": "non",
    "look": "vhs"
   },
   {
+   "type": "thompson",
    "series": "classement",
-   "hook": "défi",
+   "hook": "chiffre",
    "format": "montage",
-   "durée": ">40 s",
-   "narration": "oui",
+   "durée": "15-25 s",
+   "narration": "non",
    "fin": "sèche",
-   "son calé": "non",
-   "look": "clean"
+   "son calé": "oui",
+   "look": "vhs"
   }
  ]
 }

@@ -103,15 +103,17 @@ Exploration (moins de 21 Shorts mesurés) : les recettes varient beaucoup exprè
 
 Chaque recette dit QUOI essayer ; le clip choisi doit s'y prêter vraiment (sinon prendre la recette suivante, jamais forcer un faux souvenir).
 
-| # | series | hook | format | durée | narration | fin | son calé | look |
-|---|---|---|---|---|---|---|---|---|
-| 1 | disparu | situation | clip | 15-25 s | non | question | oui | vhs |
-| 2 | journee | défi | montage | 15-25 s | non | boucle | oui | clean |
-| 3 | moment | question | clip | <15 s | non | boucle | oui | vhs |
-| 4 | journee | question | montage | <15 s | non | boucle | non | clean |
-| 5 | tendance | date+lieu | clip | <15 s | oui | sèche | oui | clean |
-| 6 | tendance | réaction | clip | 15-25 s | non | sèche | non | vhs |
-| 7 | classement | défi | montage | >40 s | oui | sèche | non | clean |
+**joker** = tiré au hasard pur : y essayer en plus une idée nouvelle (un format vu dans `data/veille/` ou une intuition hors des cases) et la décrire dans `rationale` ; si elle marche, on l'ajoute aux options.
+
+| # | type | series | hook | format | durée | narration | fin | son calé | look |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | thompson | tendance | pov | clip | 15-25 s | oui | boucle | non | clean |
+| 2 | thompson | classement | question | montage | 25-40 s | oui | sèche | oui | clean |
+| 3 | thompson | moment | situation | clip | <15 s | non | boucle | oui | clean |
+| 4 | joker | moment | date+lieu | montage | <15 s | oui | sèche | oui | vhs |
+| 5 | thompson | disparu | adieu | clip | 25-40 s | non | question | non | clean |
+| 6 | thompson | premier | aucun | clip | 25-40 s | oui | question | non | vhs |
+| 7 | thompson | classement | chiffre | montage | 15-25 s | non | sèche | oui | vhs |
 
 Publication : jour estimé le meilleur **lun**, créneau **matin** (jour et créneau restent variés tant qu'ils sont « explorer »).
 

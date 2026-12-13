@@ -141,9 +141,11 @@ que l'on croit de chaque choix et propose les prochaines recettes. Méthode dét
    a priori tirés de l'étude (docs/ETUDE.md) ; nos chiffres les remplacent après quelques Shorts.
 4. **Décision** (docs/POLITIQUE.md) : explorer (moins de 3 essais), exploiter (plus de 60 % de chances
    d'être la meilleure option), abandonner (moins de 5 % après 5 essais), continuer.
-5. **Recettes** (Thompson sampling) : ce qui marche revient souvent ; ce qui est incertain est encore
+5. **Recettes** (Thompson sampling, donc avec une part de hasard voulue) : ce qui marche revient souvent ; ce qui est incertain est encore
    essayé ; ce qui rate disparaît tout seul. L'agent choisit pour chaque recette le clip qui s'y prête
    vraiment (jamais de souvenir forcé).
+   **Jokers** : au moins 1 Short sur 7 est tiré au hasard pur, et l'agent y essaie une idée nouvelle (vue
+   dans la veille ou hors des cases) : c'est l'exploration qui évite de tourner en rond sur une recette « assez bonne ».
 6. **Ce que les chiffres n'expliquent pas** : la skill `bilan` regarde les 3 meilleurs et les 3 moins bons,
    formule une hypothèse (« le hook avec date bat la question ») et, si elle est solide, la reporte dans
    docs/PLAYBOOK.md. Les règles prouvées chez nous priment sur l'étude.

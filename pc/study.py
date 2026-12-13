@@ -63,6 +63,11 @@ def search(q: str, n: int, cookies: str | None, recent: bool | str = False) -> l
         print("  recherche échouée :", q, r.stderr.strip()[-200:])
         return []
     entries = json.loads(r.stdout).get("entries") or []
+    if recent and not entries:
+        # 13/12/2026 : yt-dlp ne lit plus la page de résultats filtrée (sp) : 0 résultat. Repli : recherche normale
+        # (beaucoup de résultats) ; la fraîcheur est filtrée ensuite sur la date de chaque vidéo (pick, age_days).
+        r = ytdlp(["--flat-playlist", "-J", f"ytsearch{n}:{q}"], cookies)
+        entries = [] if r.returncode else json.loads(r.stdout).get("entries") or []
     # durée inconnue (fréquent pour les Shorts de la page de résultats) : gardée, filtrée plus tard sur les détails
     out = [e for e in entries if e.get("id") and (e.get("duration") is None or e["duration"] <= 180)]
     if not out:
