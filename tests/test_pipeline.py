@@ -287,6 +287,28 @@ class TestStatsAndQC(unittest.TestCase):
         self.assertEqual(qc.still_stretches(m), [(1.0, 5.0)])
 
 
+class TestScroll(unittest.TestCase):
+    def test_pepites_and_rising_sounds(self):
+        from datetime import date as d
+        from unittest import mock
+        import scroll
+        today = d(2026, 12, 13)
+        big = scroll.score({"url": "u1", "views": 3_000_000, "followers": 5_000_000, "upload_date": "20261203",
+                            "duration": 20, "sound": "Song A"}, today)
+        small = scroll.score({"url": "u2", "views": 400_000, "followers": 2_000, "upload_date": "20261208",
+                              "duration": 15, "sound": "Song B"}, today)
+        old = scroll.score({"url": "u3", "views": 9_000_000, "followers": 1_000, "upload_date": "20240101",
+                            "duration": 15, "sound": "Song B"}, today)
+        self.assertEqual(small["outlier"], 200.0)
+        hot = scroll.pick([big, small, old], days=21, k=2)
+        self.assertEqual([h["url"] for h in hot], ["u2", "u1"])  # la petite chaîne qui explose passe devant
+        with tempfile.TemporaryDirectory() as t, mock.patch.object(scroll, "VEILLE", Path(t)):
+            (Path(t) / "2026-12-06.json").write_text(json.dumps({"sounds": {"Song A": 1}}))
+            out = scroll.report([big, small, old], [{"title": "x", "niche": True}], hot, today).read_text("utf-8")
+        self.assertIn("| Song B | 2 | 0 | NOUVEAU |", out)
+        self.assertIn("| Song A | 1 | 1 | stable |", out)
+
+
 class TestAudio(unittest.TestCase):
     def test_tempo_and_cuts_on_beat(self):
         import numpy as np

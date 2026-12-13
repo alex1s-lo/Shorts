@@ -5,7 +5,8 @@ python pc/cycle.py --no-push                                    (tout sauf envoy
 
 Dans l'ordre :
 1. git pull (récupère les briefs écrits par l'agent)
-2. stats : vues des Shorts publiés (pc/stats.py) -> data/results.csv, docs/BILAN.md
+2. stats : vues des Shorts publiés (et 1 fois par semaine : la veille, pc/scroll.py = l'agent qui scrolle)
+    (pc/stats.py) -> data/results.csv, docs/BILAN.md
 3. réserve : s'il y a moins de --buffer vidéos analysées d'avance, ajoute les plus vieilles du catalogue
    (ordre chronologique), les télécharge et les analyse
 4. rendu des briefs pas encore montés (pc/render.py, + contrôle qualité automatique docs/controle/)
@@ -96,6 +97,7 @@ def main() -> None:
     p.add_argument("--buffer", type=int, default=7, help="vidéos analysées d'avance (une semaine)")
     p.add_argument("--batch", type=int, default=3, help="vidéos à télécharger par passage")
     p.add_argument("--no-push", action="store_true")
+    p.add_argument("--scroll", action="store_true", help="forcer la veille (sinon 1 fois par semaine)")
     a = p.parse_args()
     log: list[str] = []
     step("git pull", ["git", "pull", "--no-edit", "origin", BRANCH], log)
@@ -110,6 +112,11 @@ def main() -> None:
         ck = ["--cookies-from", a.cookies_from] if a.cookies_from else []
         step("téléchargement", [PY, "pc/download.py", "--limit", str(min(n, a.batch)), *ck], log)
         step("analyse", [PY, "pc/analyze.py", "--limit", str(min(n, a.batch))], log)
+    veilles = sorted((ROOT / "data" / "veille").glob("*.json"))
+    last = veilles[-1].stem if veilles else "2000-01-01"
+    if a.scroll or (datetime.now() - datetime.fromisoformat(last)).days >= 7:  # l'agent qui scrolle : 1 fois/semaine
+        ck = ["--cookies-from", a.cookies_from] if a.cookies_from else []
+        step("veille : l'agent scrolle (fil Shorts, récents, TikTok)", [PY, "pc/scroll.py", *ck], log)
     step("planches détaillées (0,5 s) pour l'agent", [PY, "pc/planche.py", "--pending"], log)
     step("vérif des briefs", [PY, "-m", "shorts.brief", "check"], log)
     step("rendu + contrôle qualité", [PY, "pc/render.py"], log)
@@ -118,7 +125,7 @@ def main() -> None:
     print((ROOT / "data" / "tableau.md").read_text("utf-8"))
     if not a.no_push:
         subprocess.run(["git", "add", "analysis", "queue.json", "catalog.json", "data", "docs/controle",
-                        "docs/BILAN.md"], cwd=ROOT)
+                        "docs/BILAN.md", "study"], cwd=ROOT)
         r = subprocess.run(["git", "commit", "-m", f"cycle PC {datetime.now():%Y-%m-%d %H:%M}"], cwd=ROOT)
         if r.returncode == 0:
             subprocess.run(["git", "push", "origin", BRANCH], cwd=ROOT)

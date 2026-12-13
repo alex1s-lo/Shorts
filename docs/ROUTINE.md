@@ -20,6 +20,10 @@ Tableau de bord toujours à jour : `data/tableau.md` (ce qui est prêt, ce qui m
   2. `veille-tendances` : sons et formats du moment ;
   3. `preparer-semaine` + `creer-short` : 7 briefs pour la semaine (ordre chronologique) ;
   4. relance le PC (message direct à la session PC) qui monte tout.
+- **Chaque semaine, tout seul** : l'agent qui scrolle (`pc/scroll.py`, lancé par `cycle.py`) swipe le fil
+  Shorts comme un spectateur de la niche (navigateur anonyme, jamais ton compte), regarde les Shorts Fortnite
+  récents et les hashtags TikTok, repère les **pépites** (Shorts récents qui explosent, surtout sur de petites
+  chaînes) et les **sons qui montent**, et fait étudier les pépites en détail. Rapport : `data/veille/`.
 - **Chaque mois** : nouvelle étude des Shorts qui marchent (`pc/study.py --general`, puis skill
   `etudier-shorts`) : les codes changent vite.
 

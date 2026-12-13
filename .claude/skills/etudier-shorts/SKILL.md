@@ -28,6 +28,9 @@ Pour chaque Short `study/<id>/` :
   niveau = boucle sonore), `words_per_second`. Plus `transcription.txt` (voix off **ou paroles de la
   chanson** : sert à reconnaître le son) et `commentaires.txt` (les plus aimés).
 Le haut du classement (≥ 100 k vues) **et** quelques Shorts moyens (10-50 k) : comparer les deux.
+Les dossiers avec `veille` dans meta.json viennent de l'agent qui scrolle (`pc/scroll.py`) : ce sont des
+**pépites récentes** (ce qui marche cette semaine, souvent sur de petites chaînes) : leur donner plus de poids
+que les vieux succès pour les sons et les formats, moins pour les règles durables.
 
 ## 1. Regarder chaque Short (tous, pas un échantillon)
 Ouvrir **toutes** les images de chaque Short et lire ses fichiers. Écrire `study/<id>/fiche.md` :
