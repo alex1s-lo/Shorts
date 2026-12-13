@@ -189,6 +189,28 @@ class TestRender(unittest.TestCase):
         self._render({"music": {"file": "m.mp3", "volume": 0.2, "source": "test"},
                       "voiceover": {"file": "vo2.m4a", "at": 1}, "a": 1, "b": 2, "c": 3})
 
+    def test_voice_removed_and_name_blurred(self):
+        from unittest import mock
+        from shorts import voice
+
+        def fake_remove(src, start, dur, out):  # simule Demucs : son du passage, plus bas
+            out.parent.mkdir(parents=True, exist_ok=True)
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(start), "-t", str(dur), "-i", str(src),
+                            "-vn", "-af", "volume=0.5", "-ar", "44100", str(out)], check=True)
+            return out
+        with mock.patch.object(voice, "available", return_value=True), \
+                mock.patch.object(voice, "remove", side_effect=fake_remove) as rm:
+            from shorts.config import MUSIC
+            MUSIC.mkdir(parents=True, exist_ok=True)
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "sine=f=500:d=3",
+                            str(MUSIC / "m2.mp3")], check=True)
+            self._render({"music": {"file": "m2.mp3", "source": "test"}, "hide": [{"x": 0, "y": 0, "w": 0.3, "h": 0.2},
+                          {"x": 0.7, "y": 0.8, "w": 0.3, "h": 0.2}], "q": 1, "r": 2, "s": 3, "t": 4})
+            self.assertEqual(rm.call_count, 2)
+        b = brief.normalize({"id": "x", "source": "x.mp4", "segments": [{"start": 0, "end": 9}]})
+        self.assertEqual(b["voice"], "remove")
+        self.assertTrue(b["hide"])
+
     def test_voiceover(self):
         from shorts.config import VOICE
         VOICE.mkdir(parents=True, exist_ok=True)

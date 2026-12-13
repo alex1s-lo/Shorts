@@ -5,3 +5,5 @@ faster-whisper
 # Publication YouTube par API (facultatif)
 google-api-python-client
 google-auth-oauthlib
+demucs        # retire les voix du son du jeu (choix de l'utilisateur)
+soundfile
