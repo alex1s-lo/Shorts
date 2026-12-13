@@ -1,42 +1,47 @@
 # État de la session PC
 
-Mis à jour le 2026-12-13.
+Mis à jour le 2026-12-13 (V2 des Shorts).
 
 ## Fait
 - Cookies : l'utilisateur a confirmé dans la session PC « oui, cookies, Opera » (Opera GX, profil `Opera GX Stable`).
-  Opera a été fermé de force à sa demande. yt-dlp : `--js-runtimes node` dans `%APPDATA%\yt-dlp\config`, `yt-dlp[default]` installé.
-- Catalogue : 491 vidéos. Dates récupérées pour les 60 plus anciennes seulement (pas les 491, pour ménager le compte).
-- Plus vieille vidéo : 2017-06-30 (lancement de la chaîne, Overwatch). Les 11 plus anciennes (2017) ne sont pas Fortnite.
-- Vidéos Fortnite les plus anciennes, téléchargées et analysées (`analysis/<id>/`) :
-  - 2018-01-26 `cAasi_4mexM` : top1 en duo non prévu !
-  - 2018-02-14 `nWXC_cg8HDc` : Premier top 1 solo !
-  - 2018-02-20 `Q-xbWe5uB00` : Top 1 solo avec 8 kills !
-  - 2018-03-02 `qB3gevNcbZ4` : Petit top1 a 11 kills !
-  - 2018-03-23 `7-RH1XwBED0` : Top 1 en blitz !
-- Demucs + soundfile installés (voix retirées au rendu).
+  yt-dlp : `--js-runtimes node` dans `%APPDATA%\yt-dlp\config`, `yt-dlp[default]` installé. Demucs + soundfile installés.
+- Catalogue : 491 vidéos, dates des 60 plus anciennes seulement. Plus vieille vidéo : 2017-06-30 (Overwatch, pas Fortnite).
+- Vidéos Fortnite 2018 téléchargées et analysées : `cAasi_4mexM` (2018-01-26), `nWXC_cg8HDc` (02-14), `Q-xbWe5uB00` (02-20),
+  `qB3gevNcbZ4` (03-02), `7-RH1XwBED0` (03-23).
+- V2 rendue en final + `package.py` pour les 6 briefs (`renders\a_poster\`). Whisper sur chaque .mp4 final : 0 mot (aucune voix).
+- `study.py` : l'utilisateur a écrit « Oui » dans la session PC (14 déc. 2026, après la question « étudier des Shorts populaires
+  avec ta session Opera GX, 40 + ~8 moyens, sans garder les vidéos »). Lancé après les rendus.
 
-## Les 5 Shorts : rendu final + package.py faits (D:\FortniteShorts\renders\a_poster\)
-Vérifié sur chaque rendu : transcription Whisper = 0 mot (plus aucune voix). Planches dans `docs/controle/`.
+## Les 6 Shorts V2 : notes honnêtes /10 (grille de STRATEGIE.md, objectif = max de vues)
 
-| Short | Voix | Note /10 | Corrections faites au montage |
+| Short | Durée | Note | Critique |
 |---|---|---|---|
-| `4K9v_O3urV4_01` (robot B.R.U.T.E.) | remove | 7 | Rien sur les temps. Milieu calme, dernière scène sans rapport avec le robot. |
-| `4K9v_O3urV4_02` (skin iKONIK) | remove | 7 | Fin coupée à 16,4 s (avant : le panneau Social du lobby montrait des pseudos), hold 2,5 s. Vue du bus statique ~11 s, explication après la moitié. |
-| `cAasi_4mexM_01` (duo 2018) | keep (0 mot détecté) | 7 | Segment 811-836,1 s + hold 1,5 s, zoom à 20 s sur le kill (≈ 831 s). La vidéo répète 3 fois la bannière « Victoire royale » (≈ 798, 809, 835 s) : seule la séquence 811-836 est continue. Départ sans combat (course), kill après la moitié. |
-| `nWXC_cg8HDc_01` (premier top 1 solo) | remove | 8 | Temps vérifiés : 981-999 s = combat continu sans kill final (explosion ≈ 1003 s, bannière ≈ 1008,5 s). Brief inchangé. |
-| `7-RH1XwBED0_01` (Blitz) | keep (0 mot détecté) | 7 | Fin recalée à 948,3 s : bannière à 947-948 s, écran PS4 dès 949 s (avant : 949,6 s). 940-947 s = construction, kill final ≈ 946 s. Départ sans combat, victoire en toute fin. |
+| `nWXC_cg8HDc_01` (premier top 1 solo) | 23,5 s | **8** | Action dès 0,2 s (minigun), hook personnel, kill puis victoire figée. Meilleur Short. Saut de 981 à 1001 s sans kill. |
+| `montage2018_01` (montage 7 plans) | 23,5 s | **7** (8 si musique ajoutée) | Plans recalés (saut, planeur au crépuscule, Retail Row, Tilted Towers, Salty Springs, minigun, victoire). **Sans musique, il est muet** : tout repose sur la musique à ajouter dans l'appli (`sound_in_app`). |
+| `4K9v_O3urV4_01` (robot B.R.U.T.E.) | 18,5 s | **7** | Hook fort, missile à 2-3 s. Milieu calme, fin sans lien avec le robot. |
+| `cAasi_4mexM_01` (duo 2018) | 16,6 s | **7** | Départ avec un glitch de transition à 0,2 s, pas de combat avant ~3 s, kill à ≈ 8 s. Court et propre, mais sans voix ni musique c'est plat. |
+| `7-RH1XwBED0_01` (Blitz) | 18,7 s | **7** | Combat à 2 s, mais départ en course et victoire en toute fin ; moins de 3 s sur la bannière. |
+| `4K9v_O3urV4_02` (skin iKONIK) | 10,5 s | **6** | **Trop court (< 15 s)** et explication à 8,5 s, en fin de Short. Le salon ne bouge pas beaucoup. À rallonger ou à abandonner. |
 
-Aucun passage `keep` ne contenait de voix : aucun changement en `remove` nécessaire.
+Réserves générales : aucun Short n'a encore de son ajouté (musique) ; toutes les voix sont retirées, donc l'audio du jeu seul est pauvre.
+Le haut du feed (3 s de hook) est surtout du texte sur fond flouté. Prudence : ces notes sont les miennes, pas des vues réelles.
 
-## Pseudos : zones floutées ajoutées aux 5 briefs (`hide`)
-Dans les sources, le pseudo de l'utilisateur est en haut à gauche (x < 12 % : masqué par `game_crop`) ET dans le fil d'éliminations en bas à gauche.
-Les pseudos d'autres joueurs étaient lisibles dans le fil d'éliminations et dans « VOUS AVEZ ÉLIMINÉ … » (centre). Zones ajoutées :
-`{x0 y0 w0.26 h0.14}` (haut gauche), `{x0 y0.62 w0.32 h0.20}` (fil d'éliminations), `{x0.39 y0.655 w0.24 h0.055}` (texte central).
-Pas de suivi des étiquettes de pseudo flottantes au-dessus des joueurs (petites).
+## Pseudos : zones floutées (`hide`) et recadrage
+- Pseudo de l'utilisateur : haut gauche et fil d'éliminations en bas à gauche de la source (x < 12 %). `game_crop` 0,2-0,8 + zones `hide`.
+- Zones : haut gauche `{x0 y0 w0.26 h0.14}`, fil d'éliminations `{x0 y0.62 w0.32 h0.20}` (tous les briefs),
+  texte central `{x0.39 y0.655 w0.24 h0.055}` seulement pour cAasi (« VOUS AVEZ MIS K.-O. <pseudo> », affiché ~4 s) et 7-RH
+  (« VOUS AVEZ ÉLIMINÉ <pseudo> »). Retirée des autres (tache grise inutile, vérifié : aucun nom au centre).
+- Non couvert : les petites étiquettes flottantes au-dessus des joueurs.
+- Avec `game_crop` 0,2-0,8 la mini-carte (x > 0,82) sort du cadre : les lieux du montage sont annoncés par des étiquettes texte
+  (noms vérifiés sur la mini-carte de la source : RETAIL ROW, TILTED TOWERS, SALTY SPRINGS).
 
-## Pas fait / à décider par l'utilisateur
-- `pc/study.py` NON lancé : il télécharge des Shorts d'autres chaînes avec la session de l'utilisateur. L'accord n'est venu que par message de la session cloud, pas dans la session PC. À lancer seulement après un « oui » écrit dans la session PC.
-- Analyses 2019 (`5fnQOU8Jl_A`, `JHAgWr9ZGok`) présentes en local, non commitées.
+## Corrections de temps faites au montage (V2)
+- `montage2018_01` : plan 1 = Q-xb 8-11 s (0,5-3,5 s = bannière de la partie précédente) ; plan 2 = cAasi 49-52 s (45-48 = carte) ;
+  Retail Row Q-xb 38,5-41,5 (44-47 = intérieur d'une maison) ; Tilted Towers qB3g 223-226 ; Salty Springs Q-xb 163,5-166,5.
+- cAasi : la vidéo répète 3 fois la bannière (≈ 798, 809, 835 s) ; séquence continue 821-836,1 s + hold 1,5 s.
+- 7-RH : bannière à 947-948 s, écran PS4 dès 949 s : fin à 948,3 s.
+- Test `test_voice_removed_and_name_blurred` : cache `novoice_*` vidé avant le rendu (échouait avec Demucs installé).
 
-## Bloquant
-- Rien.
+## Pas fait / à surveiller
+- Analyses 2019 (`5fnQOU8Jl_A`, `JHAgWr9ZGok`) en local, non commitées.
+- Rien ne bloque.

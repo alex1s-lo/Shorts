@@ -7,32 +7,32 @@
   "segments": [
     {
       "id": "Q-xbWe5uB00",
-      "start": 0.5,
-      "end": 3.5,
+      "start": 8.0,
+      "end": 11.0,
       "label": "Feb 2018 · the drop"
     },
     {
       "id": "cAasi_4mexM",
-      "start": 45.0,
-      "end": 48.0,
+      "start": 49.0,
+      "end": 52.0,
       "label": "Jan 2018 · gliding in"
     },
     {
       "id": "Q-xbWe5uB00",
-      "start": 44.0,
-      "end": 47.0,
+      "start": 38.5,
+      "end": 41.5,
       "label": "Retail Row"
     },
     {
       "id": "qB3gevNcbZ4",
-      "start": 225.0,
-      "end": 228.0,
+      "start": 223.0,
+      "end": 226.0,
       "label": "Tilted Towers"
     },
     {
       "id": "Q-xbWe5uB00",
-      "start": 165.0,
-      "end": 168.0,
+      "start": 163.5,
+      "end": 166.5,
       "label": "Salty Springs"
     },
     {
@@ -82,7 +82,7 @@
     "#shorts"
   ],
   "sound_in_app": "Somewhere Only We Know (Keane) ou le son nostalgie n°1 de study/README.md, à 40-60 % : c'est un montage, la musique porte (son du jeu en dessous)",
-  "rationale": "Format le plus courant des Shorts nostalgie qui marchent : montage rapide de plusieurs moments d'époque sur une musique sentimentale (ajoutée dans l'appli). 7 plans de 3 s tirés de 4 vidéos de janvier à mars 2018 : saut du bus, planeur, Retail Row, Tilted Towers, Salty Springs, minigun légendaire, Victoire royale figée. Image du jeu agrandie (game_crop 60 %). Chaque lieu nommé doit être VISIBLE (étiquette de la mini-carte) : à vérifier au montage, sinon changer l'étiquette ou le plan. Temps choisis d'après les planches aperçu (pas de 9 à 15 s) : recaler chaque plan sur l'image la plus parlante. Voix retirées. Note prévue : 8/10.",
+  "rationale": "Format le plus courant des Shorts nostalgie qui marchent : montage rapide de plusieurs moments d'époque sur une musique sentimentale (ajoutée dans l'appli). 7 plans de 3 s tirés de 4 vidéos de janvier à mars 2018 : saut du bus, planeur, Retail Row, Tilted Towers, Salty Springs, minigun légendaire, Victoire royale figée. Image du jeu agrandie (game_crop 60 %). Chaque lieu nommé doit être VISIBLE (étiquette de la mini-carte) : à vérifier au montage, sinon changer l'étiquette ou le plan. Temps choisis d'après les planches aperçu (pas de 9 à 15 s) : recaler chaque plan sur l'image la plus parlante. Voix retirées. Note prévue : 8/10. CORRIGÉ AU MONTAGE (V2) : plan 1 = 8-11 s de Q-xb (0,5-3,5 s montrait la bannière de la partie précédente) ; plan 2 = 49-52 s de cAasi (45-48 s = carte) ; Retail Row 38,5-41,5 (rue ; 44-47 = intérieur d'une maison) ; Tilted Towers 223-226 ; Salty Springs 163,5-166,5. Noms de lieux vérifiés sur la mini-carte de la source, mais la mini-carte (x > 0,82) sort du cadre avec game_crop 0,2-0,8 : les lieux sont annoncés par les étiquettes texte.",
   "hide": [
     {
       "x": 0,
@@ -95,12 +95,6 @@
       "y": 0.62,
       "w": 0.32,
       "h": 0.2
-    },
-    {
-      "x": 0.39,
-      "y": 0.655,
-      "w": 0.24,
-      "h": 0.055
     }
   ]
 }
