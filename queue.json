@@ -1,63 +1,75 @@
 [
   {
-    "id": "fHtYf1vLm8M",
-    "state": "to_download",
-    "note": "PRIORITÉ 1 : lancement de la fusée, 30 juin 2018 (événement unique)"
-  },
-  {
-    "id": "ioLPLYnNDtY",
-    "state": "to_download",
-    "note": "PRIORITÉ 1 : mode Thanos, mai 2018"
-  },
-  {
-    "id": "WyV80uY07pE",
-    "state": "to_download",
-    "note": "PRIORITÉ 1 : 19 kills en mode Thanos, mai 2018"
+    "id": "cAasi_4mexM",
+    "state": "analyzed",
+    "note": "PRIORITÉ 3 : top 1 en duo non prévu",
+    "upload_date": "2018-01-26"
   },
   {
     "id": "nWXC_cg8HDc",
-    "state": "to_download",
-    "note": "PRIORITÉ 1 : premier top 1 solo (série « premier »)"
+    "state": "analyzed",
+    "note": "PRIORITÉ 1 : premier top 1 solo (série « premier »)",
+    "upload_date": "2018-02-14"
   },
   {
-    "id": "IVXgomgTKuk",
-    "state": "to_download",
-    "note": "PRIORITÉ 2 : 50e top 1, 11 kills"
+    "id": "Q-xbWe5uB00",
+    "state": "analyzed",
+    "note": "PRIORITÉ 3 : top 1 solo 8 kills",
+    "upload_date": "2018-02-20"
+  },
+  {
+    "id": "qB3gevNcbZ4",
+    "state": "analyzed",
+    "note": "PRIORITÉ 3 : top 1 à 11 kills",
+    "upload_date": "2018-03-02"
   },
   {
     "id": "7-RH1XwBED0",
-    "state": "to_download",
-    "note": "PRIORITÉ 2 : mode Blitz (disparu), 2018"
+    "state": "analyzed",
+    "note": "PRIORITÉ 2 : mode Blitz (disparu), 2018",
+    "upload_date": "2018-03-23"
   },
   {
     "id": "iyXOfGTe7Zs",
     "state": "to_download",
-    "note": "PRIORITÉ 2 : jouer avec un ennemi (histoire)"
+    "note": "PRIORITÉ 2 : jouer avec un ennemi (histoire)",
+    "upload_date": "2018-04-25"
+  },
+  {
+    "id": "ioLPLYnNDtY",
+    "state": "to_download",
+    "note": "PRIORITÉ 1 : mode Thanos, mai 2018",
+    "upload_date": "2018-05-08"
+  },
+  {
+    "id": "WyV80uY07pE",
+    "state": "to_download",
+    "note": "PRIORITÉ 1 : 19 kills en mode Thanos, mai 2018",
+    "upload_date": "2018-05-10"
+  },
+  {
+    "id": "IVXgomgTKuk",
+    "state": "to_download",
+    "note": "PRIORITÉ 2 : 50e top 1, 11 kills",
+    "upload_date": "2018-06-13"
   },
   {
     "id": "xQbjbPcs81A",
     "state": "to_download",
-    "note": "PRIORITÉ 2 : le plus long duel (7 min) -> Short en accéléré ?"
+    "note": "PRIORITÉ 2 : le plus long duel (7 min) -> Short en accéléré ?",
+    "upload_date": "2018-06-13"
   },
   {
-    "id": "cAasi_4mexM",
+    "id": "fHtYf1vLm8M",
     "state": "to_download",
-    "note": "PRIORITÉ 3 : top 1 en duo non prévu"
+    "note": "PRIORITÉ 1 : lancement de la fusée, 30 juin 2018 (événement unique)",
+    "upload_date": "2018-07-01"
   },
   {
     "id": "w-waLyEUujc",
     "state": "to_download",
-    "note": "PRIORITÉ 3 : un de mes plus beaux top 1 (la plus vue des anciennes)"
-  },
-  {
-    "id": "qB3gevNcbZ4",
-    "state": "to_download",
-    "note": "PRIORITÉ 3 : top 1 à 11 kills"
-  },
-  {
-    "id": "Q-xbWe5uB00",
-    "state": "to_download",
-    "note": "PRIORITÉ 3 : top 1 solo 8 kills"
+    "note": "PRIORITÉ 3 : un de mes plus beaux top 1 (la plus vue des anciennes)",
+    "upload_date": "2018-07-06"
   },
   {
     "id": "4K9v_O3urV4",
