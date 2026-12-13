@@ -1,0 +1,13 @@
+{
+  "id": "BBB", "source": "BBB.mp4", "series": "devine", "hook_type": "question",
+  "segments": [{"start": 44.0, "end": 56.0, "hold": 1.8}],
+  "layout": "fill", "look": "clean",
+  "texts": [
+    {"text": "Devine l'année en 10 secondes", "start": 0, "end": 3, "pos": "top", "style": "hook"},
+    {"text": "2008", "start": 12.0, "end": 13.8, "pos": "middle", "style": "big", "scale": 1.6}
+  ],
+  "end_question": {"text": "T'avais trouvé ?", "dur": 1.8},
+  "title": "Démo série devine (révélation finale)",
+  "hashtags": ["#demo", "#shorts"],
+  "rationale": "Exemple : aucune date avant la fin, image figée et réponse en très gros."
+}

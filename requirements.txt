@@ -1,0 +1,7 @@
+# Indispensable : aucun paquet Python (le pipeline n'utilise que ffmpeg et yt-dlp, installés à part)
+yt-dlp
+# Sous-titres automatiques et transcription (facultatif, recommandé)
+faster-whisper
+# Publication YouTube par API (facultatif)
+google-api-python-client
+google-auth-oauthlib

@@ -1,0 +1,20 @@
+---
+name: bilan
+description: Fait le bilan des Shorts publiés (data/results.csv) : quels formats, hooks et looks marchent, et ajuste le plan. À utiliser quand on donne des statistiques, demande un bilan, ou chaque semaine.
+---
+
+# Bilan des performances
+
+1. Si l'utilisateur donne des chiffres (capture, texte, export Studio) : les enregistrer avec
+   `python -m shorts.learn add <short> <plateforme> views_48h=… viewed_pct=… avg_view_pct=… likes=… comments=… subs=…`.
+   Relier chaque Short publié à son brief (`data/published.json` ou le titre).
+2. `python -m shorts.learn` → `docs/BILAN.md`.
+3. Interpréter **avec prudence** : moins de 3 Shorts par groupe = pas de conclusion ; une seule variable
+   change-t-elle vraiment entre les groupes ? Le jour de publication et l'actu Fortnite comptent aussi.
+4. Pour les 3 meilleurs et les 3 moins bons : relire le brief et la planche `renders/<short>.jpg` ;
+   formuler une hypothèse concrète (« le hook avec date bat la question », « la fusée marche car événement
+   partagé »).
+5. Écrire en haut de `docs/BILAN.md` une section « Décisions » : quoi doubler, quoi arrêter, quel test
+   lancer ensuite (STRATEGIE section 6). Mettre à jour le plan de la semaine suivante.
+6. Si une leçon est solide, la reporter dans `docs/PLAYBOOK.md` (section « Nos chiffres »).
+7. Commit + push, puis résumé court à l'utilisateur.

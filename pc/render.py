@@ -46,11 +46,26 @@ def drawtext(text: str, x: str, y: float | str, size: int, color: str, border: i
             f"borderw={border}:bordercolor=black{boxo}:x={x}:y={y}:enable='between(t,{start:.2f},{end:.2f})'")
 
 
+def wrap(text: str, width: int) -> list[str]:
+    return textwrap.wrap(text, width, break_on_hyphens=False, break_long_words=False) or [""]
+
+
+def balanced(text: str, width: int) -> list[str]:
+    """Même nombre de lignes que le retour à la ligne normal, mais lignes de longueurs proches."""
+    best = wrap(text, width)
+    for w in range(width - 1, 5, -1):
+        cand = wrap(text, w)
+        if len(cand) > len(best) or max(map(len, cand)) > w:
+            break
+        best = cand
+    return best
+
+
 def lines_for(text: str, size: int) -> list[str]:
     width = max(8, int(980 / (size * 0.56)))
     out = []
     for para in text.split("\n"):
-        out += textwrap.wrap(para, width) or [""]
+        out += balanced(para, width)
     return out
 
 
@@ -137,13 +152,13 @@ def build(b: dict, src: Path, out: Path, draft: bool = False) -> list[str]:
     else:
         fh = round(W * ch / cw / 2) * 2
         f += (f"[vc]split[a][b];[a]scale={W}:{H}:force_original_aspect_ratio=increase,"
-              f"crop={W}:{H},boxblur=22:2,eq=brightness=-0.18:saturation=1.1[bg];"
+              f"crop={W}:{H},boxblur=22:2,eq=brightness=-0.10:saturation=1.15[bg];"
               f"[b]scale={W}:{fh},{zp}:s={W}x{fh}[fg];[bg][fg]overlay=0:(H-h)/2[v1];")
 
     post = []
     if b["look"] == "vhs":
         post.append("noise=alls=9:allf=t,eq=saturation=1.25:contrast=1.08:gamma=0.96,rgbashift=rh=3:bh=-3,"
-                    "drawgrid=w=iw:h=4:t=1:c=black@0.10,vignette=angle=PI/5")
+                    "drawgrid=w=iw:h=4:t=1:c=black@0.10,vignette=angle=PI/7")
     top_y = TOP_Y
     badge = b.get("badge")
     if badge and b["look"] == "vhs":

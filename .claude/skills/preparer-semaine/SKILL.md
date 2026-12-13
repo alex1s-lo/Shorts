@@ -1,0 +1,18 @@
+---
+name: preparer-semaine
+description: Prépare les 7 Shorts de la semaine à venir : choisit les vidéos, les séries et l'ordre de publication. À utiliser quand on demande un planning, la suite, ou « qu'est-ce qu'on publie cette semaine ».
+---
+
+# Préparer la semaine
+
+1. Lire `docs/STRATEGIE.md` (plan section 5), `docs/BILAN.md` (décisions), `queue.json`,
+   `docs/CATALOGUE.md` et `docs/IDEES.md`.
+2. Vérifier l'actu Fortnite (recherche web) : un événement, un retour de saison, une annonce OG ?
+   Si oui, prévoir un Short lié dans les 24 h.
+3. Choisir 7 Shorts en respectant : la rotation des séries prévue (ou les décisions du bilan), pas deux
+   fois la même vidéo source d'affilée, pas deux fois le même lieu/mode dans la semaine.
+4. Pour les vidéos pas encore analysées : les ajouter à la file (`python -m shorts.queue add <id> "note"`)
+   et dire à l'utilisateur quoi lancer sur le PC (`pc/download.py`, `pc/analyze.py`).
+5. Écrire `docs/SEMAINE.md` : tableau jour → Short (brief ou vidéo à traiter), série, hook prévu, statut,
+   et la liste « à faire sur le PC » / « voix off à enregistrer ».
+6. Commit + push ; résumé de 5 lignes à l'utilisateur.

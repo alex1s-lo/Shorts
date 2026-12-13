@@ -1,0 +1,57 @@
+"""PC : prépare un dossier « prêt à poster » par Short : renders/a_poster/<short>/
+
+  video.mp4         le fichier propre (sans filigrane) pour les 3 plateformes
+  youtube.txt       titre / description / hashtags / vidéo liée (« Related video ») à indiquer
+  tiktok.txt        légende avec hashtags
+  instagram.txt     légende avec hashtags
+  controle.jpg      la planche de contrôle
+
+python pc/package.py               tous les Shorts rendus
+python pc/package.py <short>       un seul
+"""
+import shutil
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from shorts import brief as briefs  # noqa: E402
+from shorts.config import BRIEFS, RENDERS  # noqa: E402
+
+OUT = RENDERS / "a_poster"
+
+
+def caption(b: dict, extra: list[str]) -> str:
+    tags = list(dict.fromkeys((b.get("hashtags") or ["#fortnite", "#shorts"]) + extra))
+    q = next((t["text"] for t in b["texts"] if t.get("style") == "question"), "")
+    body = "\n\n".join(x for x in [b.get("title", ""), b.get("description", ""), q] if x)
+    return f"{body}\n\n{' '.join(tags)}\n"
+
+
+def package(short: str) -> Path:
+    b = briefs.load(BRIEFS / f"{short}.json")
+    video = RENDERS / f"{short}.mp4"
+    if not video.exists():
+        raise SystemExit(f"Pas encore rendu : {video}")
+    d = OUT / short
+    d.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(video, d / "video.mp4")
+    if video.with_suffix(".jpg").exists():
+        shutil.copy2(video.with_suffix(".jpg"), d / "controle.jpg")
+    yt_tags = [t for t in (b.get("hashtags") or []) if t != "#shorts"][:3]
+    (d / "youtube.txt").write_text(
+        f"TITRE :\n{b.get('title', '')}\n\nDESCRIPTION :\n{b.get('description', '')}\n\n"
+        f"Partie complète : https://youtu.be/{b['id']}\n\n{' '.join(['#shorts'] + yt_tags)}\n\n"
+        f"VIDÉO LIÉE (« Related video » dans YouTube Studio) : https://youtu.be/{b['id']}\n", "utf-8")
+    (d / "tiktok.txt").write_text(caption(b, ["#fortnitenostalgia", "#ogfortnite"]), "utf-8")
+    (d / "instagram.txt").write_text(caption(b, ["#fortniteog", "#gaming"]), "utf-8")
+    return d
+
+
+def main() -> None:
+    shorts = sys.argv[1:] or [p.stem for p in BRIEFS.glob("*.json") if (RENDERS / f"{p.stem}.mp4").exists()]
+    for s in shorts:
+        print("OK", package(s))
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,53 @@
+---
+name: creer-short
+description: Crée un ou plusieurs Shorts nostalgie Fortnite à partir d'une vidéo source analysée (briefs/<id>_NN.json), et les monte si l'agent tourne sur le PC. À utiliser quand on demande de créer, faire, monter ou proposer des Shorts pour une vidéo, ou de traiter la file.
+---
+
+# Créer un Short
+
+Entrée : un id vidéo à l'état `analyzed` (sinon prendre le premier de `python -m shorts.queue` à cet état).
+
+## 1. Se mettre dans le contexte (toujours)
+- Lire `docs/PLAYBOOK.md`, `docs/STRATEGIE.md` (sections 3 et 4), `docs/HOOKS.md`.
+- Lire `docs/BILAN.md` s'il existe : **ce qui a marché chez nous prime sur tout le reste.**
+- Lire `docs/ETUDE.md` s'il existe (leçons tirées des Shorts qui marchent).
+- Lister les briefs existants (`briefs/`) : séries et hooks récents, pour varier.
+- Lire la ligne de la vidéo dans `docs/IDEES.md` et `queue.json` (note), et `catalog.json` (titre, date).
+
+## 2. Regarder la vidéo (par ses images)
+- `analysis/<id>/analysis.json` : durée, coupes, moments bruyants, `meta`.
+- **Ouvrir chaque `apercu_NN.jpg`** (une image toutes les N s, horodatée). Noter : lieux reconnaissables,
+  skins, armes, objets disparus, événements (ciel, fusée, météorite), écran de victoire, temps morts.
+- Ouvrir les `mNN.jpg` des moments bruyants (5 images autour du pic).
+- Lire `transcription.txt` s'il existe (ta voix d'époque = or pour un hook ou un sous-titre).
+- Dater : `shorts.seasons.season_for(date)` et `events_near(date)` ; la date de mise en ligne peut être
+  postérieure à la partie : se fier aussi aux indices visuels.
+
+## 3. Choisir
+- 1 à 3 moments **qui méritent un Short**. Mieux vaut 1 excellent que 3 moyens.
+- Pour chacun, choisir la série (`souvenir`, `devine`, `disparu`, `premier`, `moment`) d'après ce que
+  l'image offre, et en respectant le plan de la semaine (`docs/STRATEGIE.md` section 5).
+
+## 4. Écrire le brief `briefs/<id>_NN.json` (format : `docs/BRIEF.md`)
+- Début **juste avant l'action** ; l'image à 0,2 s doit déjà accrocher.
+- Hook vrai et précis (inspiré de `docs/HOOKS.md`, jamais copié à l'identique) ; `hook_type` rempli.
+- 15-35 s ; `zooms` sur le moment clé ; `hold` + ralenti si une image mérite d'être figée.
+- `game_crop` pour masquer le pseudo (en 2018, il est souvent en bas à gauche ou dans le fil d'élimination :
+  vérifier sur les aperçus).
+- `badge: "auto"` sauf en série `devine` ; `look: "vhs"` pour `souvenir`/`disparu` par défaut.
+- `end_question` adaptée ; `title` ≤ 60 caractères ; 3-5 `hashtags`.
+- Série `premier` ou moment fort : écrire `voiceover.script` (10-15 s, à la 1re personne, ton naturel)
+  pour que l'utilisateur l'enregistre (`D:\FortniteShorts\voix\vo_<short>.m4a`).
+- `rationale` : pourquoi ce moment, ce hook, et la note /10 prévue (grille STRATEGIE section 4).
+- `python -m shorts.brief check` : zéro erreur ; traiter les avertissements.
+
+## 5. Monter et contrôler (seulement si tu tournes sur le PC)
+- `python pc/render.py --draft briefs/<short>.json` puis **ouvrir `renders/<short>_draft.jpg`**.
+- Noter le Short sur 10 (grille STRATEGIE section 4). < 7 : corriger le brief et recommencer.
+- Version finale : `python pc/render.py briefs/<short>.json`, puis `python pc/package.py <short>`.
+
+## 6. Terminer
+- `python -m shorts.queue set <id> briefed` (ou `rendered` si monté).
+- Commit + push (`briefs/`, `queue.json`).
+- Résumé à l'utilisateur : pour chaque Short, le hook, la série, la durée, la note /10, et s'il y a une
+  voix off à enregistrer (avec le texte). **Ne jamais publier sans son accord.**
