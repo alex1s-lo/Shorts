@@ -20,6 +20,14 @@ from shorts.config import BRIEFS, RENDERS  # noqa: E402
 OUT = RENDERS / "a_poster"
 
 
+def sound_note(b: dict) -> str:
+    s = b.get("sound_in_app")
+    if not s:
+        return ""
+    return (f"\n---\nSON À AJOUTER DANS L'APPLI (pas dans le fichier) : {s}\n"
+            "Volume du son ajouté : 10-20 %, garder le son du jeu audible. Short de moins de 60 s.\n")
+
+
 def caption(b: dict, extra: list[str]) -> str:
     tags = list(dict.fromkeys((b.get("hashtags") or ["#fortnite", "#shorts"]) + extra))
     q = next((t["text"] for t in b["texts"] if t.get("style") == "question"), "")
@@ -41,9 +49,9 @@ def package(short: str) -> Path:
     (d / "youtube.txt").write_text(
         f"TITRE :\n{b.get('title', '')}\n\nDESCRIPTION :\n{b.get('description', '')}\n\n"
         f"Partie complète : https://youtu.be/{b['id']}\n\n{' '.join(['#shorts'] + yt_tags)}\n\n"
-        f"VIDÉO LIÉE (« Related video » dans YouTube Studio) : https://youtu.be/{b['id']}\n", "utf-8")
-    (d / "tiktok.txt").write_text(caption(b, ["#fortnitenostalgia", "#ogfortnite"]), "utf-8")
-    (d / "instagram.txt").write_text(caption(b, ["#fortniteog", "#gaming"]), "utf-8")
+        f"VIDÉO LIÉE (« Related video » dans YouTube Studio) : https://youtu.be/{b['id']}\n" + sound_note(b), "utf-8")
+    (d / "tiktok.txt").write_text(caption(b, ["#fortnitenostalgia", "#ogfortnite"]) + sound_note(b), "utf-8")
+    (d / "instagram.txt").write_text(caption(b, ["#fortniteog", "#gaming"]) + sound_note(b), "utf-8")
     return d
 
 

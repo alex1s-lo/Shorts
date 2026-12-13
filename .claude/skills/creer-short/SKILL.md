@@ -8,7 +8,9 @@ description: Crée un ou plusieurs Shorts nostalgie Fortnite à partir d'une vid
 Entrée : un id vidéo à l'état `analyzed` (sinon prendre le premier de `python -m shorts.queue` à cet état).
 
 ## 1. Se mettre dans le contexte (toujours)
-- Lire `docs/PLAYBOOK.md`, `docs/STRATEGIE.md` (sections 3 et 4), `docs/HOOKS.md`.
+- Lire `docs/PLAYBOOK.md`, `docs/STRATEGIE.md` (sections 3, 3 bis et 4), `docs/HOOKS.md`,
+  `docs/TITRES.md`, `docs/MUSIQUE.md`, `docs/TENDANCES.md` (tendances de la semaine).
+- `python -m shorts.anniversaires --days 14` : un anniversaire proche colle-t-il à cette vidéo ?
 - Lire `docs/BILAN.md` s'il existe : **ce qui a marché chez nous prime sur tout le reste.**
 - Lire `docs/ETUDE.md` s'il existe (leçons tirées des Shorts qui marchent).
 - Lister les briefs existants (`briefs/`) : séries et hooks récents, pour varier.
@@ -35,7 +37,9 @@ Entrée : un id vidéo à l'état `analyzed` (sinon prendre le premier de `pytho
 - `game_crop` pour masquer le pseudo (en 2018, il est souvent en bas à gauche ou dans le fil d'élimination :
   vérifier sur les aperçus).
 - `badge: "auto"` sauf en série `devine` ; `look: "vhs"` pour `souvenir`/`disparu` par défaut.
-- `end_question` adaptée ; `title` ≤ 60 caractères ; 3-5 `hashtags`.
+- `end_question` adaptée ; `title` écrit pour la recherche (≠ hook, voir TITRES.md) ; 3-5 `hashtags`.
+- Son : garder le son du jeu ; `sound_in_app` = son tendance conseillé (docs/TENDANCES.md) si la série
+  s'y prête ; `music` seulement avec une piste libre de droits déjà dans `D:\FortniteShorts\musique`.
 - Série `premier` ou moment fort : écrire `voiceover.script` (10-15 s, à la 1re personne, ton naturel)
   pour que l'utilisateur l'enregistre (`D:\FortniteShorts\voix\vo_<short>.m4a`).
 - `rationale` : pourquoi ce moment, ce hook, et la note /10 prévue (grille STRATEGIE section 4).

@@ -16,13 +16,15 @@ Un Short = un brief réfléchi par un agent, pas du volume. L'utilisateur début
 1. PC : `pc/download.py` → `pc/analyze.py`        2. Agent : skill **creer-short** → `briefs/`
 3. PC : `pc/render.py` → `pc/package.py`            4. Utilisateur : valide et publie (docs/PUBLICATION.md)
 5. Agent : skill **bilan** avec les chiffres         6. Agent : skill **preparer-semaine**
-Apprentissage externe : `pc/study.py` puis skill **etudier-shorts**.
+Apprentissage externe : `pc/study.py` puis skill **etudier-shorts** (+ `python -m shorts.titles study`).
+Chaque semaine : skill **veille-tendances**.
 
 ## Documents à connaître
 - `docs/STRATEGIE.md` : le plan (séries, barre de qualité /10, calendrier, tests, décisions)
 - `docs/PLAYBOOK.md` : règles de rétention et de format ; `docs/RECHERCHE.md` : les sources
 - `docs/HOOKS.md` : banque de hooks ; `docs/IDEES.md` : pistes par vidéo ; `docs/CATALOGUE.md` : classement
 - `docs/BRIEF.md` : format des briefs ; `docs/BILAN.md` : nos chiffres (priment sur le reste)
+- `docs/TITRES.md`, `docs/MUSIQUE.md`, `docs/TENDANCES.md`, `docs/CALENDRIER.md` (`python -m shorts.anniversaires`)
 
 ## Règles
 - Vérifier chaque brief : `python -m shorts.brief check`. Tests : `python -m unittest discover tests`.

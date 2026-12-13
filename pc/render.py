@@ -17,7 +17,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from shorts import brief as briefs, media, queue, transcribe  # noqa: E402
-from shorts.config import BRIEFS, RENDERS, SOURCES, VOICE  # noqa: E402
+from shorts.config import BRIEFS, MUSIC, RENDERS, SOURCES, VOICE  # noqa: E402
 
 W, H = 1080, 1920
 # Zones sûres (TikTok / Reels / Shorts) : rien d'important au-dessus de 210 px ni sous 1600 px,
@@ -188,18 +188,36 @@ def build(b: dict, src: Path, out: Path, draft: bool = False) -> list[str]:
     if draft:
         post.append(f"scale={W // 2}:{H // 2}")
     f += "[v1]" + (",".join(post) if post else "null") + "[vout];"
+    # --- Son : jeu (+ voix off, le jeu baisse) (+ musique de fond, sous tout le reste) ---
+    layers, k = ["[a0]"], len(segs)
     vo = b.get("voiceover")
     if vo and vo.get("file"):
         vfile = Path(vo["file"]) if Path(vo["file"]).is_absolute() else VOICE / vo["file"]
         if not vfile.exists():
             raise SystemExit(f"Voix off introuvable : {vfile}")
-        k = len(segs)
         args += ["-i", str(vfile)]
         at, duck = vo.get("at", 0), vo.get("duck", 0.3)
         vdur = media.duration(vfile)
         f += (f"[a0]volume='if(between(t,{at},{at + vdur:.2f}),{duck},1)':eval=frame[game];"
-              f"[{k}:a]aresample=48000,adelay={int(at * 1000)}:all=1,volume={vo.get('gain', 1.6)}[voice];"
-              f"[game][voice]amix=inputs=2:duration=first:normalize=0[amixed];")
+              f"[{k}:a]aresample=48000,adelay={int(at * 1000)}:all=1,volume={vo.get('gain', 1.6)}[voice];")
+        layers = ["[game]", "[voice]"]
+        k += 1
+    mu = b.get("music")
+    if mu and mu.get("file"):
+        mfile = Path(mu["file"]) if Path(mu["file"]).is_absolute() else MUSIC / mu["file"]
+        if not mfile.exists():
+            raise SystemExit(f"Musique introuvable : {mfile}")
+        args += ["-ss", str(mu.get("start", 0)), "-stream_loop", "-1", "-i", str(mfile)]
+        vol = mu.get("volume", 0.18)
+        if vo and vo.get("file"):  # la musique baisse encore pendant la voix
+            vol_expr = f"'if(between(t,{at},{at + vdur:.2f}),{vol * 0.5:.3f},{vol})'"
+        else:
+            vol_expr = str(vol)
+        f += (f"[{k}:a]aresample=48000,atrim=duration={total:.3f},volume={vol_expr}:eval=frame,"
+              f"afade=t=in:d=0.8[music];")
+        layers.append("[music]")
+    if len(layers) > 1:
+        f += "".join(layers) + f"amix=inputs={len(layers)}:duration=first:normalize=0[amixed];"
         a_in = "[amixed]"
     else:
         a_in = "[a0]"

@@ -78,6 +78,12 @@ class TestBrief(unittest.TestCase):
         self.assertEqual(b["texts"][-1]["start"], 15 - 2.5)
         self.assertEqual(brief.check(b)[0], [])
 
+    def test_segment_labels(self):
+        b = brief.normalize({**self.base, "segments": [{"start": 0, "end": 4, "label": "#2"},
+                                                        {"start": 10, "end": 12, "speed": 0.5, "label": "#1"}]})
+        labels = [t for t in b["texts"] if t["text"].startswith("#")]
+        self.assertEqual([(t["start"], t["end"]) for t in labels], [(0, 4), (4, 8)])
+
     def test_errors(self):
         b = brief.normalize({**self.base, "segments": [{"start": 5, "end": 4}], "layout": "x"})
         err, _ = brief.check(b)
@@ -88,6 +94,15 @@ class TestBrief(unittest.TestCase):
         a = brief.normalize({**self.base, "short": "X_01"})
         b = brief.normalize({**self.base, "short": "X_02", "title": "autre"})
         self.assertTrue(any("hook identique" in e for e in brief.check(b, [a])[0]))
+
+    def test_music_over_60s(self):
+        b = brief.normalize({**self.base, "segments": [{"start": 0, "end": 70}], "music": {"file": "x.mp3"}})
+        self.assertTrue(any("60 s" in e for e in brief.check(b)[0]))
+
+    def test_title_warnings(self):
+        from shorts.titles import title_warnings
+        self.assertEqual(title_warnings("Le mode Thanos de Fortnite (mai 2018)"), [])
+        self.assertTrue(title_warnings("TOP 1 !!! #fortnite"))
 
     def test_devine_badge(self):
         b = brief.normalize({**self.base, "series": "devine", "badge": "Saison 4"})
@@ -136,6 +151,18 @@ class TestRender(unittest.TestCase):
         p.write_text(json.dumps({"id": "MUTE", "source": "MUTE.mp4", "series": "moment", "title": "muet",
                                  "segments": [{"start": 1, "end": 5, "hold": 1}], "hook": {"text": "sans son"}}))
         self.assertTrue(render.render(p, draft=True).exists())
+
+    def test_music_and_voice(self):
+        from shorts.config import MUSIC, VOICE
+        MUSIC.mkdir(parents=True, exist_ok=True)
+        VOICE.mkdir(parents=True, exist_ok=True)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "sine=f=500:d=3", str(MUSIC / "m.mp3")],
+                       check=True)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "sine=f=900:d=2",
+                        str(VOICE / "vo2.m4a")], check=True)
+        # musique plus courte que le Short : elle doit boucler
+        self._render({"music": {"file": "m.mp3", "volume": 0.2, "source": "test"},
+                      "voiceover": {"file": "vo2.m4a", "at": 1}, "a": 1, "b": 2, "c": 3})
 
     def test_voiceover(self):
         from shorts.config import VOICE

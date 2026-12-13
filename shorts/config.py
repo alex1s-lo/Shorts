@@ -9,3 +9,4 @@ RENDERS = WORK / "renders"      # Shorts finis, jamais dans git
 ANALYSIS = ROOT / "analysis"    # léger, versionné : lu par Claude
 BRIEFS = ROOT / "briefs"        # écrit par Claude, versionné
 VOICE = WORK / "voix"          # voix off enregistrées (vo_<short>.m4a), jamais dans git
+MUSIC = WORK / "musique"       # musiques libres de droits (bibliothèque audio YouTube), jamais dans git

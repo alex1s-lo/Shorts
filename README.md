@@ -47,11 +47,13 @@ faire les bilans et préparer la semaine. Le PC sert à ce qui touche aux vidéo
 | `python pc/publish_youtube.py <short> [--schedule ISO]` | PC | Envoi YouTube (privé par défaut) |
 | `python pc/study.py` | PC | Étudie des Shorts qui marchent |
 | `python -m shorts.learn [add …]` | partout | Bilan de nos chiffres → docs/BILAN.md |
+| `python -m shorts.anniversaires` | partout | « Il y a N ans aujourd'hui » → docs/CALENDRIER.md |
+| `python -m shorts.titles check "titre"` / `study` | partout | Vérifie un titre / analyse les titres étudiés |
 | `python -m unittest discover tests` | partout | Tests |
 
 ## Documents
 [STRATEGIE](docs/STRATEGIE.md) · [PLAYBOOK](docs/PLAYBOOK.md) · [RECHERCHE](docs/RECHERCHE.md) ·
-[HOOKS](docs/HOOKS.md) · [IDEES](docs/IDEES.md) · [BRIEF](docs/BRIEF.md) · [CATALOGUE](docs/CATALOGUE.md) ·
+[HOOKS](docs/HOOKS.md) · [TITRES](docs/TITRES.md) · [MUSIQUE](docs/MUSIQUE.md) · [TENDANCES](docs/TENDANCES.md) · [CALENDRIER](docs/CALENDRIER.md) · [IDEES](docs/IDEES.md) · [BRIEF](docs/BRIEF.md) · [CATALOGUE](docs/CATALOGUE.md) ·
 [PUBLICATION](docs/PUBLICATION.md) · [INSTALLATION](docs/INSTALLATION.md) · Agent : [CLAUDE.md](CLAUDE.md), `.claude/skills/`
 
 Prérequis PC : Python 3.10+, ffmpeg, yt-dlp ; facultatif : faster-whisper (sous-titres), API Google (publication).

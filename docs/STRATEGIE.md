@@ -69,9 +69,27 @@ Un clutch, un fail, un kill improbable, avec badge de date. C'est le format « c
 ### F. `classement` : plus tard
 « Mes 3 parties les plus folles de 2018 », 30-45 s, 3 segments. À tester en semaine 3 si A ou D marchent.
 
-### G. Bonus `autre` : réagir à l'actu
+### G. `journee` : « Une journée random sur Fortnite en 2018 »
+Reprise du format tendance « A Random Day In… » : 6 à 8 micro-moments de 2-3 s (bus, saut, loot, combat,
+victoire), chacun avec une étiquette (`label` du segment : « 14 h 02 · le bus »). 20-30 s, son tendance
+ajouté dans l'appli. Très bon pour TikTok et Reels.
+
+### H. `tendance` : un format du moment appliqué à 2018
+Un format viral de la semaine (`docs/TENDANCES.md`) appliqué à tes clips. Seulement si on peut le
+publier pendant que la tendance vit (en général sous 3-5 jours), et seulement si ça colle à Fortnite 2018.
+
+### I. Bonus `autre` : réagir à l'actu
 Quand Epic annonce quelque chose sur OG ou une ancienne saison : un Short lié, dans les 24 h.
 - Exemple : « OG est parti jusqu'en 2027. Voilà ce qu'on a perdu. »
+
+## 3 bis. Titres, musique, tendances, calendrier
+- **Titres** : le hook fait les vues dans le fil, le titre fait les vues par la recherche → [TITRES.md](TITRES.md).
+- **Musique** : fichier propre (son du jeu + voix + éventuellement musique libre), son tendance ajouté
+  **dans l'appli** à 10-20 %, Short < 60 s dans ce cas → [MUSIQUE.md](MUSIQUE.md).
+- **Tendances** : la vague « 2026 is the new 2016 », OG fermé jusqu'à fin 2027, les 10 ans de Fortnite le
+  26 septembre 2027 → [TENDANCES.md](TENDANCES.md).
+- **Calendrier** : publier les anniversaires le jour J (« il y a 8 ans aujourd'hui ») →
+  `python -m shorts.anniversaires` → [CALENDRIER.md](CALENDRIER.md).
 
 ## 4. La barre de qualité : avant de proposer un Short, il doit avoir 7/10
 
@@ -102,7 +120,7 @@ Si la qualité ne suit pas, passer à 4 par semaine plutôt que baisser la barre
 |---|---|---|---|---|---|---|---|
 | 1 | souvenir | devine | moment | premier | souvenir | disparu | devine |
 | 2 | souvenir | premier | devine | disparu | moment | souvenir | devine |
-| 3 | les 2 formats gagnants ×3 | | | `classement` ×1 | | | |
+| 3 | les 2 formats gagnants ×3 | | `journee` ×1 | `classement` ×1 | | | |
 
 Pourquoi ce mélange : chaque format passe au moins 3 fois en 2 semaines (un seul Short ne prouve rien),
 avec `moment` comme témoin.

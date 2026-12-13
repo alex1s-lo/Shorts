@@ -13,7 +13,7 @@ from shorts import catalog
 from shorts.config import ANALYSIS, BRIEFS
 from shorts.seasons import label
 
-SERIES = {"souvenir", "devine", "disparu", "premier", "moment", "classement", "autre"}
+SERIES = {"souvenir", "devine", "disparu", "premier", "moment", "journee", "classement", "tendance", "autre"}
 LAYOUTS = {"blur", "fill"}
 LOOKS = {"clean", "vhs"}
 POSITIONS = {"top", "middle", "bottom"}
@@ -43,6 +43,13 @@ def normalize(b: dict) -> dict:
         h = b["hook"]
         texts.insert(0, {"text": h["text"], "start": 0, "end": h.get("until", 3), "pos": "top", "style": "hook"})
     total = timeline_length(b)
+    off = 0.0
+    for sg in b["segments"]:  # étiquette par passage (« 11 h 02 · le bus », « #3 »…)
+        d = (sg["end"] - sg["start"]) / sg["speed"] + sg["hold"]
+        if sg.get("label"):
+            texts.append({"text": sg["label"], "start": round(off, 2), "end": round(off + d, 2),
+                          "pos": sg.get("label_pos", "middle"), "style": "plain"})
+        off += d
     if b.get("end_question"):
         q = b["end_question"]
         q = {"text": q} if isinstance(q, str) else q
@@ -137,10 +144,16 @@ def check(b: dict, others: list[dict] | None = None) -> tuple[list[str], list[st
         warn.append(f"voix off écrite mais pas encore enregistrée : « {vo['script'][:40]}… »")
     if vo.get("file") and vo.get("at", 0) > total:
         err.append("voix off qui commence après la fin")
+    mu = b.get("music") or {}
+    if mu.get("file") and total > 60:
+        err.append("musique + plus de 60 s : un Short de plus d'une minute avec une réclamation Content ID est bloqué")
+    if mu.get("file") and not mu.get("source"):
+        warn.append("musique sans `source` : noter d'où elle vient (ex. « Bibliothèque audio YouTube, licence libre »)")
     if not b.get("title"):
         warn.append("pas de titre")
-    elif len(b["title"]) > 70:
-        warn.append(f"titre long ({len(b['title'])} car.)")
+    else:
+        from shorts.titles import title_warnings
+        warn += title_warnings(b["title"])
     for o in others or []:
         if o.get("short") == b.get("short"):
             continue

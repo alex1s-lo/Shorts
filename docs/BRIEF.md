@@ -37,9 +37,9 @@ sont sur la **timeline du Short** (0 = première image du Short).
 | Champ | Valeurs | Rôle |
 |---|---|---|
 | `id`, `source` | id YouTube, fichier dans `SOURCES` | Vidéo d'origine |
-| `series` | `souvenir`, `devine`, `disparu`, `premier`, `moment`, `classement`, `autre` | Format (docs/STRATEGIE.md) : sert à apprendre ce qui marche |
+| `series` | `souvenir`, `devine`, `disparu`, `premier`, `moment`, `journee`, `classement`, `tendance`, `autre` | Format (docs/STRATEGIE.md) : sert à apprendre ce qui marche |
 | `hook_type` | texte libre court (`date+lieu`, `question`, `chiffre`, `défi`…) | Pour comparer les hooks dans les stats |
-| `segments` | `start`, `end` (s, source) ; `speed` (0,25 à 4, défaut 1) ; `hold` (s d'image figée à la fin) | Morceaux enchaînés dans l'ordre |
+| `segments` | `start`, `end` (s, source) ; `speed` (0,25 à 4, défaut 1) ; `hold` (s d'image figée à la fin) ; `label` (texte affiché pendant ce passage), `label_pos` | Morceaux enchaînés dans l'ordre |
 | `layout` | `blur` (défaut) / `fill` | Jeu entier sur fond flouté / plein écran recadré |
 | `look` | `clean` (défaut) / `vhs` | VHS = grain, lignes, couleurs d'époque, « PLAY », date caméscope |
 | `badge` | `"auto"`, un texte, ou `{"text", "vhs_date"}` | Saison et date. `auto` = d'après la date du catalogue (ou `played_date` du brief). **Interdit en série `devine`.** |
@@ -49,7 +49,9 @@ sont sur la **timeline du Short** (0 = première image du Short).
 | `zooms` | `at`, `dur` (0,8), `scale` (1,15) | Punch-in sur un moment |
 | `captions` | `"auto"` (faster-whisper) ou liste de `{text,start,end}` | Sous-titres sous le jeu |
 | `end_question` | texte, ou `{text, dur}` | Question jaune sur les dernières secondes (appel aux commentaires) |
-| `title`, `description`, `hashtags` | | Publication |
+| `music` | `file` (dans `D:\FortniteShorts\musique`), `volume` (0,15), `start`, `source` | Musique **libre de droits** dans le fichier (voir MUSIQUE.md) ; interdit au-delà de 60 s |
+| `sound_in_app` | texte | Son tendance à ajouter **dans l'appli** au moment de publier (écrit dans les textes de `package.py`) |
+| `title`, `description`, `hashtags` | | Publication (règles : TITRES.md, vérifiées automatiquement) |
 | `rationale` | | Pourquoi ce moment et ce hook (relu lors des bilans) |
 
 ## Zones sûres appliquées automatiquement

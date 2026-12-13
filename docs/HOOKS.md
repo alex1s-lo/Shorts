@@ -49,6 +49,19 @@ l'identique** (le validateur bloque les doublons) : s'en inspirer, varier la for
 - « J'ai joué avec un ennemi. Mauvaise idée ? »
 - « Top 1 en {mode}, avec {détail improbable}. »
 
+### journee (« A random day in… »)
+- « Une journée random sur Fortnite en 2018. »
+- « Fortnite, un mardi soir de 2018. »
+- « Ma routine Fortnite en 2018. »
+Étiquettes de segments : « 18 h 04 · le bus », « 18 h 05 · Tilted, évidemment », « 18 h 21 · top 1 ».
+
+### tendance / anniversaires / vague 2016
+- « Il y a 8 ans aujourd'hui, la fusée décollait. »
+- « 2027 is the new 2018. » *(Nouvel An)*
+- « Fortnite avant tout ça. » · « L'internet d'avant, version Fortnite. »
+- « OG revient fin 2027. En attendant : » *(puis le clip)*
+- « 10 ans de Fortnite : souvenir n°{n}. » *(à partir de l'été 2027)*
+
 ### événements (à utiliser avec la bonne vidéo)
 - Fusée : « 30 juin 2018, 19 h 30. Tout le monde a arrêté de jouer. »
 - Fusée : « J'étais au premier rang pour la fusée. »
@@ -62,7 +75,7 @@ l'identique** (le validateur bloque les doublons) : s'en inspirer, varier la for
 - « Quelle saison on fait demain ? » *(série)* · « T'as trouvé la saison ? Dis-le en commentaire. »
 Varier : pas plus de 2 fois la même question par semaine.
 
-## Titres (≤ 60 caractères, reprennent la promesse)
+## Titres (≤ 60 caractères, pour la recherche : voir TITRES.md)
 - « {Lieu} en {année} : souvenirs »
 - « Le mode Thanos de Fortnite (mai 2018) »
 - « Mon premier top 1 Fortnite ({année}) »

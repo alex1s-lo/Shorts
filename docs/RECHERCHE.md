@@ -68,3 +68,10 @@ d'outil ou de marketing, chiffres non vérifiables : à prendre comme hypothèse
 ## Ce qui reste à apprendre par nous-mêmes
 Aucune source ne dit si, pour **nos** vidéos, « vieux top 1 perso » bat « devine la saison » ou « ça
 n'existe plus ». C'est le rôle du plan de tests (docs/STRATEGIE.md) et de `shorts/learn.py`.
+
+## Ajouts (titres, musique, tendances)
+- Titres peu visibles dans le fil des Shorts, utiles pour la recherche (blogs SEO) : [Subscribr](https://subscribr.ai/youtube-strategy/youtube-shorts-titles-thumbnails-matter), [vidIQ](https://vidiq.com/blog/post/youtube-shorts-titles/).
+- Musique : bibliothèque audio YouTube sans réclamation ; musique hors bibliothèque Shorts réclamable ; Short > 1 min réclamé = bloqué : [YouTube](https://support.google.com/youtube/answer/13486873), [YouTube](https://support.google.com/youtube/answer/6364458).
+- TikTok : sons tendance pour usage personnel, bibliothèque commerciale pour les comptes pro : [Soundstripe](https://www.soundstripe.com/blogs/tiktok-music-licensing-rules).
+- « 2026 is the new 2016 » : [NPR](https://www.npr.org/2026/01/16/nx-s1-5680084/why-reliving-2016-is-the-new-social-media-trend), [NBC News](https://www.nbcnews.com/pop-culture/pop-culture-news/2016-nostalgia-internet-instagram-celebrities-influencers-rcna254493).
+- Fortnite BR sorti le 26 septembre 2017 : [Wikipedia](https://en.wikipedia.org/wiki/Fortnite_Battle_Royale).
