@@ -103,3 +103,8 @@ Réserve : ces notes sont les miennes ; aucune vue réelle ; aucune musique ajou
 - **montage2018_01 : aucun pseudo lisible** sur les 41 images (planeur, Retail Row, Tilted Towers, Salty Springs, minigun, victoire). Texte « Signaler joue... » de l'interface : pas un pseudo.
 - Narration : dans CE rendu, « Tilted Towers » est encore coupé en deux phrases (« GOODBYE, TILTED » puis « TOWERS. ») ; le fond flou plus sombre et le texte non coupé viennent du commit plus récent, qui demande un re-rendu (après le « oui » aux musiques).
 - Pas de data/notes.json écrit pour l'instant (re-rendu en attente).
+
+## Scroll intensif du 15 déc. (sans cookies, 178 min)
+- Vidéos mesurées : 423. Fil Shorts servi : 0. TikTok : 0.
+- Pépites : 25 étudiées dans study/ (beaucoup hors niche : cosmétiques custom, lives events, trailers). Mémoire : 511 Shorts vus sur 3 veilles.
+- Erreurs : aucune bloquante.
