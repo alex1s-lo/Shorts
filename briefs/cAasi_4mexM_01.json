@@ -6,9 +6,14 @@
   "hook_type": "histoire+date",
   "segments": [
     {
-      "start": 821.0,
-      "end": 836.1,
-      "hold": 1.5
+      "start": 822.0,
+      "end": 829.0
+    },
+    {
+      "start": 830.5,
+      "end": 833.5,
+      "speed": 0.8,
+      "hold": 1.0
     }
   ],
   "layout": "blur",
@@ -24,21 +29,13 @@
   },
   "zooms": [
     {
-      "at": 10.0,
-      "dur": 1.2,
-      "scale": 1.15
+      "at": 4.8,
+      "dur": 0.8,
+      "scale": 1.18
     }
   ],
   "captions": [],
-  "texts": [
-    {
-      "text": "final circle, 2 of us left",
-      "start": 3.5,
-      "end": 7.0,
-      "pos": "middle",
-      "style": "plain"
-    }
-  ],
+  "texts": [],
   "end_question": "Who was your duo back then?",
   "title": "Our unplanned Fortnite duo win (January 2018)",
   "hashtags": [
@@ -49,7 +46,7 @@
     "#shorts"
   ],
   "sound_in_app": "Come and Go (Juice WRLD), 10-15 %, ou un son « montage Chapitre 1 » de study/README.md",
-  "rationale": "Ta plus vieille vidéo Fortnite (26/01/2018, Saison 2) : top 1 en duo avec un pote, que tu n'attendais pas (tu le dis dans l'intro). Dernier combat près du Dépôt (13:00-13:56), sous le pylône. À VÉRIFIER AU MONTAGE : la fin exacte (écran « Victoire royale » vers 830-836 s ?) ; caler le segment pour finir 1 s après, ajouter un `hold` de 1,5 s dessus et un zoom sur le kill final. Pas de voix sur ce passage. Note prévue : 7/10. CORRIGÉ AU MONTAGE : la vidéo répète 3 fois la bannière « Victoire royale » (≈ 798, 809, 835 s) ; seule la séquence continue 811-836 s (course vers le pylône, combat, kill final à ≈ 831 s, bannière à la toute fin du fichier) est naturelle. Segment 811-836,1 + hold 1,5 s, zoom sur le kill à 20 s. V2 (13/12) : image du jeu agrandie (60 %), début/milieu resserrés pour la rétention.",
+  "rationale": "Ta plus vieille vidéo Fortnite (26/01/2018, Saison 2) : top 1 en duo avec un pote, que tu n'attendais pas (tu le dis dans l'intro). Dernier combat près du Dépôt (13:00-13:56), sous le pylône. À VÉRIFIER AU MONTAGE : la fin exacte (écran « Victoire royale » vers 830-836 s ?) ; caler le segment pour finir 1 s après, ajouter un `hold` de 1,5 s dessus et un zoom sur le kill final. Pas de voix sur ce passage. Note prévue : 7/10. CORRIGÉ AU MONTAGE : la vidéo répète 3 fois la bannière « Victoire royale » (≈ 798, 809, 835 s) ; seule la séquence continue 811-836 s (course vers le pylône, combat, kill final à ≈ 831 s, bannière à la toute fin du fichier) est naturelle. Segment 811-836,1 + hold 1,5 s, zoom sur le kill à 20 s. V2 (13/12) : image du jeu agrandie (60 %), début/milieu resserrés pour la rétention. V3 (13/12, planches 0,5 s) : départ en plein combat à 822 s (avant : 821 s montrait le glitch des murs de tempête de 819,5-821,5), impact à 827 s, saut au mur de la tempête, bannière à 832 s. 11,8 s au lieu de 16,6 (code 5 : pic tard, fin sèche). L'image fixe de 11-16,5 s signalée par le contrôle qualité disparaît. Note visée : 8/10.",
   "voice": "keep",
   "hide": [
     {
@@ -70,5 +67,44 @@
       "w": 0.24,
       "h": 0.055
     }
+  ],
+  "ending": "question",
+  "shakes": [
+    {
+      "at": 5.0
+    }
+  ],
+  "flashes": [
+    5.0,
+    8.9
+  ],
+  "auto_sfx": true,
+  "sfx": [
+    {
+      "at": 7.3,
+      "type": "riser"
+    },
+    {
+      "at": 8.9,
+      "type": "ding"
+    }
+  ],
+  "narration": [
+    {
+      "text": "Final circle.",
+      "start": 2.6,
+      "end": 3.8
+    },
+    {
+      "text": "Wait...",
+      "start": 7.3,
+      "end": 8.5
+    }
+  ],
+  "timeline": [
+    "0.0 : déjà en combat près du pylône (822 s, ennemi visible, tir à 822,5) ; hook en haut",
+    "2.6 « Final circle. » ; 4.5 nouveaux tirs ; 5.0 impact (punch-in + tremblement + flash)",
+    "7.0 : coupe sur le mur de la tempête (830,5 s) ; 7.3 « Wait... » + montée",
+    "8.9 : bannière Victoire royale (flash + ding) ; ralenti puis figé 1 s ; question de fin"
   ]
 }
