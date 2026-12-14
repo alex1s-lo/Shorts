@@ -36,6 +36,9 @@ Anglais simple et parlé, comme les comptes US : phrases courtes, pas de tournur
 - "You'll never be able to do this again."
 - "The item everyone hated." / "{Item}: removed, and we know why."
 - "Fortnite OG is gone until late 2027. Here's what we lost."
+- "Old Fortnite had {chose disparue visible} in one match" (ex. day AND night) : la chose se voit à l'écran.
+- Versus (`layout: versus`, docs/ETUDE.md section 7) : aucun hook écrit, les étiquettes font le hook :
+  "{SEASON 3} / VS / {SEASON 5}", "NIGHT / VS / DAY". Titre : "Old Fortnite {lieu}: {A} vs {B}".
 
 ### premier (ton histoire)
 - "My very first win. {Month} {year}."
@@ -85,6 +88,7 @@ Anglais simple et parlé, comme les comptes US : phrases courtes, pas de tournur
 - "Did you play this season?" · "Where were you for the rocket?" · "Favorite drop spot?"
 - "What skin were you using back then?" · "Did you ever get the gauntlet?" · "When was your first win?"
 - "Which season should I do tomorrow?" *(série)* · "Got the season? Comment it."
+- Débat (versus, disparu) : "Should they bring night back?" · "Which one was better?" (on prend parti = on commente)
 Varier : pas plus de 2 fois la même question par semaine.
 
 ## Titres (≤ 60 caractères, pour la recherche : voir TITRES.md)

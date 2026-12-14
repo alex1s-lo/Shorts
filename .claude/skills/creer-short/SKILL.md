@@ -48,6 +48,11 @@ remplir `hook_type` et `ending` (question / boucle / sèche) : sans eux, on n'ap
   (bus, planeur, lieux disparus, armes, victoire) sur une musique sentimentale ajoutée dans l'appli.
   Ne pas hésiter à combiner plusieurs vidéos plutôt que d'étirer un seul clip moyen.
 
+## Leçons de la veille (15/12, docs/ETUDE.md section 7)
+- **OLD vs NEW** est le format nostalgie n°1 de la veille (« vs » x10,7) : `layout: "versus"` dès que deux
+  passages montrent la même chose à deux époques (lieu, saison, jour/nuit). Étiquettes courtes, pas de hook écrit.
+- Nos images sont l'original : « old » / « OG » / la date dans le titre. Question de débat en fin (prendre parti).
+
 ## Le test du scrolleur (avant de valider, à chaque Short)
 Relire chaque texte à l'instant où il s'affiche, comme un accro du scroll et pas comme l'auteur : parle-t-il
 de l'image à cet instant ? un seul texte à lire à la fois ? aucune redite (badge, hook, titre) ? aucun mot

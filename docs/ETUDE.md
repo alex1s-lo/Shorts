@@ -108,6 +108,30 @@ groupes) et l'écart de niveau sonore entre la fin et le début (~9 dB dans les 
 Les métadonnées « musique » de YouTube étaient vides pour presque tous : les sons ont été reconnus grâce
 aux paroles (transcriptions) et aux titres. Vérifier dans l'appli que le son monte encore avant de l'utiliser.
 
+## 7. Pépites nostalgie de la veille (15/12, `study/<id>/fiche.md`)
+Mesure : vues par abonné (un petit compte à 4 vues/abonné vaut plus qu'un gros à 0,04).
+| Short | Vues | Vues/abonné | Durée | Ce qui porte |
+|---|---|---|---|---|
+| PZTfvCdeR_M OG Season 9 vs NEW | 557 k | 4,8 | 12 s | split OG/NEW, VS vert, 1 plan, boucle |
+| OI-y5D9UIZQ OG Season X vs NEW | 492 k | 4,3 | 17,5 s | idem |
+| gXoO9zo3DZQ NEW vs OLD Predator | 346 k | 3,0 | 15 s | idem + fierté d'avoir l'original |
+| atrHqbFc_7Y Chapter End events P4 | 182 k | 13 | 54 s | toute l'histoire du jeu, gags, **série numérotée** |
+| ePvVcC_mWlI Fallen Heroes | 78 k | 0,04 | 42 s | contre-exemple : voix rapide, actu |
+| _ua3_H-nQjw What happened to… | 36 k | 2,6 | 66 s | moyen : théorie parlée d'actu |
+
+**Codes confirmés (mémoire + images)** :
+1. **OLD vs NEW en écran partagé** : « vs » dans le titre = x10,7 (docs/MEMOIRE.md), 3 pépites sur 3 du même
+   gabarit : la comparaison se voit en 0,2 s, aucun texte à lire, les commentaires prennent parti.
+   → **ajouté au rendu** : `layout: "versus"` (docs/BRIEF.md). Pour nous : même lieu dans deux saisons, jour
+   vs nuit, 2018 vs 2019 (pas d'images actuelles : on compare nos propres époques).
+2. **La version d'origine a un statut** : « so glad I own the og », « didn't think I'd see the day these are OG ».
+   Nos images sont l'original : le dire dans le titre (old / OG / date).
+3. **La nostalgie chronologique bat l'actu** : même chaîne, 13 vues/abonné (histoire des chapitres) contre 2,6
+   (théorie d'actu). Confirme notre axe.
+4. **Série numérotée** : « P4 » attendue par le public ; un début noir ne lui coûte rien. Pour nous : numéroter
+   une série qui marche (« Old Fortnite things, Part 2 ») dès qu'un premier épisode dépasse la moyenne.
+5. **Gag sonore aux ruptures** (effet Lego, Homer) cité en commentaire : un seul, motivé par l'image.
+
 ## 6. Tableau des 48 Shorts
 | id | type | vues | vues/abonné | durée | plan moyen | 1re coupe | voix | blancs | titre |
 |---|---|---|---|---|---|---|---|---|---|
