@@ -15,7 +15,8 @@ from shorts.config import ANALYSIS, BRIEFS
 from shorts.seasons import label
 
 SERIES = {"souvenir", "devine", "disparu", "premier", "moment", "journee", "classement", "tendance", "autre"}
-LAYOUTS = {"blur", "fill"}
+LAYOUTS = {"blur", "fill", "versus"}  # versus : deux images empilées (OLD vs NEW, docs/ETUDE.md)
+TRACKS = ("top", "bottom")
 LOOKS = {"clean", "vhs"}
 POSITIONS = {"top", "middle", "bottom"}
 STYLES = {"hook", "plain", "question", "caption", "big", "pop", "tiktok", "label"}
@@ -57,14 +58,15 @@ def normalize(b: dict) -> dict:
         h = b["hook"]
         texts.insert(0, {"text": h["text"], "start": 0, "end": h.get("until", 3), "pos": "top", "style": "hook"})
     total = timeline_length(b)
-    off = 0.0
+    offs = {k: 0.0 for k in (*TRACKS, None)}
     for sg in b["segments"]:  # étiquette par passage (« 11 h 02 · le bus », « #3 »…)
         d = (sg["end"] - sg["start"]) / sg["speed"] + sg["hold"]
+        off = offs[sg.get("track") if b["layout"] == "versus" else None]
         if sg.get("label"):
             texts.append({"text": sg["label"], "start": round(off, 2), "end": round(off + d, 2),
                           "pos": sg.get("label_pos", "bottom" if b["layout"] == "fill" else "middle"),
                           "style": "plain"})
-        off += d
+        offs[sg.get("track") if b["layout"] == "versus" else None] = off + d
     if b.get("end_question"):
         q = b["end_question"]
         q = {"text": q} if isinstance(q, str) else q
@@ -104,9 +106,15 @@ def snap_to_beat(b: dict) -> None:
             t = target
 
 
+def seg_len(s: dict) -> float:
+    return (s["end"] - s["start"]) / s.get("speed", 1.0) + s.get("hold", 0.0)
+
+
 def timeline_length(b: dict) -> float:
-    return round(sum((s["end"] - s["start"]) / s.get("speed", 1.0) + s.get("hold", 0.0)
-                     for s in b.get("segments", [])), 3)
+    if b.get("layout") == "versus":  # deux pistes jouées en même temps : la plus longue
+        return round(max([sum(seg_len(s) for s in b.get("segments", []) if s.get("track") == k)
+                          for k in TRACKS] or [0]), 3)
+    return round(sum(seg_len(s) for s in b.get("segments", [])), 3)
 
 
 def auto_badge(b: dict) -> dict | None:
@@ -180,6 +188,16 @@ def check(b: dict, others: list[dict] | None = None) -> tuple[list[str], list[st
             err.append(f"champ manquant : {k}")
     if b.get("layout") not in LAYOUTS:
         err.append(f"layout inconnu : {b.get('layout')} (choix : {sorted(LAYOUTS)})")
+    if b.get("layout") == "versus":
+        tr = [s.get("track") for s in b.get("segments", [])]
+        if any(t not in TRACKS for t in tr) or not all(k in tr for k in TRACKS):
+            err.append("layout versus : chaque passage a `track` top ou bottom, et il en faut au moins un de chaque")
+        vs = b.get("versus") or {}
+        if not (vs.get("top") and vs.get("bottom")):
+            warn.append("layout versus sans étiquettes `versus.top` / `versus.bottom` (ex. SEASON 3 / SEASON 5) : "
+                        "le spectateur doit savoir lequel est lequel en 0,5 s")
+        if b.get("beat"):
+            err.append("`beat` n'est pas géré en layout versus")
     if b.get("look") not in LOOKS:
         err.append(f"look inconnu : {b.get('look')} (choix : {sorted(LOOKS)})")
     if b.get("series") and b["series"] not in SERIES:
@@ -237,10 +255,11 @@ def check(b: dict, others: list[dict] | None = None) -> tuple[list[str], list[st
     if b.get("beat") and not b.get("sound_in_app") and not b.get("music"):
         warn.append("`beat` sans `sound_in_app` : sur quel son le montage est-il calé ?")
     # Relance du regard : un changement (coupe, zoom, texte, tremblement, flash, bruitage) au moins toutes les 4 s
-    ev, t = [0.0, total], 0.0
-    for sg in b.get("segments", []):
-        t += (sg["end"] - sg["start"]) / sg.get("speed", 1) + sg.get("hold", 0)
-        ev.append(t)
+    ev, ts = [0.0, total], {}
+    for sg in b.get("segments", []):  # en versus, chaque piste a ses propres coupes
+        k = sg.get("track") if b.get("layout") == "versus" else None
+        ts[k] = ts.get(k, 0.0) + seg_len(sg)
+        ev.append(ts[k])
     ev += [z["at"] for z in b.get("zooms", [])] + [t_["start"] for t_ in b.get("texts", [])]
     ev += [k["at"] for k in b.get("shakes", [])] + [x["at"] for x in b.get("sfx", [])]
     ev += [f if isinstance(f, (int, float)) else f["at"] for f in b.get("flashes", [])]

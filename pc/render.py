@@ -291,6 +291,21 @@ def voiceless(b: dict, src: Path, s: dict) -> Path | None:
         return None
 
 
+def hide_chain(b: dict, vin: str, sw: int, sh: int, tag: str) -> tuple[str, str]:
+    """Pseudo : flou fort sur les zones `hide` (coin haut gauche par défaut), avant tout recadrage.
+    Rend (étiquette de sortie, filtres)."""
+    f = ""
+    for n, h in enumerate(b.get("hide", [])):
+        hw, hh = max(2, int(sw * h["w"]) // 2 * 2), max(2, int(sh * h["h"]) // 2 * 2)
+        hx, hy = min(int(sw * h["x"]), sw - hw), min(int(sh * h["y"]), sh - hh)
+        z = f"hz{tag}{n}"
+        f += (f"{vin}split[{z}a][{z}b];[{z}b]crop={hw}:{hh}:{hx}:{hy},"
+              f"scale={max(2, hw // 24 * 2)}:{max(2, hh // 24 * 2)},scale={hw}:{hh}:flags=bilinear[{z}c];"
+              f"[{z}a][{z}c]overlay={hx}:{hy}{hide_enable(h)}[vh{tag}{n}];")
+        vin = f"[vh{tag}{n}]"
+    return vin, f
+
+
 def build(b: dict, src: Path, out: Path, draft: bool = False) -> list[str]:
     sw, sh, fps = media.probe(src)
     segs, total = b["segments"], b["_total"]
@@ -301,10 +316,13 @@ def build(b: dict, src: Path, out: Path, draft: bool = False) -> list[str]:
     has = [media.has_audio(seg_src(s, src)) for s in segs]
     audio = all(has)
     clean: list[Path | None] = []
+    versus = b["layout"] == "versus"
+    a_track = (b.get("versus") or {}).get("audio", "top")
     if b.get("voice") == "mute":  # son du jeu coupé : seule la musique / le son de l'appli restera
         audio = False
     if audio and b.get("voice", "remove") == "remove":
-        clean = [voiceless(b, seg_src(s, src), s) for s in segs]
+        clean = [voiceless(b, seg_src(s, src), s) if not versus or s.get("track") == a_track else None
+                 for s in segs]
         for c in clean:
             if c:
                 args += ["-i", str(c)]
@@ -313,6 +331,8 @@ def build(b: dict, src: Path, out: Path, draft: bool = False) -> list[str]:
         apad = f",apad=pad_dur={s['hold']}" if s["hold"] else ""
         f += (f"[{i}:v]scale={sw}:{sh}:force_original_aspect_ratio=decrease,pad={sw}:{sh}:(ow-iw)/2:(oh-ih)/2,"
               f"setpts=(PTS-STARTPTS)/{s['speed']},fps={fps},setsar=1{hold}[sv{i}];")
+        if versus and s.get("track") != a_track:  # versus : le son vient d'une seule des deux images
+            continue
         if audio and clean and clean[i]:  # son du jeu sans les voix
             j = len(segs) + sum(1 for c in clean[:i] if c)
             f += f"[{j}:a]asetpts=PTS-STARTPTS,aresample=48000,{atempo(s['speed'])}{apad}[sa{i}];"
@@ -321,25 +341,35 @@ def build(b: dict, src: Path, out: Path, draft: bool = False) -> list[str]:
         else:  # vidéo sans son : silence de la bonne durée
             d = (s["end"] - s["start"]) / s["speed"] + s["hold"]
             f += f"anullsrc=r=48000:cl=stereo,atrim=duration={d:.3f}[sa{i}];"
-    f += "".join(f"[sv{i}][sa{i}]" for i in range(len(segs))) + f"concat=n={len(segs)}:v=1:a=1[v0][a0];"
-    # Pseudo : flou fort sur les zones `hide` (coin haut gauche par défaut), avant tout recadrage
-    vin = "[v0]"
-    for n, h in enumerate(b.get("hide", [])):
-        hw, hh = max(2, int(sw * h["w"]) // 2 * 2), max(2, int(sh * h["h"]) // 2 * 2)
-        hx, hy = min(int(sw * h["x"]), sw - hw), min(int(sh * h["y"]), sh - hh)
-        f += (f"{vin}split[hz{n}a][hz{n}b];[hz{n}b]crop={hw}:{hh}:{hx}:{hy},"
-              f"scale={max(2, hw // 24 * 2)}:{max(2, hh // 24 * 2)},scale={hw}:{hh}:flags=bilinear[hz{n}c];"
-              f"[hz{n}a][hz{n}c]overlay={hx}:{hy}{hide_enable(h)}[vh{n}];")
-        vin = f"[vh{n}]"
-
     c = {"x": 0, "y": 0, "w": 1, "h": 1, **b["game_crop"]}
     cw, ch = int(sw * c["w"]) // 2 * 2, int(sh * c["h"]) // 2 * 2
-    f += f"{vin}crop={cw}:{ch}:{int(sw * c['x'])}:{int(sh * c['y'])}[vc];"
     shakes = b.get("shakes", [])
     zp = (f"zoompan=z='{zoom_expr(b['zooms'], shakes)}':d=1:x='iw/2-iw/zoom/2+{shake_expr(shakes, 'x')}':"
           f"y='ih/2-ih/zoom/2+{shake_expr(shakes, 'y')}':fps={fps}")
     middle_y = 1150
-    if b["layout"] == "fill":
+    if versus:  # deux images empilées, chacune sur une moitié de l'écran ; la plus courte se fige à la fin
+        halves = []
+        for k in briefs.TRACKS:
+            ids = [i for i, s in enumerate(segs) if s.get("track") == k]
+            if k == a_track:
+                f += "".join(f"[sv{i}][sa{i}]" for i in ids) + f"concat=n={len(ids)}:v=1:a=1[t{k}][a0r];"
+                f += f"[a0r]apad=whole_dur={total:.3f},atrim=duration={total:.3f}[a0];"
+            else:
+                f += "".join(f"[sv{i}]" for i in ids) + f"concat=n={len(ids)}:v=1:a=0[t{k}];"
+            f += f"[t{k}]tpad=stop_mode=clone:stop_duration={total:.3f},trim=duration={total:.3f}[u{k}];"
+            vin = hide_chain(b, f"[u{k}]", sw, sh, k)
+            f += vin[1] + (f"{vin[0]}crop={cw}:{ch}:{int(sw * c['x'])}:{int(sh * c['y'])},"
+                           f"scale={W}:{H // 2}:force_original_aspect_ratio=increase,crop={W}:{H // 2},"
+                           f"{zp}:s={W}x{H // 2}[h{k}];")
+            halves.append(f"[h{k}]")
+        f += "".join(halves) + "vstack=inputs=2[v1];"
+    else:
+        f += "".join(f"[sv{i}][sa{i}]" for i in range(len(segs))) + f"concat=n={len(segs)}:v=1:a=1[v0][a0];"
+        vin, chain = hide_chain(b, "[v0]", sw, sh, "")
+        f += chain + f"{vin}crop={cw}:{ch}:{int(sw * c['x'])}:{int(sh * c['y'])}[vc];"
+    if versus:
+        pass
+    elif b["layout"] == "fill":
         f += f"[vc]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},{zp}:s={W}x{H}[v1];"
     else:
         fh = min(H, round(W * ch / cw / 2) * 2)
@@ -356,6 +386,14 @@ def build(b: dict, src: Path, out: Path, draft: bool = False) -> list[str]:
         a = fl if isinstance(fl, (int, float)) else fl["at"]
         post.append(f"drawbox=x=0:y=0:w=iw:h=ih:color=white@0.55:t=fill:enable='between(t,{a:.2f},{a + 0.07:.2f})'")
     top_y = TOP_Y
+    if versus:  # « SEASON 3 / VS / SEASON 5 » groupés sur la jonction : lus d'un coup d'oeil (codes OLD vs NEW)
+        vs = b.get("versus") or {}
+        if vs.get("top"):
+            post.append(drawtext(vs["top"], "(w-text_w)/2", H // 2 - 160, 72, "white", 7, 0, total))
+        if vs.get("bottom"):
+            post.append(drawtext(vs["bottom"], "(w-text_w)/2", H // 2 + 78, 72, "white", 7, 0, total))
+        post.append(drawtext(vs.get("vs", "VS"), "(w-text_w)/2", H // 2 - 62, 124, "0x5CFF3A", 9, 0, total))
+        middle_y = H // 2 + 190
     badge = b.get("badge")
     if badge and b["look"] == "vhs":
         # Caméscope : « PLAY » en haut à gauche, date en haut à droite, saison discrète en bas.

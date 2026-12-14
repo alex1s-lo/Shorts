@@ -187,6 +187,27 @@ class TestRender(unittest.TestCase):
         self.assertTrue(out.with_suffix(".jpg").exists())
         return out
 
+    def test_versus(self):
+        import render
+        from shorts import brief
+        p = TMP / "SYN_vs.json"
+        p.write_text(json.dumps({"id": "SYN", "source": "SYN.mp4", "series": "disparu", "layout": "versus",
+                                 "versus": {"top": "SEASON 3", "bottom": "SEASON 5"},
+                                 "segments": [{"start": 1, "end": 5, "track": "top"},
+                                              {"start": 10, "end": 12, "track": "bottom"},
+                                              {"start": 14, "end": 15, "track": "bottom", "hold": 0.5}],
+                                 "hook": {"text": "Same spot, two seasons"}}), "utf-8")
+        b = brief.load(p)
+        self.assertEqual(b["_total"], 4.0)  # la piste la plus longue
+        err, _ = brief.check(b)
+        self.assertEqual(err, [])
+        bad = dict(b, segments=[dict(s, track="top") for s in b["segments"]])
+        self.assertTrue(any("versus" in e for e in brief.check(bad)[0]))
+        out = render.render(p, draft=True)
+        dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of",
+                                    "csv=p=0", str(out)], capture_output=True, text=True).stdout)
+        self.assertAlmostEqual(dur, 4.0, delta=0.15)
+
     def test_blur_clean(self):
         self._render({"zooms": [{"at": 1, "dur": 0.5}], "badge": "Season 4 · May 2018"})
 
