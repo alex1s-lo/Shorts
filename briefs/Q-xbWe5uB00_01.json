@@ -1,0 +1,120 @@
+{
+  "id": "Q-xbWe5uB00",
+  "source": "Q-xbWe5uB00.mp4",
+  "lang": "en",
+  "series": "disparu",
+  "hook_type": "disparu",
+  "segments": [
+    {
+      "start": 9.0,
+      "end": 11.5,
+      "label": "Minute 0"
+    },
+    {
+      "start": 318.0,
+      "end": 320.5,
+      "label": "Minute 5"
+    },
+    {
+      "start": 374.0,
+      "end": 376.5,
+      "label": "Minute 6"
+    },
+    {
+      "start": 539.0,
+      "end": 541.5,
+      "label": "Minute 9"
+    },
+    {
+      "start": 550.0,
+      "end": 552.5,
+      "label": "Tilted Towers"
+    },
+    {
+      "start": 682.0,
+      "end": 684.5,
+      "label": "Minute 11"
+    },
+    {
+      "start": 737.0,
+      "end": 739.5,
+      "label": "Minute 12"
+    },
+    {
+      "start": 957.0,
+      "end": 960.0,
+      "label": "Minute 16"
+    }
+  ],
+  "layout": "blur",
+  "look": "vhs",
+  "game_crop": {
+    "x": 0.15,
+    "w": 0.7
+  },
+  "badge": "auto",
+  "hook": {
+    "text": "Old Fortnite had day AND night in one match",
+    "until": 2.8
+  },
+  "zooms": [
+    {
+      "at": 10.0,
+      "dur": 1.2,
+      "scale": 1.1
+    }
+  ],
+  "texts": [],
+  "end_question": "Should they bring night back?",
+  "ending": "question",
+  "title": "Old Fortnite had day and night in the same match (2018)",
+  "description": "One solo match from February 2018 (Season 2). Watch the sky: day, sunset, night at Tilted Towers, then morning again.",
+  "hashtags": [
+    "#fortnite",
+    "#oldfortnite",
+    "#fortniteog",
+    "#nostalgia",
+    "#shorts"
+  ],
+  "voice": "keep",
+  "hide": [
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "w": 0.26,
+      "h": 0.14
+    },
+    {
+      "x": 0.0,
+      "y": 0.62,
+      "w": 0.32,
+      "h": 0.2
+    }
+  ],
+  "flashes": [
+    7.5
+  ],
+  "sfx": [
+    {
+      "at": 7.5,
+      "type": "whoosh"
+    },
+    {
+      "at": 15.0,
+      "type": "whoosh"
+    }
+  ],
+  "music": {
+    "mood": "nostalgie"
+  },
+  "timeline": [
+    "0.0-2.5 : chute libre en plein jour (9 s) ; hook en haut ; étiquette « Minute 0 »",
+    "2.5-5.0 : même partie, ciel rose du coucher de soleil (5:18)",
+    "5.0-7.5 : la tempête violette au crépuscule (6:14)",
+    "7.5-12.5 : Tilted Towers de nuit (8:59 puis la rue avec la voiture, 9:10) ; flash + whoosh sur l'entrée dans la nuit",
+    "12.5-15.0 : nuit violette (11:22)",
+    "15.0-17.5 : l'aube bleue (12:17) ; whoosh",
+    "17.5-20.5 : plein jour à nouveau, il reste 2 joueurs (15:57) ; question de fin"
+  ],
+  "rationale": "Vidéo « Top 1 solo avec 8 kills ! » du 20/02/2018 (Saison 2). En la regardant image par image : dans UNE seule partie, le ciel passe du jour au coucher de soleil rose, à la nuit (Tilted Towers de nuit, nommé sur la mini-carte), puis à l'aube et au jour. Le cycle jour/nuit à l'intérieur d'une partie a disparu : angle « disparu » (ce qui fait dire « je me souviens »), montré par les images et pas raconté. Code de la mémoire appliqué : « old » dans le titre (×8,2 dans docs/MEMOIRE.md) ; montage de plans de 2,5 s (format n°1 de l'étude) ; question de débat en fin (« ramenez la nuit ») = commentaires. Les étiquettes « Minute N » sont le temps réel de la vidéo (la vidéo démarre au saut), donc vraies, et donnent la progression sans phrase. Aucune parole dans toute la vidéo (transcription vide) : voice keep = son d'époque intact. Temps choisis sur les aperçus (pas de 11 s) : planches 0,5 s demandées (data/demandes_planches.json) pour recaler chaque plan sur l'image où le ciel se voit le mieux. À vérifier : 0-6 s contient une image « Victoire royale » à 5,0 s ; si c'est la vraie victoire de cette partie, l'ajouter en dernier plan (récompense) et passer `ending` à boucle. Durée 20,5 s. Note prévue : 8/10."
+}

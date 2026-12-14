@@ -1,0 +1,123 @@
+{
+  "id": "qB3gevNcbZ4",
+  "source": "qB3gevNcbZ4.mp4",
+  "lang": "en",
+  "series": "moment",
+  "hook_type": "histoire",
+  "segments": [
+    {
+      "start": 14.0,
+      "end": 17.0
+    },
+    {
+      "start": 220.0,
+      "end": 222.5
+    },
+    {
+      "start": 224.0,
+      "end": 227.0
+    },
+    {
+      "start": 1333.0,
+      "end": 1337.0
+    },
+    {
+      "start": 1338.0,
+      "end": 1341.5
+    },
+    {
+      "start": 1341.5,
+      "end": 1343.3,
+      "speed": 0.8,
+      "hold": 1.0
+    }
+  ],
+  "layout": "blur",
+  "look": "vhs",
+  "game_crop": {
+    "x": 0.2,
+    "w": 0.6
+  },
+  "badge": "auto",
+  "hook": {
+    "text": "Dropped Tilted. March 2018.",
+    "until": 2.5
+  },
+  "zooms": [
+    {
+      "at": 16.2,
+      "dur": 0.8,
+      "scale": 1.15
+    }
+  ],
+  "narration": [
+    {
+      "text": "Survived Tilted.",
+      "start": 5.8,
+      "end": 7.2
+    },
+    {
+      "text": "22 minutes later:",
+      "start": 8.6,
+      "end": 10.2
+    }
+  ],
+  "texts": [],
+  "end_question": "Where did you always drop?",
+  "ending": "question",
+  "title": "Dropping Tilted Towers in 2018 Fortnite (Season 3 win)",
+  "description": "Old Fortnite, March 2018: jump into Tilted Towers, survive, win the game.",
+  "hashtags": [
+    "#fortnite",
+    "#tiltedtowers",
+    "#oldfortnite",
+    "#nostalgia",
+    "#shorts"
+  ],
+  "voice": "remove",
+  "hide": [
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "w": 0.26,
+      "h": 0.14
+    },
+    {
+      "x": 0.0,
+      "y": 0.62,
+      "w": 0.32,
+      "h": 0.2
+    }
+  ],
+  "shakes": [
+    {
+      "at": 16.5
+    }
+  ],
+  "flashes": [
+    16.6
+  ],
+  "auto_sfx": true,
+  "sfx": [
+    {
+      "at": 15.4,
+      "type": "riser"
+    },
+    {
+      "at": 16.6,
+      "type": "ding"
+    }
+  ],
+  "music": {
+    "mood": "epique"
+  },
+  "timeline": [
+    "0.0-3.0 : planeur au-dessus de Tilted Towers au petit matin violet (0:15), mini-carte « Tilted Towers » ; hook",
+    "3.0-5.5 : au sol dans Tilted, ça tire (220 s)",
+    "5.5-8.5 : la rue de Tilted, l'horloge et le bus scolaire (224 s) ; « Survived Tilted. »",
+    "8.5 : coupe sèche vers la fin de partie ; « 22 minutes later: » (temps réel de la vidéo)",
+    "8.5-12.5 : dernier combat de construction (1333 s) ; 12.5 coupe (1338 s) ; 16.2 punch-in, 16.5 explosion + tremblement + flash, bannière Victoire royale",
+    "16.0-18.7 : victoire au ralenti puis figée 1 s ; question de fin (où tu atterrissais)"
+  ],
+  "rationale": "Vidéo « Petit top1 à 11 kills ! » du 02/03/2018 (Saison 3). Le parcours que tout joueur de 2018 a vécu : sauter sur Tilted Towers (nommé sur la mini-carte de 0:15 à 4:45), y survivre, gagner la partie (bannière « Victoire royale » à 1342 s, explosion juste avant). Histoire en 3 temps, sans morale écrite. « 22 minutes later » est vrai (1342 s - 224 s ≈ 18,6 min après la rue ; 22 min depuis le saut : on écrit le temps depuis le saut, à recaler sur les planches). La question « où tu atterrissais ? » = souvenirs en commentaires (moteur n°1). Paroles à 828-1034 s seulement : aucun passage choisi n'en contient, mais voice remove par sécurité (passages de 14 et 220 s proches du début, la transcription peut rater des mots). Temps de 1334-1343 et 14-17 à recaler sur les planches demandées (explosion exacte, apparition de la bannière). Durée 18,7 s, pic à 16,5 s = 88 %. Note prévue : 8/10."
+}

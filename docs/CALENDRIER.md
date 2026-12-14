@@ -1,11 +1,12 @@
-# Calendrier des anniversaires (2026-12-13 + 60 jours)
+# Calendrier des anniversaires (2026-12-14 + 14 jours)
 
 Généré par `python -m shorts.anniversaires`. Publier le jour même, ou la veille au soir.
 
 | Date | Type | Quoi |
 |---|---|---|
-| 2026-12-14 | saison | il y a 9 ans : début de Saison 2 · Fort Knights (arrivée de Tilted Towers, Shifty Shafts) |
-| 2027-02-02 | événement | il y a 8 ans : concert Marshmello à Pleasant Park (date à vérifier) |
+| 2026-12-14 | saison | il y a 9 ans : début de Season 2 · Fort Knights (arrivée de Tilted Towers, Shifty Shafts) |
+| 2026-12-17 | ta vidéo | il y a 8 ans : « Solo vs duo sur serveur switch » (LNAubrQwiw8) |
+| 2026-12-28 | ta vidéo | il y a 8 ans : « Lancemen de la chaine twitch : alex1slo2005 » (BLq1rTwvTII) |
 
 ## Grandes dates
 

@@ -16,7 +16,9 @@ confirme ou les jette après `pc/analyze.py`. Ordre = file `queue.json`.
 | `xQbjbPcs81A` Le plus long duel | moment | « Le plus long duel de ma vie : 7 minutes. » En accéléré (`speed` 4) puis la fin en vitesse normale. | Le début du duel, la construction folle, l'issue. |
 | `cAasi_4mexM` Duo non prévu | moment / premier | « Top 1 avec un inconnu. » | Le coéquipier, le moment d'entraide. |
 | `w-waLyEUujc` Un de mes plus beaux top 1 | moment | La plus vue de tes anciennes vidéos : chercher pourquoi (titre, moment). | Le meilleur moment de la fin de partie. |
-| `qB3gevNcbZ4` / `Q-xbWe5uB00` | moment / devine | Bons candidats pour « Devine la saison » si le décor est typé (météorite, cratère…). | Indices visuels de saison. |
+| `Q-xbWe5uB00` Jour et nuit | disparu | **Brief écrit (15/12)** : une seule partie passe du jour au coucher de soleil, à la nuit (Tilted de nuit), puis à l'aube. « Old Fortnite had day AND night in one match ». | Planches 0,5 s demandées ; vérifier la bannière « Victoire royale » à 5 s. |
+| `qB3gevNcbZ4` Tilted puis top 1 | moment | **Brief écrit (15/12)** : saut sur Tilted (mini-carte), survie, « 22 minutes later », victoire. Question : « Where did you always drop? » | Planches 0,5 s demandées (explosion et bannière exactes). |
+| Versus « Tilted Towers: day vs night » (Q-xb 539 s / qB3 224 s) | disparu | **Nouveau layout `versus`** (15/12) : deux images empilées, « NIGHT / VS / DAY ». Code « vs » = x10,7 dans la mémoire. Plus tard, quand on aura d'autres saisons : « Tilted, Season 3 vs Season 5 », « Bus 2018 vs 2019 ». Ne pas sortir la même semaine que les 2 Shorts ci-dessus (mêmes images). | Le même lieu, cadré pareil, dans les deux vidéos. |
 
 ## Les 5 compilations récentes déjà téléchargées
 `4K9v_O3urV4`, `5fnQOU8Jl_A`, `JHAgWr9ZGok`, `OJ3QGuCbgl4`, `rnb4ASRMv3I` : à analyser en premier (déjà sur le
