@@ -3,6 +3,21 @@
 À mettre à jour chaque semaine (skill `veille-tendances`). Les tendances passent vite : une idée de ce
 fichier de plus de 2 semaines est à revérifier.
 
+## Cette semaine (veille du 14/12/2026, `data/veille/2026-12-14.md`, 352 vidéos mesurées)
+- **Fin d'une ère dans le jeu** : l'événement « Out of Time » a clos l'histoire (morts de Hope, de la Fondation…),
+  le Chapitre 8 « INFINITE » démarre, et une vidéo « FORTNITE 2 - REVEAL » circule (FriendlyMachine, 551 k).
+  Les Shorts « adieu » sont **dans l'air du temps** : « Pay Your Respects To Fortnite's Fallen Heroes.. »
+  (LOOTSTATION, 78 k vues en 2 jours, ePvVcC_mWlI ; commentaires : « I did grow up with those characters »).
+  → Publier en premier notre montage « Goodbye to the Fortnite we grew up with » (montage2018_01) : même
+  émotion, mais avec de vraies images de 2018.
+- **Sons qui montent** : « HOUSE OF MEMORIES FUNK » (PLXYX, Ryan Farzanehkari) vu en 3 versions (normale,
+  slowed, super slowed), « Memories » (Lil He77), « Godzilla » toujours là. → Le son conseillé du montage
+  « adieu » devient **House of Memories Funk (slowed)** si l'appli le propose, sinon House of Memories accéléré.
+- Les plus gros succès de la semaine sont des concepts de grosses chaînes (Nick Eh 30, « Testing which skin… »,
+  1,7 M en 4 jours) : pas reproductibles avec nos clips, on ne copie pas.
+- Veille à corriger (fait le 14/12) : 13 pépites hors sujet (One Piece, Valorant…) et des trailers officiels
+  passaient dans la sélection ; désormais filtrés (Fortnite obligatoire, chaînes officielles à part).
+
 ## Les vagues de fond (durables)
 - **« 2026 is the new 2016 »** : depuis janvier 2026, une vague de nostalgie pour l'internet d'il y a
   10 ans (photos saturées, « avant l'IA », culture partagée), encore forte en août 2026.

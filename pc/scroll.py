@@ -46,6 +46,16 @@ ROOT = Path(__file__).resolve().parent.parent
 VEILLE = ROOT / "data" / "veille"
 NICHE = re.compile(r"fortnite|fortnight|\bog\b|chapter ?1|season ?\d|tilted|battle ?pass|victory royale|"
                    r"\bv-?bucks\b|emote|gaming|nostalg", re.I)
+# Une pépite doit parler de Fortnite et venir d'un créateur (les trailers officiels = l'actu, pas un format à copier)
+FORTNITE = re.compile(r"fortnite|fortnight|victory royale|tilted|battle ?bus|\bv-?bucks\b|\bfn\b", re.I)
+OFFICIAL = {"fortnite", "epic games", "fortnite competitive", "netflix", "fortnitebrfeed"}  # + rediffuseurs de trailers
+
+
+def creator_pick_ok(d: dict) -> bool:
+    return bool(FORTNITE.search(f"{d.get('title') or ''} {d.get('channel') or ''}")) and \
+        (d.get("channel") or "").strip().lower() not in OFFICIAL
+
+
 SEEDS_QUERIES = ["fortnite og nostalgia #shorts", "fortnite 2018 #shorts", "fortnite #shorts"]
 # Mode intensif (phase d'apprentissage) : plusieurs « bulles » de l'algorithme, chacune dans un profil vierge
 BUBBLES = {
@@ -273,11 +283,11 @@ def sounds_of(items: list[dict]) -> Counter:
 
 
 def previous_report(today: date) -> dict | None:
-    olds = sorted(p for p in VEILLE.glob("*.json") if p.stem < today.isoformat())
+    olds = sorted(p for p in VEILLE.glob("*.json") if p.stem < today.isoformat() and "_" not in p.stem)
     return json.loads(olds[-1].read_text("utf-8")) if olds else None
 
 
-def report(items: list[dict], feed: list[dict], hot: list[dict], today: date | None = None) -> Path:
+def report(items: list[dict], feed: list[dict], hot: list[dict], today: date | None = None, suffix: str = "") -> Path:
     today = today or date.today()
     VEILLE.mkdir(parents=True, exist_ok=True)
     snd = sounds_of(items)
@@ -306,9 +316,14 @@ def report(items: list[dict], feed: list[dict], hot: list[dict], today: date | N
         lines.append(f"| {s} | {n} | {p if prev else '-'} | {trend if prev else '-'} |")
     lines += ["", "## Ce que le fil a servi (niche, dans l'ordre)", ""]
     lines += [f"- {f['title'][:90]} ({f.get('channel') or '?'})" for f in niche[:40]] or ["- rien"]
-    out = VEILLE / f"{today.isoformat()}.md"
+    actu = sorted((d for d in items if (d.get("channel") or "").strip().lower() in OFFICIAL
+                   and FORTNITE.search(d.get("title") or "")), key=lambda d: -(d.get("views_per_day") or 0))[:8]
+    if actu:
+        lines += ["", "## Actu Fortnite (chaîne officielle : pas un format à copier, mais le contexte du moment)", ""]
+        lines += [f"- {d.get('title')} ({d.get('views') or 0:,} vues, {d.get('age_days')} j)" for d in actu]
+    out = VEILLE / f"{today.isoformat()}{suffix}.md"
     out.write_text("\n".join(lines) + "\n", "utf-8")
-    (VEILLE / f"{today.isoformat()}.json").write_text(json.dumps(
+    (VEILLE / f"{today.isoformat()}{suffix}.json").write_text(json.dumps(
         {"date": today.isoformat(), "feed": feed, "items": items, "hot": [d["url"] for d in hot],
          "sounds": dict(snd)}, ensure_ascii=False, indent=1) + "\n", "utf-8")
     return out
@@ -431,12 +446,13 @@ def main() -> None:
                 seen_ids.add(e["id"])
     if not items:
         print("\n!!! VEILLE EN ÉCHEC : aucune vidéo mesurée. Lancer `python pc/scroll.py --diag` et envoyer la sortie.")
-        report(items, feed, [])
+        report(items, feed, [], suffix="_rapide" if a.rapide else "")
         sys.exit(2)
-    hot = pick(items, a.days, a.study)
+    pool = [d for d in items if creator_pick_ok(d)]  # pas de One Piece, de Valorant ni de trailers officiels
+    hot = pick(pool, a.days, a.study)
     if len(hot) < a.study:  # la recherche normale renvoie surtout de vieux succès : élargir à 6 mois, toujours par vues/jour
         ids = {d["id"] for d in hot}
-        hot += [d for d in pick(items, 180, a.study) if d["id"] not in ids][:a.study - len(hot)]
+        hot += [d for d in pick(pool, 180, a.study) if d["id"] not in ids][:a.study - len(hot)]
     print(f"{len(items)} vidéos mesurées, {len(hot)} pépites retenues")
     done = {p.name for p in study.STUDY.iterdir()} if study.STUDY.exists() else set()
     tmp = Path(tempfile.mkdtemp())
@@ -458,7 +474,7 @@ def main() -> None:
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     study.write_index()
-    print("Rapport :", report(items, feed, hot))
+    print("Rapport :", report(items, feed, hot, suffix="_rapide" if a.rapide else ""))
 
 
 if __name__ == "__main__":

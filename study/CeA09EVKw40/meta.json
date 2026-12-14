@@ -74,5 +74,6 @@
  "first_word_s": 3.86,
  "veille": "2026-12-14",
  "seen_in": "outlier de Nostalgia Focus (x12.3 sa médiane)",
- "outlier": 5.2
+ "outlier": 5.2,
+ "hors_niche": true
 }

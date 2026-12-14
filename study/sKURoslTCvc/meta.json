@@ -68,5 +68,6 @@
  "loop_level_gap_db": 19.4,
  "veille": "2026-12-14",
  "seen_in": "outlier de MetaSCREAM (x3.1 sa médiane)",
- "outlier": 1.9
+ "outlier": 1.9,
+ "hors_niche": true
 }
