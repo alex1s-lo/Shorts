@@ -79,3 +79,17 @@ Le haut du feed (3 s de hook) est surtout du texte sur fond flouté. Prudence : 
 ## Scroll intensif sans cookies (13-14 déc. 2026, version 069728e)
 - Durée : 207 min. 352 vidéos mesurées, 34 pépites retenues et étudiées (study/ : 82 dossiers au total). Outliers : non comptés séparément dans le rapport (voir data/veille/2026-12-14.md). Aucune vidéo gardée.
 - Réserve : une partie des pépites est hors niche (Valorant, bandes-annonces officielles Fortnite) ; le fil Shorts et TikTok restent bloqués (0 servi).
+
+## V3 rendue (14 déc. 2026, briefs 21a17c6) : notes
+Rendu OK pour les 6 (aucun échec de narration ; la narration est du texte à l'écran mot à mot). Whisper : 0 mot dans chaque .mp4 final. Packagés dans renders\a_poster\.
+Tests : 37 OK. Essai rapide veille : 17 vidéos mesurées, 1 pépite. Intensif relancé avec la nouvelle version : non (le précédent, 207 min, venait de finir).
+
+| Short | Durée | Note qc.py | Ma note /10 | Critique après avoir regardé le rendu |
+|---|---|---|---|---|
+| nWXC_cg8HDc_01 | 16,1 s | 8,5 | **8** | Combat dès 0,2 s, hook clair, victoire figée à la fin. Début « plus calme » selon qc : le tir à l'épaule reste lisible. Toujours le meilleur. |
+| cAasi_4mexM_01 | 11,8 s | 8,5 | **7** | Départ en action (ennemi à 0,2 s), « FINAL CIRCLE » à 3 s, victoire à 11 s. Court et nerveux, mais 11,8 s est juste. |
+| 7-RH1XwBED0_01 | 17,4 s | 8,5 | **7** | Début en course sans combat net avant ≈ 8 s ; la bannière arrive tard. Hook texte correct. |
+| montage2018_01 | 20,2 s | 10 | **7** (8 avec musique) | Bon rythme (saut, planeur violet, Tilted Towers, victoire) et narration « GOODBYE, PURPLE ». Muet sans la musique ajoutée dans l'appli. |
+| 4K9v_O3urV4_01 | 15,1 s | 10 | **7** | Tir de missile dès 1 s, texte mot à mot qui rythme. Reste un sujet de niche (robot 2019) sans musique. |
+| 4K9v_O3urV4_02 | 9,0 s | 9 | **5** | Trop court (< 15 s), image fixe 9-11,6 s (qc) ; sous-titres de ce que disaient des joueurs. À abandonner ou rallonger. |
+Réserve : ces notes sont les miennes ; aucune vue réelle ; aucune musique ajoutée.

@@ -1,44 +1,40 @@
 {
- "duration": 23.6,
- "motion_first_1s": 0.0191,
- "motion_median": 0.0279,
- "still_stretches": [
-  [
-   18.6,
-   23.5
-  ]
- ],
- "loop_similarity": 0.41,
- "lufs": -15.7,
+ "duration": 16.1,
+ "motion_first_1s": 0.0193,
+ "motion_median": 0.0421,
+ "still_stretches": [],
+ "loop_similarity": 0.37,
+ "lufs": -14.8,
+ "brightness_first_0_5s": 0.322,
+ "opening_db": -3.1,
  "words_heard": 0,
  "words_sample": "",
- "score": 9.0,
+ "score": 8.5,
  "notes": [
-  "image presque immobile de 18.6 à 23.5 s : couper, zoomer ou accélérer",
+  "début plus calme que le reste : commencer sur l'action (ou couper plus tard)",
   "fin très différente du début : la relance en boucle se voit (acceptable si la fin est forte)",
-  "la piste voix (Demucs) n'est pas vide : 2.0 s, à écouter (souvent des bruits du jeu, parfois une voix)"
+  "la piste voix (Demucs) n'est pas vide : 1.1 s, à écouter (souvent des bruits du jeu, parfois une voix)"
  ],
  "audio": {
   "audio_analyzed": true,
   "stems": true,
-  "voice_seconds": 2.0,
-  "voice_ratio": 0.08,
-  "voice_first_s": 13.31,
-  "beat_seconds": 13.1,
-  "beat_ratio": 0.56,
+  "voice_seconds": 1.1,
+  "voice_ratio": 0.07,
+  "voice_first_s": 11.63,
+  "beat_seconds": 8.1,
+  "beat_ratio": 0.5,
   "beat_from_start": true,
-  "voice_vs_music_db": -14.4,
-  "bpm": 75.8,
-  "cuts_on_beat_ratio": 0.0,
+  "voice_vs_music_db": 0.6,
+  "bpm": null,
   "audio_hits_s": [
-   9.01,
-   11.8,
-   14.16,
-   15.72,
-   18.81
+   2.88,
+   4.92,
+   8.5,
+   10.17,
+   12.4
   ],
-  "dead_air_seconds": 1.4,
-  "sound_in_first_0_5s_db": -3.0,
+  "dead_air_seconds": 0.9,
+  "sound_in_first_0_5s_db": -7.8,
   "loop_level_gap_db": 84.0
  }
 }
