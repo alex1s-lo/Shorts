@@ -20,6 +20,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 from shorts import brief as briefs, queue  # noqa: E402
 from shorts.config import BRIEFS, RENDERS, WORK  # noqa: E402
 
@@ -48,14 +49,50 @@ def service():
 
 
 def body_for(b: dict, privacy: str, schedule: str | None) -> dict:
+    from package import credit, full_games
     tags = [t.lstrip("#") for t in b.get("hashtags") or []]
-    desc = "\n\n".join(x for x in [b.get("description", ""), f"Partie complète : https://youtu.be/{b['id']}",
+    desc = "\n\n".join(x for x in [b.get("description", "") + credit(b), full_games(b),
                                     " ".join(["#shorts"] + [t for t in b.get("hashtags", []) if t != "#shorts"][:3])] if x)
     status = {"privacyStatus": privacy, "selfDeclaredMadeForKids": False}
     if schedule:
         status = {"privacyStatus": "private", "publishAt": schedule, "selfDeclaredMadeForKids": False}
     return {"snippet": {"title": b["title"][:100], "description": desc[:4900], "tags": tags[:15],
-                        "categoryId": "20", "defaultLanguage": b.get("language", "fr")}, "status": status}
+                        "categoryId": "20", "defaultLanguage": b.get("lang", "en")}, "status": status}
+
+
+def upload(short: str, schedule: str | None = None, public: bool = False) -> str:
+    """Envoie un Short ; renvoie l'id YouTube. Note aussi le lien dans data/published.csv (stats)."""
+    from googleapiclient.http import MediaFileUpload
+    from package import sources
+    b = briefs.load(BRIEFS / f"{short}.json")
+    video = RENDERS / f"{short}.mp4"
+    if not video.exists():
+        raise SystemExit(f"Pas encore rendu : {video}")
+    when = datetime.fromisoformat(schedule) if schedule else None  # vérifie le format
+    req = service().videos().insert(part="snippet,status",
+                                    body=body_for(b, "public" if public else "private", schedule),
+                                    media_body=MediaFileUpload(str(video), chunksize=-1, resumable=True))
+    resp = None
+    while resp is None:
+        _, resp = req.next_chunk()
+    yt = resp["id"]
+    pub = json.loads(PUBLISHED.read_text("utf-8")) if PUBLISHED.exists() else {}
+    pub[short] = {"youtube": yt, "uploaded": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                  "privacy": resp["status"]["privacyStatus"], "publish_at": schedule}
+    PUBLISHED.parent.mkdir(exist_ok=True)
+    PUBLISHED.write_text(json.dumps(pub, indent=1) + "\n", "utf-8")
+    print(f"Envoyé : https://youtube.com/shorts/{yt} ({resp['status']['privacyStatus']}"
+          + (f", public le {schedule}" if schedule else "") + ")")
+    print(f"À faire dans YouTube Studio : « Related video » -> https://youtu.be/{sources(b)[0]}")
+    if resp["status"]["privacyStatus"] == "private" and public:
+        print("! La vidéo est restée privée : probablement la restriction des projets API non vérifiés.")
+    if public or schedule:
+        import stats
+        stats.add(short, f"https://youtube.com/shorts/{yt}",
+                  published=(when.date().isoformat() if when else None), hour=(when.hour if when else None))
+    if queue.get(b["id"]):
+        queue.set_state(b["id"], "published")
+    return yt
 
 
 def main() -> None:
@@ -65,31 +102,7 @@ def main() -> None:
     g.add_argument("--public", action="store_true")
     g.add_argument("--schedule", help="date ISO avec fuseau, ex. 2026-12-20T18:00:00+01:00")
     a = p.parse_args()
-    from googleapiclient.http import MediaFileUpload
-    b = briefs.load(BRIEFS / f"{a.short}.json")
-    video = RENDERS / f"{a.short}.mp4"
-    if not video.exists():
-        raise SystemExit(f"Pas encore rendu : {video}")
-    if a.schedule:
-        datetime.fromisoformat(a.schedule)  # vérifie le format
-    req = service().videos().insert(part="snippet,status",
-                                    body=body_for(b, "public" if a.public else "private", a.schedule),
-                                    media_body=MediaFileUpload(str(video), chunksize=-1, resumable=True))
-    resp = None
-    while resp is None:
-        _, resp = req.next_chunk()
-    yt = resp["id"]
-    pub = json.loads(PUBLISHED.read_text("utf-8")) if PUBLISHED.exists() else {}
-    pub[a.short] = {"youtube": yt, "uploaded": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-                    "privacy": resp["status"]["privacyStatus"], "publish_at": a.schedule}
-    PUBLISHED.parent.mkdir(exist_ok=True)
-    PUBLISHED.write_text(json.dumps(pub, indent=1) + "\n", "utf-8")
-    print(f"Envoyé : https://youtube.com/shorts/{yt} ({resp['status']['privacyStatus']})")
-    print(f"À faire dans YouTube Studio : « Related video » -> https://youtu.be/{b['id']}")
-    if resp["status"]["privacyStatus"] == "private" and (a.public or a.schedule):
-        print("! La vidéo est restée privée : probablement la restriction des projets API non vérifiés.")
-    if queue.get(b["id"]):
-        queue.set_state(b["id"], "published")
+    upload(a.short, a.schedule, a.public)
 
 
 if __name__ == "__main__":

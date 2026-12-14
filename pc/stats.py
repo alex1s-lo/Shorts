@@ -51,11 +51,11 @@ def _write(path: Path, fields: list[str], rows: list[dict]) -> None:
         w.writerows({k: r.get(k, "") for k in fields} for r in rows)
 
 
-def add(short: str, url: str, published: str | None = None) -> None:
+def add(short: str, url: str, published: str | None = None, hour: int | None = None) -> None:
     rows = [r for r in _rows(PUBLISHED) if not (r["short"] == short and r["platform"] == platform_of(url))]
     rows.append({"short": short, "platform": platform_of(url), "url": url,
                  "published": published or date.today().isoformat(),
-                 "hour": "" if published else datetime.now().hour})  # créneau de publication (shorts/policy.py)
+                 "hour": hour if hour is not None else "" if published else datetime.now().hour})  # créneau de publication (shorts/policy.py)
     _write(PUBLISHED, PUB_FIELDS, rows)
     learn.add(short, platform_of(url), {"published": published or date.today().isoformat()}, path=RESULTS)
 

@@ -462,3 +462,22 @@ class TestPolicy(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestPlanifier(unittest.TestCase):
+    def test_ready_and_plan(self):
+        import planifier
+        from datetime import date
+        with mock.patch.object(planifier, "note", side_effect=lambda s, n=None: {"a": 9, "b": 7, "c": 8, "d": 9}.get(s)):
+            ok, refused = planifier.ready(["a", "b", "c", "d", "e"], {}, {"d"}, rendered=lambda s: s != "e")
+        self.assertEqual(ok, ["a", "c"])
+        self.assertEqual(len(refused), 3)
+        p = planifier.plan(ok, date(2026, 12, 16), hour="18:30")
+        self.assertEqual([(s, w.day, w.hour) for s, w in p], [("a", 16, 18), ("c", 18, 18)])  # stock < 3 : un jour sur 2
+        p = planifier.plan(["a", "b", "c", "d"], date(2026, 12, 16), days=3)
+        self.assertEqual(len(p), 3)
+
+    def test_note_lowest(self):
+        import planifier
+        with mock.patch.object(planifier, "_json", return_value={"score": 10}):
+            self.assertEqual(planifier.note("x", {"x": 7}), 7)

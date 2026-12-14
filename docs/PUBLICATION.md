@@ -33,5 +33,13 @@ peuvent rester bloquées en privé tant que le projet n'a pas passé un audit (f
 Si ça arrive, le script le signale ; continuer à la main dans Studio, c'est 2 minutes.
 Quota par défaut : quelques envois par jour, suffisant pour 1 Short/jour.
 
+## Programmer toute la semaine d'un coup (YouTube)
+Une fois la publication YouTube automatique installée (ci-dessus) :
+1. `python pc/planifier.py` : propose le planning de la semaine (`data/planning.md`) : quel Short, quel jour,
+   à quelle heure. Il prend l'ordre choisi par l'agent (`data/a_publier.json`) et seulement les Shorts à 8/10 ou plus.
+2. `python pc/planifier.py --go` : réaffiche le planning et demande « oui ». Tu tapes oui : les Shorts partent
+   sur YouTube en « programmé » et deviennent publics tout seuls à leur heure. Les liens sont notés pour les stats.
+3. TikTok et Instagram : poster depuis le téléphone à la même heure (rappel dans le planning).
+
 TikTok et Instagram ont aussi des API de publication, mais elles demandent une validation d'application
 longue ; à la main depuis le téléphone, c'est plus simple et plus sûr.

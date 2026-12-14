@@ -30,6 +30,17 @@ def credit(b: dict) -> str:
     return f"\n\n{t['credit']}" if t and t.get("credit") else ""
 
 
+def sources(b: dict) -> list[str]:
+    """Vidéos d'origine (une pour un clip, plusieurs pour un montage), dans l'ordre d'apparition."""
+    ids = [g["id"] for g in b.get("segments", []) if g.get("id")]
+    return list(dict.fromkeys(ids)) or [b["id"]]
+
+
+def full_games(b: dict) -> str:
+    links = [f"https://youtu.be/{i}" for i in sources(b)]
+    return f"Full game: {links[0]}" if len(links) == 1 else "Full games:\n" + "\n".join(links)
+
+
 def sound_note(b: dict) -> str:
     if b.get("music"):
         return "\n---\nSON : rien à ajouter, la musique est déjà dans la vidéo (libre de droits, crédit ci-dessus).\n"
@@ -60,8 +71,8 @@ def package(short: str) -> Path:
     yt_tags = [t for t in (b.get("hashtags") or []) if t != "#shorts"][:3]
     (d / "youtube.txt").write_text(
         f"TITRE :\n{b.get('title', '')}\n\nDESCRIPTION :\n{b.get('description', '')}{credit(b)}\n\n"
-        f"Full game: https://youtu.be/{b['id']}\n\n{' '.join(['#shorts'] + yt_tags)}\n\n"
-        f"VIDÉO LIÉE (« Related video » dans YouTube Studio) : https://youtu.be/{b['id']}\n" + sound_note(b), "utf-8")
+        f"{full_games(b)}\n\n{' '.join(['#shorts'] + yt_tags)}\n\n"
+        f"VIDÉO LIÉE (« Related video » dans YouTube Studio) : https://youtu.be/{sources(b)[0]}\n" + sound_note(b), "utf-8")
     (d / "tiktok.txt").write_text(caption(b, ["#fortnitenostalgia", "#ogfortnite"]) + sound_note(b), "utf-8")
     (d / "instagram.txt").write_text(caption(b, ["#fortniteog", "#gaming"]) + sound_note(b), "utf-8")
     return d

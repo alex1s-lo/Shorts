@@ -18,4 +18,7 @@ description: Prépare les 7 Shorts de la semaine à venir : choisit les vidéos,
    et dire à l'utilisateur quoi lancer sur le PC (`pc/download.py`, `pc/analyze.py`).
 5. Écrire `docs/SEMAINE.md` : tableau jour → Short (brief ou vidéo à traiter), série, hook prévu, statut,
    et la liste « à faire sur le PC » / « voix off à enregistrer ».
-6. Commit + push ; résumé de 5 lignes à l'utilisateur.
+6. Écrire `data/a_publier.json` : la liste des Shorts dans l'ordre de publication (le PC s'en sert pour
+   `python pc/planifier.py`, qui programme la semaine sur YouTube après un « oui » tapé par l'utilisateur).
+   Seuls les Shorts notés au moins 8/10 (contrôle auto + `data/notes.json`) y passeront.
+7. Commit + push ; résumé de 5 lignes à l'utilisateur.
