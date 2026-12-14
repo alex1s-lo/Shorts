@@ -33,6 +33,11 @@
   },
   "zooms": [
     {
+      "at": 2.0,
+      "dur": 0.6,
+      "scale": 1.12
+    },
+    {
       "at": 7.6,
       "dur": 0.8,
       "scale": 1.18
@@ -49,7 +54,7 @@
     "#nostalgia",
     "#shorts"
   ],
-  "rationale": "« Top 1 en blitz ! » mis en ligne le 23/03/2018 : le mode Blitz est arrivé le 19/03/2018 (vérifié). Combat (pic à 889 s) puis écran « Victoire royale » à 948 s, figé. Couper avant 950 s (écran PS4). À vérifier au montage : 940-948 montre bien le kill final. Note prévue : 7/10. CORRIGÉ AU MONTAGE : la bannière « Victoire royale » est à 947-948 s et l'écran PS4 arrive à 949 s ; fin recalée à 948,3 s (avant : 949,6 s montrait le menu PS4). 940-947 s = construction et approche, le kill final est à ≈ 946 s. V2 (13/12) : image du jeu agrandie (60 %), début/milieu resserrés pour la rétention. V3 (13/12, planches 0,5 s) : les planches montrent les tirs dès 881 s, la caisse de l'ennemi à 889 s, le combat de construction de 941 à 946,5 s et la bannière à 947 s. Course du début supprimée, image figée réduite à 1 s, narration à la place du bandeau. 17,4 s, pic à 14,5 s = 83 %. Note visée : 8/10.",
+  "rationale": "« Top 1 en blitz ! » mis en ligne le 23/03/2018 : le mode Blitz est arrivé le 19/03/2018 (vérifié). Combat (pic à 889 s) puis écran « Victoire royale » à 948 s, figé. Couper avant 950 s (écran PS4). À vérifier au montage : 940-948 montre bien le kill final. Note prévue : 7/10. CORRIGÉ AU MONTAGE : la bannière « Victoire royale » est à 947-948 s et l'écran PS4 arrive à 949 s ; fin recalée à 948,3 s (avant : 949,6 s montrait le menu PS4). 940-947 s = construction et approche, le kill final est à ≈ 946 s. V2 (13/12) : image du jeu agrandie (60 %), début/milieu resserrés pour la rétention. V3 (13/12, planches 0,5 s) : les planches montrent les tirs dès 881 s, la caisse de l'ennemi à 889 s, le combat de construction de 941 à 946,5 s et la bannière à 947 s. Course du début supprimée, image figée réduite à 1 s, narration à la place du bandeau. 17,4 s, pic à 14,5 s = 83 %. Note visée : 8/10. V4 (14/12, test du scrolleur) : « Faster storm. Shorter games. » retiré : le hook dit déjà « no time to loot », et une explication façon wiki fait décrocher ; l'action parle. Punch-in à 2,0 s sur les dégâts (883 s) pour ne pas laisser 4 s sans relance.",
   "voice": "keep",
   "hide": [
     {
@@ -93,11 +98,6 @@
   ],
   "narration": [
     {
-      "text": "Faster storm. Shorter games.",
-      "start": 3.0,
-      "end": 5.0
-    },
-    {
       "text": "Final fight.",
       "start": 9.2,
       "end": 10.4
@@ -105,7 +105,8 @@
   ],
   "timeline": [
     "0.0 : tirs dès 881 s ; hook en haut (Blitz, mars 2018)",
-    "3.0 « Faster storm. Shorter games. » (le principe du Blitz, vérifié) ; 4.3 rafale (885,3 s, tremblement)",
+    "2.0 : dégâts sur l'ennemi (883 s, chiffres jaunes) : petit punch-in",
+    "4.3 rafale (885,3 s, tremblement)",
     "7.6 : l'ennemi tombe (caisse à 889 s) : punch-in ; 8.5 coupe sur le combat de construction (941 s)",
     "9.2 « Final fight. » ; 13.2 montée ; 14.5 bannière Victoire royale (flash + ding)",
     "ralenti puis figé 1 s, avant l'écran PS4 (949 s) ; question de fin"

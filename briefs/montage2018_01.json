@@ -53,10 +53,6 @@
   "badge": {
     "text": "Fortnite · Season 2-3 · 2018"
   },
-  "hook": {
-    "text": "Goodbye to the Fortnite we grew up with.",
-    "until": 2.5
-  },
   "zooms": [
     {
       "at": 13.6,
@@ -75,7 +71,7 @@
     "#nostalgia",
     "#shorts"
   ],
-  "rationale": "Format le plus courant des Shorts nostalgie qui marchent : montage rapide de plusieurs moments d'époque sur une musique sentimentale (ajoutée dans l'appli). 7 plans de 3 s tirés de 4 vidéos de janvier à mars 2018 : saut du bus, planeur, Retail Row, Tilted Towers, Salty Springs, minigun légendaire, Victoire royale figée. Image du jeu agrandie (game_crop 60 %). Chaque lieu nommé doit être VISIBLE (étiquette de la mini-carte) : à vérifier au montage, sinon changer l'étiquette ou le plan. Temps choisis d'après les planches aperçu (pas de 9 à 15 s) : recaler chaque plan sur l'image la plus parlante. Voix retirées. Note prévue : 8/10. CORRIGÉ AU MONTAGE (V2) : plan 1 = 8-11 s de Q-xb (0,5-3,5 s montrait la bannière de la partie précédente) ; plan 2 = 49-52 s de cAasi (45-48 s = carte) ; Retail Row 38,5-41,5 (rue ; 44-47 = intérieur d'une maison) ; Tilted Towers 223-226 ; Salty Springs 163,5-166,5. Noms de lieux vérifiés sur la mini-carte de la source, mais la mini-carte (x > 0,82) sort du cadre avec game_crop 0,2-0,8 : les lieux sont annoncés par les étiquettes texte. V3 (13/12, planches 0,5 s) : format « adieu, un lieu par phrase » (code 3 de docs/ETUDE.md, jwDKcsbkyiw, 3,4 M) : chaque plan est un adieu en texte mot à mot, puis « Hello, Victory Royale » sur la victoire. Plans recalés sur les planches (Retail Row coupé à 40,8 s avant la carte ouverte ; Tilted 224-227 s dans la rue). Son : House of Memories accéléré, vu dans l'étude. Durée 20.2 s. Note visée : 8,5/10.",
+  "rationale": "Format le plus courant des Shorts nostalgie qui marchent : montage rapide de plusieurs moments d'époque sur une musique sentimentale (ajoutée dans l'appli). 7 plans de 3 s tirés de 4 vidéos de janvier à mars 2018 : saut du bus, planeur, Retail Row, Tilted Towers, Salty Springs, minigun légendaire, Victoire royale figée. Image du jeu agrandie (game_crop 60 %). Chaque lieu nommé doit être VISIBLE (étiquette de la mini-carte) : à vérifier au montage, sinon changer l'étiquette ou le plan. Temps choisis d'après les planches aperçu (pas de 9 à 15 s) : recaler chaque plan sur l'image la plus parlante. Voix retirées. Note prévue : 8/10. CORRIGÉ AU MONTAGE (V2) : plan 1 = 8-11 s de Q-xb (0,5-3,5 s montrait la bannière de la partie précédente) ; plan 2 = 49-52 s de cAasi (45-48 s = carte) ; Retail Row 38,5-41,5 (rue ; 44-47 = intérieur d'une maison) ; Tilted Towers 223-226 ; Salty Springs 163,5-166,5. Noms de lieux vérifiés sur la mini-carte de la source, mais la mini-carte (x > 0,82) sort du cadre avec game_crop 0,2-0,8 : les lieux sont annoncés par les étiquettes texte. V3 (13/12, planches 0,5 s) : format « adieu, un lieu par phrase » (code 3 de docs/ETUDE.md, jwDKcsbkyiw, 3,4 M) : chaque plan est un adieu en texte mot à mot, puis « Hello, Victory Royale » sur la victoire. Plans recalés sur les planches (Retail Row coupé à 40,8 s avant la carte ouverte ; Tilted 224-227 s dans la rue). Son : House of Memories accéléré, vu dans l'étude. Durée 20.2 s. Note visée : 8,5/10. V4 (14/12, test du scrolleur) : hook « Goodbye to the Fortnite we grew up with. » retiré : il s'affichait en même temps que « Goodbye, sky full of players. » (deux adieux à lire à la fois). Le Short de référence ouvre directement sur le premier adieu.",
   "hide": [
     {
       "x": 0,
@@ -139,7 +135,7 @@
     }
   ],
   "timeline": [
-    "0.0 : chute libre, ciel plein de joueurs (Q-xb 8 s)",
+    "0.0 : chute libre, ciel plein de joueurs (Q-xb 8 s) ; pas de hook séparé : le premier adieu EST le hook (comme jwDKcsbkyiw, 3,4 M)",
     "2.5 : planeur sous le ciel violet (cAasi 49 s)",
     "5.0 : Retail Row, la rue (Q-xb 38,5 s ; carte ouverte à 41 s : coupé avant)",
     "7.3 : Tilted Towers, la rue (qB3g 224 s)",
@@ -149,5 +145,6 @@
   ],
   "music": {
     "mood": "nostalgie"
-  }
+  },
+  "description": "Saying goodbye to the Fortnite we played in early 2018."
 }

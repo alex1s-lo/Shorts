@@ -83,6 +83,21 @@ Repère : 1 effet fort toutes les 3-5 s au maximum, bruitages à volume bas (0.3
 - Pas de faux souvenirs : n'affirmer une date, un lieu, un événement que s'il est vrai et vérifié.
 - Garder les imperfections authentiques de l'époque (HUD, graphismes PS4) : c'est la preuve que c'est vrai.
 
+### Le test du scrolleur (à faire sur chaque Short, texte par texte)
+Se mettre à la place de quelqu'un qui scrolle depuis 40 minutes, pouce prêt à glisser, et non à la place de
+celui qui a fait la vidéo. Pour chaque texte à l'écran, à l'instant où il apparaît :
+- **Est-ce qu'il parle de ce qu'on voit à cet instant ?** Sinon c'est du texte hors sujet : on le retire.
+- **Un seul texte à lire à la fois.** Deux phrases en même temps = aucune n'est lue (`brief check` le signale).
+- **Le spectateur l'aurait-il pensé lui-même ?** « Goodbye, Tilted Towers » oui ; « Faster storm. Shorter
+  games. » non : c'est une fiche wiki. Parler depuis son souvenir à lui, pas depuis une notice.
+- **Aucune info en double** (badge, hook, narration et titre qui disent tous « 2019 »).
+- **Pas de mot passe-partout** (« Wait... », « No way », « Insane ») si rien de surprenant n'arrive à l'image.
+- **L'angle se montre, il ne se dit pas.** Une idée comme « le jeu était plus fun quand on pouvait faire
+  ami-ami avec un ennemi » ne s'écrit pas en morale à l'écran : on raconte l'histoire (rencontre, trêve,
+  chute) et c'est le spectateur qui conclut, dans les commentaires. Au plus une phrase sobre à la fin.
+- **Il a envie de voir quoi ?** Une promesse au début (tension, souvenir, question) et sa récompense
+  avant la fin. Si la réponse à « pourquoi rester ici ? » est « il attend » : couper.
+
 ## 8. Titre, description, hashtags (docs/TITRES.md)
 Titre ≤ 60 caractères, en anglais, avec « Fortnite » + année ou saison, différent du hook. Description :
 une phrase de contexte + lien vers la partie complète. 3-5 hashtags (`#fortnite #shorts #fortniteog` + 1-2

@@ -145,6 +145,33 @@ def speech_in_segments(b: dict) -> list[str]:
     return out
 
 
+# Mots passe-partout : du texte qui ne parle pas de l'image = ça se voit que c'est fabriqué.
+FILLER = re.compile(r"^(wait\W*|watch this\W*|you won'?t believe.*|insane\W*|crazy\W*|bro\W*|no way\W*|"
+                    r"what just happened\W*|let'?s go\W*|omg\W*)$", re.I)
+
+
+def viewer_warnings(b: dict) -> list[str]:
+    """Le test du scrolleur (docs/PLAYBOOK.md) : un seul texte à lire à la fois, pas de remplissage,
+    pas d'info répétée."""
+    w = []
+    shown = [t for t in b.get("texts", []) if t.get("style") not in ("caption", "question")]
+    narr = b.get("narration", [])
+    for n in narr:
+        for t in shown:
+            if t.get("start", 0) < n["end"] - 0.1 and n["start"] < t.get("end", 0) - 0.1:
+                w.append(f"« {n['text'][:25]} » s'affiche en même temps que « {t['text'][:25]} » : "
+                         "deux phrases à lire à la fois, le spectateur n'en lit aucune (en garder une)")
+        if FILLER.match(n.get("text", "").strip()):
+            w.append(f"« {n['text']} » : texte passe-partout ; écrire ce que l'image montre, ou rien")
+    badge = (b.get("badge") or {}).get("text", "") if isinstance(b.get("badge"), dict) else ""
+    for n in narr:
+        bits = {x for x in re.findall(r"\b(?:season \w+|20\d\d)\b", n.get("text", "").lower())}
+        rest = re.sub(r"\b(?:season \w+|20\d\d)\b|[^\w\s]", "", n.get("text", "").lower()).split()
+        if bits and all(x in badge.lower() for x in bits) and len(rest) <= 1:
+            w.append(f"« {n['text']} » répète le badge (« {badge} ») : inutile")
+    return w
+
+
 def check(b: dict, others: list[dict] | None = None) -> tuple[list[str], list[str]]:
     """(erreurs bloquantes, avertissements)."""
     err, warn = [], []
@@ -206,7 +233,8 @@ def check(b: dict, others: list[dict] | None = None) -> tuple[list[str], list[st
         elif len(n.get("text", "").split()) / (n["end"] - n["start"]) > 3.2:
             warn.append(f"narration trop rapide (> 3 mots/s) : « {n['text'][:30]} » ; les Shorts qui marchent "
                         "sont à 2-3 mots/s (docs/ETUDE.md)")
-    if b.get("beat") and not b.get("sound_in_app"):
+    warn += viewer_warnings(b)
+    if b.get("beat") and not b.get("sound_in_app") and not b.get("music"):
         warn.append("`beat` sans `sound_in_app` : sur quel son le montage est-il calé ?")
     # Relance du regard : un changement (coupe, zoom, texte, tremblement, flash, bruitage) au moins toutes les 4 s
     ev, t = [0.0, total], 0.0
@@ -223,9 +251,9 @@ def check(b: dict, others: list[dict] | None = None) -> tuple[list[str], list[st
     for a, c in gaps:
         warn.append(f"rien ne change entre {a:.1f} et {c:.1f} s ({c - a:.1f} s) : risque de swipe "
                     "(coupe, zoom, texte ou effet toutes les 2-4 s)")
-    if not hooks:
-        warn.append("pas de hook texte au début")
-    elif hooks[0]["start"] > 0.5:
+    if not hooks and not any(n.get("start", 9) <= 0.5 for n in b.get("narration", [])):
+        warn.append("pas de hook texte au début (ni narration dès 0,5 s)")
+    elif hooks and hooks[0]["start"] > 0.5:
         warn.append("le hook arrive après 0,5 s")
     for z in b.get("zooms", []):
         if z["at"] > total:

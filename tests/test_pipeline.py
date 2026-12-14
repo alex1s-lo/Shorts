@@ -481,3 +481,16 @@ class TestPlanifier(unittest.TestCase):
         import planifier
         with mock.patch.object(planifier, "_json", return_value={"score": 10}):
             self.assertEqual(planifier.note("x", {"x": 7}), 7)
+
+
+class TestViewer(unittest.TestCase):
+    def test_viewer_warnings(self):
+        b = {"texts": [{"text": "The robot all of Fortnite hated.", "start": 0, "end": 3, "style": "hook"}],
+             "narration": [{"text": "Season X, 2019.", "start": 1.6, "end": 3.0},
+                           {"text": "Wait...", "start": 5, "end": 6},
+                           {"text": "Added in August 2019.", "start": 7, "end": 8}],
+             "badge": {"text": "Fortnite · Season X · 2019"}}
+        w = brief.viewer_warnings(b)
+        self.assertEqual(sum("en même temps" in x for x in w), 1)
+        self.assertEqual(sum("passe-partout" in x for x in w), 1)
+        self.assertEqual(sum("répète le badge" in x for x in w), 1)

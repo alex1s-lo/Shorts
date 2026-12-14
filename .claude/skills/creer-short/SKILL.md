@@ -48,6 +48,12 @@ remplir `hook_type` et `ending` (question / boucle / sèche) : sans eux, on n'ap
   (bus, planeur, lieux disparus, armes, victoire) sur une musique sentimentale ajoutée dans l'appli.
   Ne pas hésiter à combiner plusieurs vidéos plutôt que d'étirer un seul clip moyen.
 
+## Le test du scrolleur (avant de valider, à chaque Short)
+Relire chaque texte à l'instant où il s'affiche, comme un accro du scroll et pas comme l'auteur : parle-t-il
+de l'image à cet instant ? un seul texte à lire à la fois ? aucune redite (badge, hook, titre) ? aucun mot
+passe-partout ? l'angle est-il montré par l'histoire plutôt qu'écrit en morale ? Règles : docs/PLAYBOOK.md
+section 7. `brief check` signale les chevauchements, les mots passe-partout et les redites du badge.
+
 ## Penser comme un monteur pro (à chaque Short)
 Avant d'écrire le JSON, écrire le **storyboard** (`timeline`) seconde par seconde et, pour chaque tranche,
 répondre : *pourquoi quelqu'un qui scrolle resterait-il ici ?* Si la réponse est « il attend », couper.

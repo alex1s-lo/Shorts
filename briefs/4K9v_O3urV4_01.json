@@ -50,7 +50,7 @@
     "#nostalgia",
     "#shorts"
   ],
-  "rationale": "Le B.R.U.T.E. (mech, Saison X) est l'objet le plus détesté de l'histoire du jeu : sujet connu de tous, et revenu dans l'actu avec Fortnite OG Saison X (sept. 2026). Moment choisi : tirs de missiles (pic sonore à 1243 s, planche m06), avec ta vraie voix « balance les missiles ». Ralenti + image figée sur la salve. Faits vérifiés : ajouté en août 2019, retiré au début du chapitre 2. Note prévue : 7/10 (sujet fort, mais action vue de loin). Son : `remove`, ton pote parle pendant les missiles ; les explosions font le moment. Pseudo : coin haut gauche flouté par défaut, vérifier le fil d'éliminations et l'écran de victoire. V2 (13/12) : image du jeu agrandie (60 %), début/milieu resserrés pour la rétention. V3 (13/12, planches 0,5 s) : départ sur une explosion à 1234,5 s (0,5 s dans le Short), salve de missiles à 1244,5 s au ralenti, impacts à 1246 et 1247 s ; on coupe avant la sortie du robot (1249 s). Les faits passent en narration mot à mot. 15,1 s. Note visée : 8/10.",
+  "rationale": "Le B.R.U.T.E. (mech, Saison X) est l'objet le plus détesté de l'histoire du jeu : sujet connu de tous, et revenu dans l'actu avec Fortnite OG Saison X (sept. 2026). Moment choisi : tirs de missiles (pic sonore à 1243 s, planche m06), avec ta vraie voix « balance les missiles ». Ralenti + image figée sur la salve. Faits vérifiés : ajouté en août 2019, retiré au début du chapitre 2. Note prévue : 7/10 (sujet fort, mais action vue de loin). Son : `remove`, ton pote parle pendant les missiles ; les explosions font le moment. Pseudo : coin haut gauche flouté par défaut, vérifier le fil d'éliminations et l'écran de victoire. V2 (13/12) : image du jeu agrandie (60 %), début/milieu resserrés pour la rétention. V3 (13/12, planches 0,5 s) : départ sur une explosion à 1234,5 s (0,5 s dans le Short), salve de missiles à 1244,5 s au ralenti, impacts à 1246 et 1247 s ; on coupe avant la sortie du robot (1249 s). Les faits passent en narration mot à mot. 15,1 s. Note visée : 8/10. V4 (14/12, test du scrolleur) : « Season X, 2019. » retiré (doublon du badge et lu en même temps que le hook).",
   "lang": "en",
   "voice": "remove",
   "hide": [
@@ -91,11 +91,6 @@
     }
   ],
   "narration": [
-    {
-      "text": "Season X, 2019.",
-      "start": 1.6,
-      "end": 3.0
-    },
     {
       "text": "Added in August 2019.",
       "start": 5.2,
