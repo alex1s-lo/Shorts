@@ -10,11 +10,21 @@ Le rendu prend la piste de l'ambiance **la moins utilisée** (`data/musique_usag
 avoir la même musique tous les jours. Volume : 0,55 sur un montage (la musique porte), 0,22 sur un clip
 (le son du jeu reste devant). On peut forcer `track`, `volume` ou `start` dans le brief.
 
-**La limite, à connaître :** une chanson à la mode (ex. House of Memories, Somewhere Only We Know) ne peut
-**jamais** être mise dans le fichier : réclamation Content ID, Short bloqué ou démonétisé. Ces sons-là ne
-s'ajoutent que **dans l'appli**, au moment de publier. C'est désormais **facultatif** : la vidéo est complète
-sans. Si un jour l'utilisateur veut le petit coup de pouce d'un son tendance, il baisse la musique intégrée
-dans l'appli et ajoute le son ; sinon, il publie tel quel (« son original » sur TikTok/Instagram, c'est bien).
+### Les sons tendance (souvent protégés) : on les note TOUS, et c'est toi qui choisis
+L'agent repère et mémorise **tous** les sons des Shorts qui marchent, protégés compris : `docs/SONS.md`
+(bibliothèque qui grandit à chaque veille : vues, semaines, part de Shorts nostalgie, tendance). Trois façons
+de s'en servir, au choix :
+1. **Rien à faire** (par défaut) : musique libre dans la vidéo, tu publies tel quel.
+2. **Bonus en 20 s** : `youtube.txt` / `tiktok.txt` donnent pour chaque Short le son du moment adapté à son
+   ambiance (choisi dans la bibliothèque). Dans l'appli : « Ajouter un son ». C'est ce qui relie le Short à la
+   page du son, donc le vrai coup de pouce des tendances.
+3. **Le son tendance directement dans la vidéo** : mets `"sons_perso_dans_fichier": true` dans
+   `data/reglages.json` et dépose les mp3 que tu as dans `D:\FortniteShorts\musique\perso\` (nom du fichier =
+   nom du son, ex. `house_of_memories.mp3`). Le rendu prend tout seul celui qui colle au son du moment.
+   Ce qu'il faut savoir, sans dramatiser : sur YouTube, une chanson connue est reconnue (Content ID) ; en
+   général la vidéo reste en ligne et l'argent éventuel va au label, parfois elle est bloquée dans certains pays ;
+   TikTok et Instagram peuvent couper le son ; et le Short n'est pas relié à la page du son (pas de coup de pouce
+   de la tendance). L'agent ne télécharge pas lui-même de chansons protégées.
 
 | Où | Quelle musique | Risque |
 |---|---|---|

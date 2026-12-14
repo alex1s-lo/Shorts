@@ -51,7 +51,10 @@ jamais le compte de l'utilisateur, aucun like/commentaire/abonnement.
   Ses paroles d'époque peuvent servir de texte à l'écran (traduites), jamais de son.
 - Vérifier chaque brief : `python -m shorts.brief check`. Tests : `python -m unittest discover tests`.
 - Ne jamais publier ni rien envoyer à une plateforme sans l'accord explicite de l'utilisateur.
-- Jamais de faux engagement (bots, achats, faux comptes). Pas de musique sous droits. Pas d'infos perso à l'écran.
+- Jamais de faux engagement (bots, achats, faux comptes). Pas d'infos perso à l'écran.
+- Musique : l'agent n'intègre que de la musique libre et ne télécharge pas de chansons protégées ; mais il note TOUS
+  les sons (docs/SONS.md) et propose le son tendance de chaque Short. Un son protégé dans le fichier = choix de
+  l'utilisateur (`data/reglages.json`, mp3 qu'il dépose), jamais imposé ni refusé par l'agent (docs/MUSIQUE.md).
 - `--cookies-from` (session du navigateur) uniquement avec l'accord de l'utilisateur.
 - N'affirmer un fait de jeu (lieu, date, événement) que s'il est visible dans les images ou vérifié.
 - Pas d'emojis dans les textes à l'écran (ffmpeg ne les affiche pas).

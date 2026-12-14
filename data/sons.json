@@ -1,0 +1,762 @@
+{
+ "generated": "2026-12-14",
+ "n": 26,
+ "sounds": [
+  {
+   "key": "godzilla eminem ft juice wrld",
+   "name": "Godzilla (Eminem ft. Juice WRLD)",
+   "moods": [
+    "epique"
+   ],
+   "use": "montage construction / kills OG, coupes sur les mots",
+   "examples": [
+    {
+     "url": "https://www.youtube.com/watch?v=1SiEInrlae0",
+     "views": 3600000
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=1SiEInrlae0",
+     "views": 3625359,
+     "title": "Godzilla 👹 (OG Fortnite)"
+    }
+   ],
+   "views": 3625359,
+   "weeks": [
+    "2026-12-14",
+    "2026-12-15"
+   ],
+   "sources": [
+    "manuel",
+    "veille"
+   ],
+   "n_shorts": 1,
+   "n_weeks": 2,
+   "nostalgia_share": 1.0,
+   "status": "protégé",
+   "this_week": true,
+   "trend": "monte",
+   "score": 176.4
+  },
+  {
+   "key": "house of memories panic at the disco",
+   "name": "House of Memories (Panic! At The Disco)",
+   "moods": [
+    "nostalgie"
+   ],
+   "use": "souvenir, adieu : le son nostalgie n°1 (version accélérée ou « Funk » slowed)",
+   "examples": [
+    {
+     "url": "https://www.youtube.com/watch?v=wBq4OG88vso",
+     "views": 8600000
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=lBKxkBFCcjk",
+     "views": 899533,
+     "title": "HOUSE OF MEMORIES FUNK"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=ADGTTWOgeV4",
+     "views": 337655,
+     "title": "HOUSE OF MEMORIES FUNK - Edit Slowed"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=g1pqXX1obCY",
+     "views": 390302,
+     "title": "HOUSE OF MEMORIES FUNK - Super Slowed"
+    }
+   ],
+   "views": 1627490,
+   "weeks": [
+    "2026-12-14",
+    "2026-12-15"
+   ],
+   "sources": [
+    "manuel",
+    "veille"
+   ],
+   "n_shorts": 3,
+   "n_weeks": 2,
+   "nostalgia_share": 1.0,
+   "status": "protégé",
+   "this_week": true,
+   "trend": "monte",
+   "score": 119.8
+  },
+  {
+   "key": "coffee shop bop sarah maddack",
+   "name": "Coffee Shop Bop - Sarah Maddack",
+   "moods": [
+    "fun",
+    "chill"
+   ],
+   "use": "",
+   "examples": [
+    {
+     "url": "https://www.youtube.com/watch?v=K71Tgkan9SM",
+     "views": 5846002,
+     "title": "I Hopped Into A Coffee Shop Official Video - Sarah Maddack"
+    }
+   ],
+   "views": 5846002,
+   "weeks": [
+    "2026-12-14",
+    "2026-12-15"
+   ],
+   "sources": [
+    "veille"
+   ],
+   "n_shorts": 1,
+   "n_weeks": 2,
+   "nostalgia_share": 0.0,
+   "status": "protégé",
+   "this_week": true,
+   "trend": "monte",
+   "score": 108.8
+  },
+  {
+   "key": "party girl staysolidrocky",
+   "name": "Party Girl (StaySolidRocky)",
+   "moods": [
+    "fun",
+    "nostalgie"
+   ],
+   "use": "associé à l'époque OG",
+   "examples": [
+    {
+     "url": "https://www.youtube.com/watch?v=ZSqivxbIeOg",
+     "views": 2573894,
+     "title": "Party Girl 💃 (OG Fortnite Montage)"
+    }
+   ],
+   "views": 2573894,
+   "weeks": [
+    "2026-12-14"
+   ],
+   "sources": [
+    "manuel",
+    "veille"
+   ],
+   "n_shorts": 1,
+   "n_weeks": 1,
+   "nostalgia_share": 1.0,
+   "status": "protégé",
+   "this_week": false,
+   "trend": "plus vu",
+   "score": 69.2
+  },
+  {
+   "key": "burning memory funk",
+   "name": "Burning Memory Funk",
+   "moods": [
+    "epique",
+    "nostalgie"
+   ],
+   "use": "montage OG rapide, coupes sur les temps (137 BPM)",
+   "examples": [
+    {
+     "url": "https://www.youtube.com/watch?v=5mOT4hAHNb0",
+     "views": 6100000
+    }
+   ],
+   "views": 6100000,
+   "weeks": [],
+   "sources": [
+    "manuel"
+   ],
+   "n_shorts": 1,
+   "n_weeks": 0,
+   "nostalgia_share": null,
+   "status": "protégé",
+   "this_week": false,
+   "trend": "-",
+   "score": 29.7
+  },
+  {
+   "key": "memories lil he77",
+   "name": "Memories (Lil He77)",
+   "moods": [
+    "nostalgie"
+   ],
+   "use": "",
+   "examples": [
+    {
+     "url": "https://www.youtube.com/watch?v=vuIKw1qViQQ",
+     "views": 106098,
+     "title": "Memories 💔 (Fortnite Montage)"
+    }
+   ],
+   "views": 106098,
+   "weeks": [
+    "2026-12-14",
+    "2026-12-15"
+   ],
+   "sources": [
+    "veille"
+   ],
+   "n_shorts": 1,
+   "n_weeks": 2,
+   "nostalgia_share": 1.0,
+   "status": "protégé",
+   "this_week": true,
+   "trend": "monte",
+   "score": 29.3
+  },
+  {
+   "key": "travis scott goosebumps ft kendrick lamar",
+   "name": "Travis Scott - goosebumps ft. Kendrick Lamar",
+   "moods": [
+    "?"
+   ],
+   "use": "",
+   "examples": [
+    {
+     "url": "https://www.youtube.com/watch?v=Qc-X2wkc58w",
+     "views": 511946,
+     "title": "Goosebumps 🕷️ (OG Fortnite Montage)"
+    }
+   ],
+   "views": 511946,
+   "weeks": [
+    "2026-12-14"
+   ],
+   "sources": [
+    "veille"
+   ],
+   "n_shorts": 1,
+   "n_weeks": 1,
+   "nostalgia_share": 1.0,
+   "status": "protégé",
+   "this_week": false,
+   "trend": "plus vu",
+   "score": 28.6
+  },
+  {
+   "key": "persona 4 who's there",
+   "name": "Persona 4 - Who's There?",
+   "moods": [
+    "?"
+   ],
+   "use": "",
+   "examples": [
+    {
+     "url": "https://www.youtube.com/watch?v=JPw7zB3mTUQ",
+     "views": 1499340,
+     "title": "AI interrupts Big Chungus meme"
+    }
+   ],
+   "views": 1499340,
+   "weeks": [
+    "2026-12-14"
+   ],
+   "sources": [
+    "veille"
+   ],
+   "n_shorts": 1,
+   "n_weeks": 1,
+   "nostalgia_share": 0.0,
+   "status": "protégé",
+   "this_week": false,
+   "trend": "plus vu",
+   "score": 24.5
+  },
+  {
+   "key": "kompa rarin",
+   "name": "Kompa (Rarin)",
+   "moods": [
+    "nostalgie",
+    "chill"
+   ],
+   "use": "montage OG « memory lane »",
+   "examples": [
+    {
+     "url": "https://www.youtube.com/watch?v=uIbKh9avmgo",
+     "views": 3300000
+    }
+   ],
+   "views": 3300000,
+   "weeks": [],
+   "sources": [
+    "manuel"
+   ],
+   "n_shorts": 1,
+   "n_weeks": 0,
+   "nostalgia_share": null,
+   "status": "protégé",
+   "this_week": false,
+   "trend": "-",
+   "score": 23.2
+  },
+  {
+   "key": "sunflower post malone, swae lee",
+   "name": "Sunflower - Post Malone, Swae Lee",
+   "moods": [
+    "?"
+   ],
+   "use": "",
+   "examples": [
+    {
+     "url": "https://www.youtube.com/watch?v=mlAmvaDhOCo",
+     "views": 590268,
+     "title": "ALL Spider-Mans in Fortnite 🕷️ (Across the Spider-Verse)"
+    }
+   ],
+   "views": 590268,
+   "weeks": [
+    "2026-12-15"
+   ],
+   "sources": [
+    "veille"
+   ],
+   "n_shorts": 1,
+   "n_weeks": 1,
+   "nostalgia_share": 0.0,
+   "status": "protégé",
+   "this_week": true,
+   "trend": "nouveau",
+   "score": 23.0
+  },
+  {
+   "key": "lumi athena icewhore bye bye",
+   "name": "Lumi Athena - ICEWHORE! (Bye Bye)",
+   "moods": [
+    "?"
+   ],
+   "use": "",
+   "examples": [
+    {
+     "url": "https://www.youtube.com/watch?v=HyyLFCzjasQ",
+     "views": 1279569,
+     "title": "Mewing Moment"
+    }
+   ],
+   "views": 1279569,
+   "weeks": [
+    "2026-12-14"
+   ],
+   "sources": [
+    "veille"
+   ],
+   "n_shorts": 1,
+   "n_weeks": 1,
+   "nostalgia_share": 0.0,
+   "status": "protégé",
+   "this_week": false,
+   "trend": "plus vu",
+   "score": 22.6
+  },
+  {
+   "key": "never back down nick eh 30",
+   "name": "Never Back Down (Nick Eh 30)",
+   "moods": [
+    "epique"
+   ],
+   "use": "culture Fortnite, montage",
+   "examples": [
+    {
+     "url": "https://www.youtube.com/watch?v=txwr_JL63fE",
+     "views": 3000000
+    }
+   ],
+   "views": 3000000,
+   "weeks": [],
+   "sources": [
+    "manuel"
+   ],
+   "n_shorts": 1,
+   "n_weeks": 0,
+   "nostalgia_share": null,
+   "status": "protégé",
+   "this_week": false,
+   "trend": "-",
+   "score": 22.3
+  },
+  {
+   "key": "medasin magic",
+   "name": "Medasin - Magic (slowed)",
+   "moods": [
+    "nostalgie"
+   ],
+   "use": "",
+   "examples": [
+    {
+     "url": "https://www.youtube.com/watch?v=c0SjNc9Np3A",
+     "views": 1195397,
+     "title": "AI interrupts Walmart Yodeling Kid meme"
+    }
+   ],
+   "views": 1195397,
+   "weeks": [
+    "2026-12-14"
+   ],
+   "sources": [
+    "veille"
+   ],
+   "n_shorts": 1,
+   "n_weeks": 1,
+   "nostalgia_share": 0.0,
+   "status": "protégé",
+   "this_week": false,
+   "trend": "plus vu",
+   "score": 21.9
+  },
+  {
+   "key": "pikotaro ppap pen pineapple apple pen",
+   "name": "PIKOTARO - PPAP (Pen Pineapple Apple Pen)",
+   "moods": [
+    "fun"
+   ],
+   "use": "",
+   "examples": [
+    {
+     "url": "https://www.youtube.com/watch?v=40jIDRUChFc",
+     "views": 465144,
+     "title": "Fortnite PPAP Lego Emote 💀"
+    }
+   ],
+   "views": 465144,
+   "weeks": [
+    "2026-12-15"
+   ],
+   "sources": [
+    "veille"
+   ],
+   "n_shorts": 1,
+   "n_weeks": 1,
+   "nostalgia_share": 0.0,
+   "status": "protégé",
+   "this_week": true,
+   "trend": "nouveau",
+   "score": 20.5
+  },
+  {
+   "key": "memory of piano 加藤達也, 加藤達也, 加藤達也",
+   "name": "Memory of Piano - 加藤達也, 加藤達也, 加藤達也",
+   "moods": [
+    "nostalgie"
+   ],
+   "use": "",
+   "examples": [
+    {
+     "url": "https://www.youtube.com/watch?v=jEZf1dLoJ7M",
+     "views": 429262,
+     "title": "Memory of Piano"
+    }
+   ],
+   "views": 429262,
+   "weeks": [
+    "2026-12-15"
+   ],
+   "sources": [
+    "veille"
+   ],
+   "n_shorts": 1,
+   "n_weeks": 1,
+   "nostalgia_share": 0.0,
+   "status": "protégé",
+   "this_week": true,
+   "trend": "nouveau",
+   "score": 19.7
+  },
+  {
+   "key": "aglow intro and looped",
+   "name": "Aglow intro slowed and looped",
+   "moods": [
+    "nostalgie",
+    "chill"
+   ],
+   "use": "",
+   "examples": [
+    {
+     "url": "https://www.youtube.com/watch?v=-NHohZUB1ts",
+     "views": 124712,
+     "title": "How To Do INFINITE Quad Edits In Fortnite!"
+    }
+   ],
+   "views": 124712,
+   "weeks": [
+    "2026-12-14",
+    "2026-12-15"
+   ],
+   "sources": [
+    "veille"
+   ],
+   "n_shorts": 1,
+   "n_weeks": 2,
+   "nostalgia_share": 0.0,
+   "status": "protégé",
+   "this_week": true,
+   "trend": "monte",
+   "score": 15.9
+  },
+  {
+   "key": "see you again wiz khalifa ft charlie puth",
+   "name": "See You Again (Wiz Khalifa ft. Charlie Puth)",
+   "moods": [
+    "nostalgie"
+   ],
+   "use": "adieu « Old Fortnite » (vu à 763 k, x157 sa chaîne, veille du 15/12)",
+   "examples": [
+    {
+     "url": "https://www.youtube.com/watch?v=wgXzPhvs1F0",
+     "views": 762890
+    }
+   ],
+   "views": 762890,
+   "weeks": [],
+   "sources": [
+    "manuel"
+   ],
+   "n_shorts": 1,
+   "n_weeks": 0,
+   "nostalgia_share": null,
+   "status": "protégé",
+   "this_week": false,
+   "trend": "-",
+   "score": 13.7
+  },
+  {
+   "key": "payphone maroon 5 ft wiz khalifa",
+   "name": "Payphone - Maroon 5 ft. Wiz Khalifa",
+   "moods": [
+    "?"
+   ],
+   "use": "",
+   "examples": [
+    {
+     "url": "https://www.youtube.com/watch?v=naSuFJ2Gw-Q",
+     "views": 334541,
+     "title": "Payphone 📞 (Fortnite Montage) | BL Halo"
+    }
+   ],
+   "views": 334541,
+   "weeks": [
+    "2026-12-14"
+   ],
+   "sources": [
+    "veille"
+   ],
+   "n_shorts": 1,
+   "n_weeks": 1,
+   "nostalgia_share": 0.0,
+   "status": "protégé",
+   "this_week": false,
+   "trend": "plus vu",
+   "score": 11.6
+  },
+  {
+   "key": "get you the moon kina",
+   "name": "Get You The Moon (Kina)",
+   "moods": [
+    "nostalgie",
+    "chill"
+   ],
+   "use": "« Goodbye Old Fortnite » (428 k, veille du 15/12)",
+   "examples": [
+    {
+     "url": "https://www.youtube.com/watch?v=HSuTudcnuK4",
+     "views": 427853
+    }
+   ],
+   "views": 427853,
+   "weeks": [],
+   "sources": [
+    "manuel"
+   ],
+   "n_shorts": 1,
+   "n_weeks": 0,
+   "nostalgia_share": null,
+   "status": "protégé",
+   "this_week": false,
+   "trend": "-",
+   "score": 11.5
+  },
+  {
+   "key": "strain by ashess",
+   "name": "Strain by Ashess -  (sped up)",
+   "moods": [
+    "?"
+   ],
+   "use": "",
+   "examples": [
+    {
+     "url": "https://www.youtube.com/watch?v=sThGMBdO7J8",
+     "views": 32327,
+     "title": "How To Edit With Your Pump Shotgun Out In Fortnite"
+    }
+   ],
+   "views": 32327,
+   "weeks": [
+    "2026-12-14",
+    "2026-12-15"
+   ],
+   "sources": [
+    "veille"
+   ],
+   "n_shorts": 1,
+   "n_weeks": 2,
+   "nostalgia_share": 0.0,
+   "status": "protégé",
+   "this_week": true,
+   "trend": "monte",
+   "score": 8.1
+  },
+  {
+   "key": "set it off, ash",
+   "name": "\"SET IT OFF, ASH!\"",
+   "moods": [
+    "tension"
+   ],
+   "use": "",
+   "examples": [
+    {
+     "url": "https://www.youtube.com/watch?v=rHdw8F_619c",
+     "views": 48386,
+     "title": "In Memory of Luis De La Rosa - A Tribute by His Friends"
+    }
+   ],
+   "views": 48386,
+   "weeks": [
+    "2026-12-15"
+   ],
+   "sources": [
+    "veille"
+   ],
+   "n_shorts": 1,
+   "n_weeks": 1,
+   "nostalgia_share": 0.0,
+   "status": "protégé",
+   "this_week": true,
+   "trend": "nouveau",
+   "score": 6.6
+  },
+  {
+   "key": "somewhere only we know keane",
+   "name": "Somewhere Only We Know (Keane)",
+   "moods": [
+    "nostalgie"
+   ],
+   "use": "mélancolie, « c'était mieux avant »",
+   "examples": [],
+   "views": 0,
+   "weeks": [],
+   "sources": [
+    "manuel"
+   ],
+   "n_shorts": 0,
+   "n_weeks": 0,
+   "nostalgia_share": null,
+   "status": "protégé",
+   "this_week": false,
+   "trend": "-",
+   "score": 5.0
+  },
+  {
+   "key": "come and go juice wrld",
+   "name": "Come and Go (Juice WRLD)",
+   "moods": [
+    "nostalgie",
+    "epique"
+   ],
+   "use": "montage Chapitre 1",
+   "examples": [],
+   "views": 0,
+   "weeks": [],
+   "sources": [
+    "manuel"
+   ],
+   "n_shorts": 0,
+   "n_weeks": 0,
+   "nostalgia_share": null,
+   "status": "protégé",
+   "this_week": false,
+   "trend": "-",
+   "score": 5.0
+  },
+  {
+   "key": "habits stay high tove lo",
+   "name": "Habits (Stay High) (Tove Lo)",
+   "moods": [
+    "nostalgie"
+   ],
+   "use": "montage nostalgique",
+   "examples": [],
+   "views": 0,
+   "weeks": [],
+   "sources": [
+    "manuel"
+   ],
+   "n_shorts": 0,
+   "n_weeks": 0,
+   "nostalgia_share": null,
+   "status": "protégé",
+   "this_week": false,
+   "trend": "-",
+   "score": 5.0
+  },
+  {
+   "key": "last friday night katy perry",
+   "name": "Last Friday Night (Katy Perry)",
+   "moods": [
+    "fun",
+    "nostalgie"
+   ],
+   "use": "nostalgie fun",
+   "examples": [],
+   "views": 0,
+   "weeks": [],
+   "sources": [
+    "manuel"
+   ],
+   "n_shorts": 0,
+   "n_weeks": 0,
+   "nostalgia_share": null,
+   "status": "protégé",
+   "this_week": false,
+   "trend": "-",
+   "score": 5.0
+  },
+  {
+   "key": "fortnite infinite disstrack henn0",
+   "name": "Fortnite Infinite disstrack - Henn0",
+   "moods": [
+    "?"
+   ],
+   "use": "",
+   "examples": [
+    {
+     "url": "https://www.youtube.com/watch?v=XsJ0_JdINq0",
+     "views": 19163,
+     "title": "Fortnite Infinite disstrack"
+    }
+   ],
+   "views": 19163,
+   "weeks": [
+    "2026-12-15"
+   ],
+   "sources": [
+    "veille"
+   ],
+   "n_shorts": 1,
+   "n_weeks": 1,
+   "nostalgia_share": 0.0,
+   "status": "protégé",
+   "this_week": true,
+   "trend": "nouveau",
+   "score": 4.2
+  }
+ ],
+ "unresolved": [
+  "https://m.youtube.com/watch?v=RgKAFK5djSk",
+  "https://www.youtube.com/watch?v=Bk0mxMSooIY&pp=ygUPZ290IHRoYXQgZmVlbGlu",
+  "https://www.youtube.com/watch?v=FyxeVAJor8A&list=RDFyxeVAJor8A&start_radio=1",
+  "https://www.youtube.com/watch?v=HvYoohC9kVs&list=RDHvYoohC9kVs&start_radio=1",
+  "https://www.youtube.com/watch?v=gNi_6U5Pm_o",
+  "https://www.youtube.com/watch?v=iwlcaH9w-6g",
+  "https://youtu.be/WTsmIbNku5g",
+  "https://youtu.be/a3cibQFSBpg",
+  "https://youtu.be/wL8DVHuWI7Y",
+  "https://youtu.be/wL8DVHuWI7Y?si=IxfzsvBagdtUfttt",
+  "https://youtu.be/wL8DVHuWI7Y?si=arHnBwNUNoCf74cm",
+  "https://youtu.be/xw3XoVOm9TQ"
+ ]
+}

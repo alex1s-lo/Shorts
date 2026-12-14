@@ -536,3 +536,38 @@ class TestNiche(unittest.TestCase):
         hot = [d["id"] for d in scroll.pick(items, days=21, k=3)]
         self.assertIn("c", hot)
         self.assertIn("d", hot)
+
+
+class TestSons(unittest.TestCase):
+    def test_library_and_recommend(self):
+        from shorts import sons
+        reps = [{"date": "2026-12-07", "items": [{"id": "a", "url": "u/a", "title": "Old Fortnite", "views": 1000,
+                                                  "sound": "HOUSE OF MEMORIES FUNK - Slowed"}]},
+                {"date": "2026-12-14", "items": [{"id": "b", "url": "u/b", "title": "OG memories", "views": 5000,
+                                                  "sound": "House of Memories Funk - Edit"},
+                                                 {"id": "c", "url": "u/c", "title": "x", "views": 10,
+                                                  "sound": "https://youtu.be/zzz"}]}]
+        manual = [{"name": "House of Memories (Panic! At The Disco)", "moods": ["nostalgie"],
+                   "aliases": ["house of memories funk"]}]
+        lib = sons.build(reps, [], manual, {}, [])
+        hom = lib["sounds"][0]
+        self.assertEqual(hom["name"], "House of Memories (Panic! At The Disco)")
+        self.assertEqual(hom["n_shorts"], 2)
+        self.assertEqual(hom["trend"], "monte")
+        self.assertEqual(hom["status"], "protégé")
+        self.assertEqual(lib["unresolved"], ["https://youtu.be/zzz"])
+        self.assertEqual(sons.recommend("nostalgie", lib)["name"], hom["name"])
+
+    def test_personal_sound(self):
+        from shorts import musique
+        d = TMP / "musique_perso"
+        (d / "perso").mkdir(parents=True, exist_ok=True)
+        (d / "perso" / "house_of_memories.mp3").write_bytes(b"x")
+        st = TMP / "reglages.json"
+        b = {"music": {"mood": "nostalgie"}, "segments": [{"start": 0, "end": 5}]}
+        with mock.patch.object(musique, "SETTINGS", st):
+            st.write_text('{"sons_perso_dans_fichier": false}')
+            self.assertIsNone(musique.personal(b, d))
+            st.write_text('{"sons_perso_dans_fichier": true}')
+            with mock.patch("shorts.sons._json", return_value={"sounds": [{"key": "house of memories", "moods": ["nostalgie"]}]}):
+                self.assertEqual(musique.personal(b, d)["file"], "perso/house_of_memories.mp3")

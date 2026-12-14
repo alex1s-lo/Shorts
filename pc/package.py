@@ -41,13 +41,27 @@ def full_games(b: dict) -> str:
     return f"Full game: {links[0]}" if len(links) == 1 else "Full games:\n" + "\n".join(links)
 
 
+def trend_sound(b: dict) -> str | None:
+    """Le son tendance (souvent protégé) à ajouter dans l'appli : celui du brief, sinon le meilleur du moment
+    pour l'ambiance du Short dans la bibliothèque des sons (shorts/sons.py)."""
+    if b.get("sound_in_app"):
+        return b["sound_in_app"]
+    from shorts import sons
+    s = sons.recommend((b.get("music") or {}).get("mood"))
+    return f"{s['name']} (vu sur {s['n_shorts']} Short(s), {s['trend']})" if s else None
+
+
 def sound_note(b: dict) -> str:
+    t = trend_sound(b)
     if b.get("music"):
-        return "\n---\nSON : rien à ajouter, la musique est déjà dans la vidéo (libre de droits, crédit ci-dessus).\n"
-    s = b.get("sound_in_app")
-    if not s:
+        note = "\n---\nSON : la musique est déjà dans la vidéo (libre de droits, crédit ci-dessus). Tu peux publier tel quel.\n"
+        if t:
+            note += (f"BONUS FACULTATIF (20 s) : le son du moment, {t}. Dans l'appli : « Ajouter un son », "
+                     "le chercher, volume du son ajouté ~50 %, musique d'origine ~20 %. Ça relie le Short à la page du son.\n")
+        return note
+    if not t:
         return ""
-    return (f"\n---\nSON À AJOUTER DANS L'APPLI (pas dans le fichier) : {s}\n"
+    return (f"\n---\nSON À AJOUTER DANS L'APPLI (pas dans le fichier) : {t}\n"
             "Volume du son ajouté : 10-20 %, garder le son du jeu audible. Short de moins de 60 s.\n")
 
 

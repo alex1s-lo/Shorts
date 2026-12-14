@@ -35,6 +35,43 @@ def choose(mood: str, used: dict[str, int] | None = None, available: set[str] | 
     return min(cands, key=lambda t: (used.get(t["file"], 0), zlib.crc32(f"{seed}|{t['file']}".encode()) % 997))
 
 
+SETTINGS = Path(__file__).resolve().parent.parent / "data" / "reglages.json"
+
+
+def personal(b: dict, music_dir: Path) -> dict | None:
+    """Choix de l'utilisateur (data/reglages.json : "sons_perso_dans_fichier": true) : mettre dans le fichier un
+    son qu'IL a déposé dans <musique>/perso/ (un son tendance, même protégé : à ses risques, voir docs/MUSIQUE.md).
+    On prend le son déposé qui correspond le mieux au son du moment pour l'ambiance du Short."""
+    import json
+    try:
+        on = json.loads(SETTINGS.read_text("utf-8")).get("sons_perso_dans_fichier") if SETTINGS.exists() else False
+    except ValueError:
+        on = False
+    folder = music_dir / "perso"
+    files = sorted(folder.glob("*.mp3")) if on and folder.exists() else []
+    if not files:
+        return None
+    from shorts import sons
+    from shorts.memoire import sound_key
+    mu = b.get("music") or {}
+    wanted = mu.get("perso")
+    lib = sons._json(sons.OUT_JSON, {}).get("sounds", [])
+    ranked = [s["key"] for s in lib if mu.get("mood", "nostalgie") in s.get("moods", [])] + [s["key"] for s in lib]
+
+    def rank(f: Path) -> int:
+        if wanted and f.name == wanted:
+            return -1
+        k = sound_key(f.stem.replace("_", " ")) or ""
+        return next((i for i, key in enumerate(ranked) if key and (key in k or k in key)), 10_000)
+
+    f = min(files, key=rank)
+    if wanted is None and rank(f) >= 10_000:
+        return None  # aucun son déposé ne correspond à l'ambiance : musique libre
+    fmt = "montage" if len({s.get("id") for s in b.get("segments", [])}) > 1 else "clip"
+    return {"file": f"perso/{f.name}", "volume": mu.get("volume", DEFAULT_VOLUME[fmt]), "start": mu.get("start", 0),
+            "credit": "", "title": f.stem, "perso": True}
+
+
 def resolve(b: dict, music_dir: Path, used: dict[str, int] | None = None) -> dict | None:
     """Le champ `music` du brief -> {file, volume, start, credit} prêt pour le rendu, ou None."""
     mu = b.get("music") or {}
@@ -44,6 +81,9 @@ def resolve(b: dict, music_dir: Path, used: dict[str, int] | None = None) -> dic
     if mu.get("file"):
         t = next((x for x in tracks if x["file"] == mu["file"]), {})
         return {"start": 0, **mu, "credit": mu.get("credit") or t.get("credit", "")}
+    perso = personal(b, music_dir)
+    if perso:
+        return perso
     available = {p.name for p in music_dir.glob("*.mp3")} if music_dir.exists() else set()
     t = next((x for x in tracks if x["file"] == mu.get("track")), None) if mu.get("track") else \
         choose(mu.get("mood", "nostalgie"), used, available, tracks, seed=b.get("short", b.get("id", "")))

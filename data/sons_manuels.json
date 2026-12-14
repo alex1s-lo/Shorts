@@ -1,0 +1,17 @@
+{
+ "_note": "Sons repérés à la main (étude des 48 Shorts, docs/ETUDE.md et docs/MUSIQUE.md). shorts/sons.py les fusionne avec ce que la veille voit chaque semaine. Ambiances : nostalgie, epique, fun, tension, chill.",
+ "sons": [
+  {"name": "House of Memories (Panic! At The Disco)", "moods": ["nostalgie"], "use": "souvenir, adieu : le son nostalgie n°1 (version accélérée ou « Funk » slowed)", "examples": [{"url": "https://www.youtube.com/watch?v=wBq4OG88vso", "views": 8600000}], "aliases": ["house of memories", "house of memories funk plxyx ryan farzanehkari", "house of memories funk plxyx  ryan farzanehkari"]},
+  {"name": "Burning Memory Funk", "moods": ["epique", "nostalgie"], "use": "montage OG rapide, coupes sur les temps (137 BPM)", "examples": [{"url": "https://www.youtube.com/watch?v=5mOT4hAHNb0", "views": 6100000}], "aliases": ["burning memory funk"]},
+  {"name": "Kompa (Rarin)", "moods": ["nostalgie", "chill"], "use": "montage OG « memory lane »", "examples": [{"url": "https://www.youtube.com/watch?v=uIbKh9avmgo", "views": 3300000}], "aliases": ["rarin kompa", "kompa"]},
+  {"name": "Godzilla (Eminem ft. Juice WRLD)", "moods": ["epique"], "use": "montage construction / kills OG, coupes sur les mots", "examples": [{"url": "https://www.youtube.com/watch?v=1SiEInrlae0", "views": 3600000}], "aliases": ["eminem godzilla ft juice wrld", "godzilla"]},
+  {"name": "Never Back Down (Nick Eh 30)", "moods": ["epique"], "use": "culture Fortnite, montage", "examples": [{"url": "https://www.youtube.com/watch?v=txwr_JL63fE", "views": 3000000}], "aliases": ["never back down"]},
+  {"name": "Somewhere Only We Know (Keane)", "moods": ["nostalgie"], "use": "mélancolie, « c'était mieux avant »", "examples": [], "aliases": ["somewhere only we know"]},
+  {"name": "Come and Go (Juice WRLD)", "moods": ["nostalgie", "epique"], "use": "montage Chapitre 1", "examples": [], "aliases": ["come and go"]},
+  {"name": "Habits (Stay High) (Tove Lo)", "moods": ["nostalgie"], "use": "montage nostalgique", "examples": [], "aliases": ["habits stay high", "habits"]},
+  {"name": "Party Girl (StaySolidRocky)", "moods": ["fun", "nostalgie"], "use": "associé à l'époque OG", "examples": [], "aliases": ["staysolidrocky party girl official music video", "party girl"]},
+  {"name": "See You Again (Wiz Khalifa ft. Charlie Puth)", "moods": ["nostalgie"], "use": "adieu « Old Fortnite » (vu à 763 k, x157 sa chaîne, veille du 15/12)", "examples": [{"url": "https://www.youtube.com/watch?v=wgXzPhvs1F0", "views": 762890}], "aliases": ["see you again"]},
+  {"name": "Get You The Moon (Kina)", "moods": ["nostalgie", "chill"], "use": "« Goodbye Old Fortnite » (428 k, veille du 15/12)", "examples": [{"url": "https://www.youtube.com/watch?v=HSuTudcnuK4", "views": 427853}], "aliases": ["get you the moon"]},
+  {"name": "Last Friday Night (Katy Perry)", "moods": ["fun", "nostalgie"], "use": "nostalgie fun", "examples": [], "aliases": ["last friday night"]}
+ ]
+}
