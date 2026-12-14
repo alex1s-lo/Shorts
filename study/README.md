@@ -24,6 +24,7 @@ Généré par `pc/study.py`. Les leçons sont dans docs/ETUDE.md.
 | 5,824,312 | 1929 | 40.4 s | 8.2 | 150.3 | 0.42 | 0.13 | [Fortnite Presents: High Stakes](https://www.youtube.com/shorts/ojd9Fsr9owE) `ojd9Fsr9owE` | Fortnite |
 | 4,322,745 | 57637 | 47.4 s | 4.0 | 86.1 | 0.32 | 0.79 | [Fortnitemares 2026 / Cinematic Trailer](https://www.youtube.com/shorts/5lddZVFmxaw) `5lddZVFmxaw` | Fortnite |
 | 4,200,663 | 2006 | 21.9 s | 0.0 | - | - | 0.28 | [the best fortnite clip you will ever see..](https://www.youtube.com/shorts/J-Yjyr6OM4Y) `J-Yjyr6OM4Y` | Scrubz |
+| 4,090,103 | 340842 | 102.1 s | 15.4 | 95.2 | 0.29 | 0.46 | [THE ONE PIECE / Official Trailer / Netflix](https://www.youtube.com/watch?v=Dh8wBxUv3Is) `Dh8wBxUv3Is` | Netflix |
 | 3,919,671 | 15679 | 89.0 s | 3.8 | 118.1 | 0.26 | 0.46 | [Fortnite - Throw That Mf (Official Fortnite Music VIdeo) BTTMFRN TREND](https://www.youtube.com/shorts/l505F9M-2rk) `l505F9M-2rk` | Placcy |
 | 3,864,501 | 1319 | 18.8 s | 1.1 | - | - | 0.74 | [We like fortnite meme](https://www.youtube.com/shorts/5bfE9vjK29M) `5bfE9vjK29M` | drgyors |
 | 3,625,291 | 3275 | 62.9 s | 2.9 | - | - | 0.85 | [Godzilla 👹 (OG Fortnite)](https://www.youtube.com/shorts/1SiEInrlae0) `1SiEInrlae0` | Dodoeu |
@@ -37,21 +38,54 @@ Généré par `pc/study.py`. Les leçons sont dans docs/ETUDE.md.
 | 2,847,070 | 1825 | 99.3 s | 0.5 | 123.5 | 0.6 | 0.95 | [Is This Real?](https://www.youtube.com/shorts/v5E6d3prLNk) `v5E6d3prLNk` | Kobes Shorts |
 | 2,700,657 | 1850 | 90.3 s | 3.2 | - | - | 0.23 | [So I Tried Fortnite](https://www.youtube.com/shorts/JNqv8jPNkVc) `JNqv8jPNkVc` | CarbotAnimations |
 | 2,564,467 | 939 | 35.7 s | 0.6 | 195.5 | 0.5 | 0.2 | [WAVY PEOPLE - FORTNITE BLOCK PARTY SHORT](https://www.youtube.com/shorts/lXtV6o49ac8) `lXtV6o49ac8` | Fortnite |
+| 2,500,207 | 208351 | 90.5 s | 17.2 | 95.3 | 0.29 | 0.52 | [THE ONE PIECE - Main Trailer](https://www.youtube.com/watch?v=dywWkusTgcU) `dywWkusTgcU` | ONE PIECE Official - ENG |
 | 2,404,948 | 6167 | 139.2 s | 1.3 | - | - | 0.53 | [Multiplidiocy - Fortnite / The Simpsons](https://www.youtube.com/shorts/cLwSbv-_EWQ) `cLwSbv-_EWQ` | Fortnite |
 | 2,324,452 | 1471 | 99.9 s | 0.4 | 135.9 | 0.25 | 0.97 | [Kamehameha Mythic Is OP In Fortnite x Dragon Ball](https://www.youtube.com/shorts/M52gsFMrv84) `M52gsFMrv84` | Kobes Shorts |
 | 2,247,248 | 2486 | 50.3 s | 9.7 | - | - | 0.68 | [Fortnite Reload Launch Trailer - New Mode](https://www.youtube.com/shorts/hkze-xcMN6A) `hkze-xcMN6A` | Fortnite |
 | 2,002,154 | 1006 | 65.1 s | 0.3 | - | - | 0.41 | [Standing Still With A Sniper For Over A Minute In Fortnite](https://www.youtube.com/shorts/xfp-x_TUsMI) `xfp-x_TUsMI` | Kobes Shorts |
 | 1,965,361 | 763 | 15.3 s | 2.6 | - | - | 0.0 | [Fortnite Shorts - Triggerfish](https://www.youtube.com/shorts/6Gz5sfmz4Zk) `6Gz5sfmz4Zk` | Fortnite |
 | 1,757,221 | 1377 | 90.4 s | 0.9 | - | - | 0.85 | [I Did Take The L To The Last Player In Fortnite](https://www.youtube.com/shorts/nFXeIH-zZF4) `nFXeIH-zZF4` | Kobes Shorts |
+| 1,704,123 | 426031 | 46.6 s | 1.1 | - | - | 0.96 | [Testing which fortnite skin is worthy of lifting Thor's Hammer](https://www.youtube.com/watch?v=LlIEOQUQ_c4) `LlIEOQUQ_c4` | Nick Eh 30 Shorts |
+| 1,599,727 | 79986 | 41.7 s | 0.0 | 136.2 | - | 0.15 | [2011 jupiter incident o algo key origin](https://www.youtube.com/watch?v=aAxaTLO39vg) `aAxaTLO39vg` | BURGER MASTER666 |
 | 1,590,049 | 856 | 38.8 s | 0.5 | 83.4 | 0.5 | 0.78 | [This Is Totally One Of My Best Shots](https://www.youtube.com/shorts/-8UYXMq_hRE) `-8UYXMq_hRE` | Kobes Shorts |
+| 1,471,059 | 210151 | 36.1 s | 1.4 | - | - | 0.68 | [Do not try this in Fortnite...](https://www.youtube.com/watch?v=ehXvB-OBz7E) `ehXvB-OBz7E` | Nick Eh 30 Shorts |
+| 1,387,699 | 277540 | 93.1 s | 1.8 | - | - | 0.68 | [Testing which fortnite skin has the best infinite win ending](https://www.youtube.com/watch?v=xWWlTWaq-ZM) `xWWlTWaq-ZM` | Nick Eh 30 Shorts |
+| 779,116 | 70829 | 52.6 s | 2.1 | 153.0 | 0.45 | 0.99 | [FREE *PIRATE SHOP TOKEN* for EVERYONE!](https://www.youtube.com/watch?v=2MUF-_M1FdQ) `2MUF-_M1FdQ` | FriendlyMachine |
+| 696,268 | 49733 | 43.2 s | 1.6 | - | - | 0.4 | [Fortnite Chapter 8 “INFINITE” / Official Teaser Trailer](https://www.youtube.com/watch?v=ZXy1IFl7LgU) `ZXy1IFl7LgU` | FortniteBRFeed |
+| 662,170 | 55181 | 43.0 s | 0.5 | 123.2 | 0.5 | 0.25 | [Fortnite Out Of Time Event / Official Cinematic](https://www.youtube.com/watch?v=3ELJMxEnvII) `3ELJMxEnvII` | FortniteBRFeed |
+| 588,453 | 73557 | 122.0 s | 3.5 | 89.4 | 0.19 | 0.35 | [Fortnite: Out of Time if it was Well Written. (TADC Edit)](https://www.youtube.com/watch?v=YI4zi1tb8XM) `YI4zi1tb8XM` | Poké681 |
+| 551,001 | 39357 | 33.7 s | 1.8 | - | - | 0.98 | [FORTNITE 2 - REVEAL](https://www.youtube.com/watch?v=uYNg0rGjAvE) `uYNg0rGjAvE` | FriendlyMachine |
+| 377,741 | 41971 | 167.7 s | 0.8 | - | - | 0.38 | [Fortnite Hope Death Scene / Official Cinematic](https://www.youtube.com/watch?v=pD9b4xIQqEQ) `pD9b4xIQqEQ` | FortniteBRFeed |
+| 356,891 | 39655 | 111.5 s | 3.1 | - | - | 0.4 | [Fortnite Infinite Season 1 / Official Cinematic Trailer](https://www.youtube.com/watch?v=19ab5UCYjP0) `19ab5UCYjP0` | FortniteBRFeed |
+| 349,307 | 26870 | 66.5 s | 0.2 | - | - | 0.26 | [Custom Fortnite Comsetics / Doors Figure / Misc Cosmetics #PanBarrierSeries #fortnite](https://www.youtube.com/watch?v=Otu95t8idXY) `Otu95t8idXY` | PanBarrier |
+| 323,242 | 80810 | 48.9 s | 2.9 | - | - | 0.04 | [Fortnite x Kung Fu Panda / Official Trailer](https://www.youtube.com/watch?v=FZya1m-PnRk) `FZya1m-PnRk` | FortniteBRFeed |
+| 276,233 | 27623 | 45.2 s | 0.7 | - | - | 0.12 | [Fortnite Infinite Battle Pass / Teaser Trailer](https://www.youtube.com/watch?v=XyJaleZNX1s) `XyJaleZNX1s` | FortniteBRFeed |
+| 249,907 | 19224 | 33.4 s | 2.1 | 78.1 | 0.57 | 0.98 | [Fortnite INFINITE Season 1 BATTLE PASS](https://www.youtube.com/watch?v=VtcjRKHthKQ) `VtcjRKHthKQ` | FriendlyMachine |
+| 230,359 | 23036 | 17.0 s | 5.3 | 158.9 | 0.22 | 0.99 | [Fortnite INFINITE Gameplay TRAILER!](https://www.youtube.com/watch?v=8NvWArNFR68) `8NvWArNFR68` | FriendlyMachine |
+| 217,620 | 27202 | 58.0 s | 2.6 | - | - | 0.54 | [T³, Pomni and Jax / Fortnite: Out Of Time](https://www.youtube.com/watch?v=ubB3jqt7xRE) `ubB3jqt7xRE` | PanBarrier |
+| 212,289 | 7582 | 31.3 s | 2.9 | 131.9 | 0.22 | 0.72 | [The biggest week of gaming is coming. We have THE KEY to you playing uninterrupted.](https://www.youtube.com/watch?v=wNFuid4drrA) `wNFuid4drrA` | XBOX |
+| 198,379 | 12399 | 24.7 s | 2.4 | 78.6 | 0.33 | 0.98 | [How to Get GOLD CAPTAIN X Skin in Fortnite!](https://www.youtube.com/watch?v=iyprj54PoK4) `iyprj54PoK4` | FriendlyMachine |
+| 181,172 | 45293 | 12.4 s | 0.0 | - | - | 0.84 | [you are actually fat.](https://www.youtube.com/watch?v=k1sVG9A8aGc) `k1sVG9A8aGc` | eclipsebornmdv |
+| 164,081 | 8636 | 31.4 s | 1.0 | - | - | 0.28 | [Fortnite x Puss In Boots / Official Teaser](https://www.youtube.com/watch?v=g8npbgd0GRE) `g8npbgd0GRE` | FortniteBRFeed |
+| 100,712 | 7747 | 11.3 s | 0.0 | 110.4 | - | 0.0 | [Prime 3.0 Melee All Variants in-game Showcase // #valorant](https://www.youtube.com/watch?v=qGYBcSJ33sE) `qGYBcSJ33sE` | MetaSCREAM |
+| 79,193 | 15839 | 84.7 s | 6.7 | - | - | 0.51 | [Fortnite x Post Malone / Official Trailer](https://www.youtube.com/watch?v=Bd_SrTDvSaY) `Bd_SrTDvSaY` | FortniteBRFeed |
+| 78,048 | 26016 | 42.5 s | 4.5 | - | - | 0.8 | [Pay Your Respects To Fortnite’s Fallen Heroes.. 💔](https://www.youtube.com/watch?v=ePvVcC_mWlI) `ePvVcC_mWlI` | LOOTSTATION |
+| 63,478 | 3967 | 27.1 s | 0.4 | - | - | 0.88 | [Evori Dreamwings 2.0 Is Coming? // #valorant](https://www.youtube.com/watch?v=-Pe6es-r4_0) `-Pe6es-r4_0` | MetaSCREAM |
+| 47,117 | 3926 | 147.2 s | 0.2 | - | - | 0.34 | [Poppy Playtime Chapter 5 - Game Trailer Remake](https://www.youtube.com/watch?v=RMoI8w-MJHE) `RMoI8w-MJHE` | ZackNM |
+| 44,026 | 4892 | 75.6 s | 2.4 | - | - | 0.3 | [Fortnite The Foundation Death Scene / Official Cinematic](https://www.youtube.com/watch?v=ew_re3H4tDk) `ew_re3H4tDk` | FortniteBRFeed |
 | 39,056 | 103 | 124.3 s | 0.6 | - | - | 0.74 | [How to FIX EDITING BUG - Fortnite Chapter 7](https://www.youtube.com/shorts/d5jK8BB3Ra8) `d5jK8BB3Ra8` | Ayviate |
+| 36,463 | 18232 | 127.9 s | 2.1 | - | - | 0.25 | [Fortnite Winterfest 2026 / Official Cinematic Trailer](https://www.youtube.com/watch?v=EmNjMh_B0uM) `EmNjMh_B0uM` | FortniteBRFeed |
 | 36,387 | 25 | 30.6 s | 2.0 | 86.0 | 0.0 | 0.92 | [Fortnite NERF THIS 😡](https://www.youtube.com/shorts/ccLaBoozdMc) `ccLaBoozdMc` | itsRabies |
+| 35,880 | 2760 | 17.8 s | 6.8 | 154.4 | 0.58 | 0.39 | [Prime 3.0 Melee All Animations in-game Look // #valorant](https://www.youtube.com/watch?v=IsOYowkEXFQ) `IsOYowkEXFQ` | MetaSCREAM |
 | 35,220 | 19 | 31.3 s | 0.0 | 73.0 | - | 0.07 | [Can more higher buildings stop Fortnite Kevin the Cube? #shorts](https://www.youtube.com/shorts/n_hxv_wsgmM) `n_hxv_wsgmM` | GPDUDE |
 | 32,613 | 37 | 57.7 s | 0.2 | - | - | 0.72 | [How To Edit Builds In Fortnite Nintendo Switch](https://www.youtube.com/shorts/gH1oZUnOxi0) `gH1oZUnOxi0` | Simon Explains |
 | 32,321 | 31 | 165.5 s | 3.4 | 183.1 | 0.53 | 0.71 | [How To Edit With Your Pump Shotgun Out In Fortnite](https://www.youtube.com/shorts/sThGMBdO7J8) `sThGMBdO7J8` | Intangible |
 | 31,036 | 27 | 106.1 s | 0.0 | - | - | 0.0 | [FORTNITE NOSTALGIA ON GUITAR](https://www.youtube.com/shorts/qXTeu-ln7vU) `qXTeu-ln7vU` | Beyond The Guitar |
 | 29,804 | 359 | 31.0 s | 1.0 | 145.3 | 0.33 | 0.07 | [Everything New in Fortnite Birthday Update](https://www.youtube.com/shorts/ey3nL4hvGoc) `ey3nL4hvGoc` | EveryDay FN |
 | 29,427 | 15 | 36.6 s | 2.2 | - | - | 0.21 | [season 1 glitches (nostalgia)](https://www.youtube.com/shorts/nYVx00FTv8o) `nYVx00FTv8o` | OrangeGuy |
+| 22,527 | 1877 | 17.5 s | 0.0 | 118.6 | - | 0.02 | [Prime 3.0 Kunai vs Champions 2023 Kunai Comparison // #valorant](https://www.youtube.com/watch?v=sKURoslTCvc) `sKURoslTCvc` | MetaSCREAM |
+| 21,882 | 7294 | 141.1 s | 5.0 | 162.2 | 0.66 | 0.61 | [DUMB DAYS](https://www.youtube.com/watch?v=fy11D5i2eJk) `fy11D5i2eJk` | quikfv |
+| 21,170 | 784 | 166.2 s | 0.0 | 159.7 | - | 0.33 | [Custom Fortnite Skin / Murder Drones Cyn / Emote Batch 3 #murderdrones #fortnite](https://www.youtube.com/watch?v=xRktSojLWkc) `xRktSojLWkc` | PanBarrier |
 
 ## Sons les plus utilisés par ces Shorts
 
