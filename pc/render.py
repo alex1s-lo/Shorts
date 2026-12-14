@@ -224,6 +224,13 @@ def music_for(b: dict) -> dict | None:
     return mu
 
 
+def hide_enable(h: dict) -> str:
+    """Zone floutée limitée dans le temps (start/end en secondes du Short) : un pseudo qui n'apparaît qu'un instant."""
+    if "start" in h or "end" in h:
+        return f":enable='between(t,{float(h.get('start', 0)):.2f},{float(h.get('end', 9999)):.2f})'"
+    return ""
+
+
 def narration_groups(text: str, per: int = 2) -> list[str]:
     """Découpe lisible : une phrase courte (4 mots max) s'affiche entière ; sinon on coupe d'abord à la
     ponctuation, et un morceau de 4 mots max reste entier (« Goodbye, » puis « Tilted Towers. », jamais
@@ -322,7 +329,7 @@ def build(b: dict, src: Path, out: Path, draft: bool = False) -> list[str]:
         hx, hy = min(int(sw * h["x"]), sw - hw), min(int(sh * h["y"]), sh - hh)
         f += (f"{vin}split[hz{n}a][hz{n}b];[hz{n}b]crop={hw}:{hh}:{hx}:{hy},"
               f"scale={max(2, hw // 24 * 2)}:{max(2, hh // 24 * 2)},scale={hw}:{hh}:flags=bilinear[hz{n}c];"
-              f"[hz{n}a][hz{n}c]overlay={hx}:{hy}[vh{n}];")
+              f"[hz{n}a][hz{n}c]overlay={hx}:{hy}{hide_enable(h)}[vh{n}];")
         vin = f"[vh{n}]"
 
     c = {"x": 0, "y": 0, "w": 1, "h": 1, **b["game_crop"]}

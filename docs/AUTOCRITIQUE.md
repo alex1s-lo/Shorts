@@ -19,6 +19,12 @@ rendues** (docs/controle/*_detail.jpg), à la place d'un spectateur qui scrolle.
 | Deux musiques du catalogue sont des musiques de mèmes (Monkeys Spinning Monkeys, Pixel Peeker Polka) : effet « vidéo bas de gamme » | `data/musique.json` | Retirées |
 | Lien « vidéo complète » faux pour le montage, description sans crédit musique et marquée en français | envoi YouTube | Corrigé (voir commit 9746b70) |
 
+## Pseudo trouvé par la session PC (14/12, soir) et corrigé
+- cAasi : le pseudo du coéquipier était lisible au-dessus de sa tête de 0 à 3,5 s, et la fin d'un pseudo ennemi
+  sous le message K.-O. Corrigé : le Short commence quand le coéquipier n'est plus à l'image (impact au ralenti
+  pour garder le combat), zone du message K.-O. élargie, bande du bas floutée de 1 à 4,5 s (`hide` avec
+  `start`/`end`, nouveau). Montage : aucun pseudo lisible.
+
 ## Ce que je ne peux pas vérifier depuis le cloud (demandé au PC)
 - **Pseudos flottants** : en duo, le nom du coéquipier (un pote) s'affiche au-dessus de sa tête et n'est pas
   couvert par les zones floutées (noté dans `data/etat_pc.md`). À vérifier image par image en pleine

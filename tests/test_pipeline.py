@@ -167,6 +167,12 @@ class TestRender(unittest.TestCase):
     def tearDownClass(cls):
         cls._usage.stop()
 
+    def test_timed_hide(self):
+        out = self._render({"hide": [{"x": 0, "y": 0, "w": 0.3, "h": 0.2},
+                                     {"x": 0.3, "y": 0.4, "w": 0.3, "h": 0.2, "start": 1, "end": 2}],
+                            "short": "SYN_hide"})
+        self.assertTrue(out.exists())
+
     def _render(self, extra):
         import render
         p = TMP / f"SYN_{len(extra)}.json"

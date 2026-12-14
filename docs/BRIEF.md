@@ -55,7 +55,7 @@ sont sur la **timeline du Short** (0 = première image du Short).
 | `beat` | `bpm`, `offset` (s, défaut 0), `every` (1 = chaque temps, 2, 4) | Recale chaque coupe sur un temps du son ajouté dans l'appli (le son démarre à 0 s du Short) |
 | `timeline` | liste de textes « 0-1.5 s : … » | Storyboard seconde par seconde (où le spectateur pourrait partir, et ce qui le retient) |
 | `voice` | `"remove"` (défaut), `"mute"` ou `"keep"` | `keep` : son du jeu intact, **seulement si personne ne parle** (vérifié avec la transcription, sinon erreur). `remove` : voix retirées (Demucs). `mute` : son du jeu coupé, musique/son de l'appli à la place |
-| `hide` | liste de `{x,y,w,h}` (fractions de l'image source) | Zones floutées. Défaut : coin haut gauche (pseudo). Ajouter le fil d'éliminations si un pseudo y est lisible |
+| `hide` | liste de `{x,y,w,h}` (fractions de l'image source), option `start`/`end` (secondes du Short) | Zones floutées. Défaut : coin haut gauche (pseudo). Ajouter le fil d'éliminations si un pseudo y est lisible ; `start`/`end` pour un pseudo qui n'apparaît qu'un instant |
 | `segments[].id` | id d'une autre vidéo | **Montage** : un passage peut venir d'une autre vidéo analysée (sa source = `<id>.mp4`) |
 | `lang` | `"en"` (défaut) | Langue de ce qui est publié : anglais. Le validateur bloque le français à l'écran |
 | `ending` | `question`, `boucle` ou `sèche` | Type de fin, suivi par la boucle d'apprentissage (`shorts/policy.py`) ; déduit de `end_question` s'il manque |
