@@ -45,7 +45,8 @@ jamais le compte de l'utilisateur, aucun like/commentaire/abonnement.
   download/analyze traitent la file dans cet ordre (`--limit`, 5 par défaut). Les compilations 2019 attendent leur tour.
 - Téléchargement : l'utilisateur a accepté `--cookies-from` (option A, Opera GX) le 13/12/2026, y compris pour
   `pc/study.py` (étude de Shorts populaires d'autres chaînes : rien n'est republié, les vidéos sont supprimées).
-- **Jamais la voix de l'utilisateur (ni de ses potes), jamais son pseudo** (choix du 13/12/2026) : le rendu
+- **Jamais la voix de l'utilisateur (ni de ses potes), jamais SON pseudo** (choix du 13/12/2026 ; le 14/12 :
+  les pseudos des potes et des autres joueurs peuvent rester visibles, seul le sien doit être caché) : le rendu
   retire les voix (`voice: "remove"`, Demucs) et floute le coin haut gauche (`hide`). Pas de voix off de lui.
   Ses paroles d'époque peuvent servir de texte à l'écran (traduites), jamais de son.
 - Vérifier chaque brief : `python -m shorts.brief check`. Tests : `python -m unittest discover tests`.

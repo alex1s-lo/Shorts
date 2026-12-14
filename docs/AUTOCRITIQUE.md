@@ -25,10 +25,11 @@ rendues** (docs/controle/*_detail.jpg), à la place d'un spectateur qui scrolle.
   pour garder le combat), zone du message K.-O. élargie, bande du bas floutée de 1 à 4,5 s (`hide` avec
   `start`/`end`, nouveau). Montage : aucun pseudo lisible.
 
+**Puis assoupli par l'utilisateur (14/12)** : seul SON pseudo doit être caché ; ceux de ses potes et des autres
+joueurs peuvent rester. cAasi revient donc à son meilleur passage (début à 822 s), sans les flous ajoutés ;
+le flou central sur le nom de l'ennemi éliminé est aussi retiré de 7-RH (image plus propre).
+
 ## Ce que je ne peux pas vérifier depuis le cloud (demandé au PC)
-- **Pseudos flottants** : en duo, le nom du coéquipier (un pote) s'affiche au-dessus de sa tête et n'est pas
-  couvert par les zones floutées (noté dans `data/etat_pc.md`). À vérifier image par image en pleine
-  résolution sur cAasi (duo), et sur tous les plans du montage.
 - Le rendu réel des corrections ci-dessus (découpage du texte, fond) : à revoir sur les nouvelles planches.
 
 ## Décisions prises à ta place : à confirmer ou contredire

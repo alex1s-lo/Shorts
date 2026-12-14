@@ -6,16 +6,7 @@
   "hook_type": "histoire+date",
   "segments": [
     {
-      "start": 825.5,
-      "end": 827.0
-    },
-    {
-      "start": 827.0,
-      "end": 828.0,
-      "speed": 0.5
-    },
-    {
-      "start": 828.0,
+      "start": 822.0,
       "end": 829.0
     },
     {
@@ -38,8 +29,8 @@
   },
   "zooms": [
     {
-      "at": 1.4,
-      "dur": 0.9,
+      "at": 4.8,
+      "dur": 0.8,
       "scale": 1.18
     }
   ],
@@ -54,7 +45,7 @@
     "#duo",
     "#shorts"
   ],
-  "rationale": "Ta plus vieille vidéo Fortnite (26/01/2018, Saison 2) : top 1 en duo avec un pote, que tu n'attendais pas (tu le dis dans l'intro). Dernier combat près du Dépôt (13:00-13:56), sous le pylône. À VÉRIFIER AU MONTAGE : la fin exacte (écran « Victoire royale » vers 830-836 s ?) ; caler le segment pour finir 1 s après, ajouter un `hold` de 1,5 s dessus et un zoom sur le kill final. Pas de voix sur ce passage. Note prévue : 7/10. CORRIGÉ AU MONTAGE : la vidéo répète 3 fois la bannière « Victoire royale » (≈ 798, 809, 835 s) ; seule la séquence continue 811-836 s (course vers le pylône, combat, kill final à ≈ 831 s, bannière à la toute fin du fichier) est naturelle. Segment 811-836,1 + hold 1,5 s, zoom sur le kill à 20 s. V2 (13/12) : image du jeu agrandie (60 %), début/milieu resserrés pour la rétention. V3 (13/12, planches 0,5 s) : départ en plein combat à 822 s (avant : 821 s montrait le glitch des murs de tempête de 819,5-821,5), impact à 827 s, saut au mur de la tempête, bannière à 832 s. 11,8 s au lieu de 16,6 (code 5 : pic tard, fin sèche). L'image fixe de 11-16,5 s signalée par le contrôle qualité disparaît. Note visée : 8/10. V4 (14/12, test du scrolleur) : « Wait... » retiré (rien de surprenant à l'image : texte passe-partout) ; « Final circle. » après le hook (plus deux phrases à la fois) ; titre de recherche au lieu de « unplanned » (mot que personne ne tape). V5 (14/12) : la session PC a vu le pseudo du coéquipier (un pote) lisible au-dessus de sa tête de 0 à 3,5 s : début recalé à 825,5 s (il n'est plus à l'image), impact au ralenti pour garder le combat. Zone floutée du message K.-O. élargie, et bande du bas floutée de 1 à 4,5 s (fin d'un pseudo ennemi visible sous le message). 9,25 s : court, assumé (code 5 : pic tard, fin sèche). « Final circle. » posé sur le plan du mur de la tempête, qu'il décrit.",
+  "rationale": "Ta plus vieille vidéo Fortnite (26/01/2018, Saison 2) : top 1 en duo avec un pote, que tu n'attendais pas (tu le dis dans l'intro). Dernier combat près du Dépôt (13:00-13:56), sous le pylône. À VÉRIFIER AU MONTAGE : la fin exacte (écran « Victoire royale » vers 830-836 s ?) ; caler le segment pour finir 1 s après, ajouter un `hold` de 1,5 s dessus et un zoom sur le kill final. Pas de voix sur ce passage. Note prévue : 7/10. CORRIGÉ AU MONTAGE : la vidéo répète 3 fois la bannière « Victoire royale » (≈ 798, 809, 835 s) ; seule la séquence continue 811-836 s (course vers le pylône, combat, kill final à ≈ 831 s, bannière à la toute fin du fichier) est naturelle. Segment 811-836,1 + hold 1,5 s, zoom sur le kill à 20 s. V2 (13/12) : image du jeu agrandie (60 %), début/milieu resserrés pour la rétention. V3 (13/12, planches 0,5 s) : départ en plein combat à 822 s (avant : 821 s montrait le glitch des murs de tempête de 819,5-821,5), impact à 827 s, saut au mur de la tempête, bannière à 832 s. 11,8 s au lieu de 16,6 (code 5 : pic tard, fin sèche). L'image fixe de 11-16,5 s signalée par le contrôle qualité disparaît. Note visée : 8/10. V4 (14/12, test du scrolleur) : « Wait... » retiré (rien de surprenant à l'image : texte passe-partout) ; « Final circle. » après le hook (plus deux phrases à la fois) ; titre de recherche au lieu de « unplanned » (mot que personne ne tape). V6 (14/12) : l'utilisateur ne veut cacher que SON pseudo (ceux des potes et des autres joueurs peuvent rester) : retour au début à 822 s (le meilleur combat, coéquipier compris) ; seules restent floutées les zones où son pseudo apparaît (haut gauche, fil d'éliminations). Le flou central du message K.-O. (pseudo ennemi) est retiré : image plus propre.",
   "voice": "keep",
   "hide": [
     {
@@ -68,56 +59,41 @@
       "y": 0.62,
       "w": 0.32,
       "h": 0.2
-    },
-    {
-      "x": 0.28,
-      "y": 0.63,
-      "w": 0.44,
-      "h": 0.09
-    },
-    {
-      "x": 0.2,
-      "y": 0.84,
-      "w": 0.6,
-      "h": 0.16,
-      "start": 1.0,
-      "end": 4.5
     }
   ],
   "ending": "question",
   "shakes": [
     {
-      "at": 1.5
+      "at": 5.0
     }
   ],
   "flashes": [
-    1.5,
-    6.4
+    5.0,
+    8.9
   ],
   "auto_sfx": true,
   "sfx": [
     {
-      "at": 4.5,
+      "at": 7.3,
       "type": "riser"
     },
     {
-      "at": 6.4,
+      "at": 8.9,
       "type": "ding"
     }
   ],
   "narration": [
     {
       "text": "Final circle.",
-      "start": 4.6,
-      "end": 5.8
+      "start": 3.1,
+      "end": 4.3
     }
   ],
   "timeline": [
-    "0.0 : tirs (825,5 s), le joueur seul à l'image (le coéquipier et son pseudo, visibles de 822 à 825,5 s, sont coupés) ; hook en haut",
-    "1.5 : impact (827 s) au ralenti x0,5 : punch-in + tremblement + flash",
-    "3.5 : suite du combat (828-829 s)",
-    "4.5 : coupe sur le mur de la tempête (830,5 s) + « Final circle. » (ce qu'on voit) + montée",
-    "6.4 : bannière Victoire royale (flash + ding) ; ralenti puis figée 1 s ; question de fin"
+    "0.0 : déjà en combat près du pylône (822 s, ennemi visible, tir à 822,5) ; hook en haut",
+    "3.1 « Final circle. » (après le hook) ; 4.5 nouveaux tirs ; 5.0 impact (punch-in + tremblement + flash)",
+    "7.0 : coupe sur le mur de la tempête (830,5 s) ; montée du son",
+    "8.9 : bannière Victoire royale (flash + ding) ; ralenti puis figé 1 s ; question de fin"
   ],
   "music": {
     "mood": "epique"

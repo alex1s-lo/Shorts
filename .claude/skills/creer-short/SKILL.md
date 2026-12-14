@@ -96,11 +96,11 @@ Outils : docs/PLAYBOOK.md section 3 (zooms, shakes, flashes, sfx, auto_sfx, capt
 - Début **juste avant l'action** ; l'image à 0,2 s doit déjà accrocher.
 - Hook vrai et précis (inspiré de `docs/HOOKS.md`, jamais copié à l'identique) ; `hook_type` rempli.
 - 15-35 s ; `zooms` sur le moment clé ; `hold` + ralenti si une image mérite d'être figée.
-- **Duo / escouade** : le pseudo du coéquipier (un pote) flotte au-dessus de sa tête et suit le joueur : aucune
-  zone fixe ne le couvre. Choisir un passage où il n'est pas à l'image (vérifié sur cAasi le 14/12), sinon
-  zones `hide` avec `start`/`end`. La session PC contrôle en pleine résolution avant de noter.
-- Pseudos : `hide` (coin haut gauche par défaut, + fil d'éliminations `{0,.62,.32,.20}` et « You
-  eliminated » `{.39,.655,.24,.055}` dès qu'il y a un kill) ; `game_crop` agrandit aussi le jeu.
+- **Seul le pseudo de l'utilisateur est caché** (choix du 14/12) : ceux des potes (au-dessus du coéquipier) et des
+  autres joueurs (message « K.-O. / éliminé <ennemi> ») peuvent rester ; ne pas sacrifier un bon passage pour eux.
+  Son pseudo à lui : liste d'escouade (haut gauche), fil d'éliminations (bas gauche), écran de fin / spectateur.
+  Un pseudo qui n'apparaît qu'un instant : `hide` avec `start`/`end`.
+- Pseudos : `hide` (coin haut gauche par défaut, + fil d'éliminations `{0,.62,.32,.20}` dès qu'il y a un kill) ; `game_crop` agrandit aussi le jeu.
 - `badge: "auto"` sauf en série `devine` ; `look: "vhs"` pour `souvenir`/`disparu` par défaut.
 - `end_question` adaptée ; `title` écrit pour la recherche (≠ hook, voir TITRES.md) ; 3-5 `hashtags`.
 - Son : garder le son du jeu (sans voix) ; `music: {"mood": ...}` = **toujours rempli** (nostalgie, epique, fun,
