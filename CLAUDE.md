@@ -27,7 +27,7 @@ Un Short = un brief réfléchi par un agent, pas du volume. L'utilisateur début
 - Agent chaque semaine : **bilan** → **veille-tendances** → **preparer-semaine** → **creer-short**.
 Apprentissage externe : `pc/study.py` (grands succès) et `pc/scroll.py` (l'agent qui scrolle : fil Shorts,
 récents, TikTok → pépites de la semaine et sons qui montent, `data/veille/`), puis skill **etudier-shorts**.
-Chaque semaine : skill **veille-tendances** (lit `data/veille/`). Le navigateur du scroll est anonyme :
+Chaque semaine : skill **veille-tendances** (lit `data/veille/` et `docs/MEMOIRE.md`, la mémoire cumulée de toutes les veilles). Le navigateur du scroll est anonyme :
 jamais le compte de l'utilisateur, aucun like/commentaire/abonnement.
 
 ## Documents à connaître

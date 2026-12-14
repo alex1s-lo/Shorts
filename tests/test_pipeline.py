@@ -501,3 +501,21 @@ class TestViewer(unittest.TestCase):
         self.assertEqual(sum("en même temps" in x for x in w), 1)
         self.assertEqual(sum("passe-partout" in x for x in w), 1)
         self.assertEqual(sum("répète le badge" in x for x in w), 1)
+
+
+class TestMemoire(unittest.TestCase):
+    def test_build(self):
+        from shorts import memoire
+        reps = [{"date": "2026-12-07", "items": [
+                    {"id": "a", "title": "Old Fortnite memories", "views": 1000, "outlier": 5, "duration": 30,
+                     "sound": "House of Memories Funk - Slowed"},
+                    {"id": "b", "title": "random clip", "views": 50, "outlier": 1, "duration": 50}]},
+                {"date": "2026-12-14", "items": [
+                    {"id": "a", "title": "Old Fortnite memories", "views": 8000, "outlier": 6, "duration": 30,
+                     "sound": "HOUSE OF MEMORIES FUNK - Edit"}]}]
+        mem = memoire.build(reps)
+        a = next(m for m in mem["items"] if m["id"] == "a")
+        self.assertEqual(a["times_seen"], 2)
+        self.assertEqual(a["speed"], 1000)
+        self.assertEqual(mem["sounds"][0]["weeks"], 2)  # variantes regroupées
+        self.assertIn("house of memories funk", memoire.markdown(mem))

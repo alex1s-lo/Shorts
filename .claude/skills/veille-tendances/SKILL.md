@@ -8,6 +8,9 @@ description: Fait la veille des tendances (formats, sons, mèmes, actu Fortnite,
 0. **Ce que l'agent qui scrolle a vu** (le plus important, ce sont de vraies données de la semaine) :
    - lire le dernier `data/veille/<date>.md` (fait par `pc/scroll.py` chaque semaine via `pc/cycle.py` ;
      s'il a plus de 7 jours, demander au PC `python pc/scroll.py`) ;
+   - lire `docs/MEMOIRE.md` (`python -m shorts.memoire`) : le cumul de **toutes** les veilles. Un code ou un
+     son vu plusieurs semaines de suite pèse plus qu'une nouveauté d'une semaine ; un Short qui accélère encore
+     entre deux veilles = format vivant. Ne recopier dans PLAYBOOK/HOOKS que ce qui se confirme ;
    - **pépites** (vues/jour élevées, chaîne petite = c'est le format qui a marché) : ouvrir leurs dossiers
      `study/<id>/` (champ `veille` dans meta.json) et les regarder comme dans la skill `etudier-shorts`
      (images, son.png, commentaires) ; écrire leur fiche ;

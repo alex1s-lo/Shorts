@@ -117,6 +117,7 @@ def main() -> None:
     if a.scroll or (datetime.now() - datetime.fromisoformat(last)).days >= 7:  # l'agent qui scrolle : 1 fois/semaine
         ck = ["--cookies-from", a.cookies_from] if a.cookies_from else []
         step("veille : l'agent scrolle (fil Shorts, récents, TikTok)", [PY, "pc/scroll.py", *ck], log)
+        step("mémoire de la veille (cumul de toutes les semaines)", [PY, "-m", "shorts.memoire"], log)
     step("planches détaillées (0,5 s) pour l'agent", [PY, "pc/planche.py", "--pending"], log)
     step("vérif des briefs", [PY, "-m", "shorts.brief", "check"], log)
     step("rendu + contrôle qualité", [PY, "pc/render.py"], log)
@@ -125,7 +126,7 @@ def main() -> None:
     print((ROOT / "data" / "tableau.md").read_text("utf-8"))
     if not a.no_push:
         subprocess.run(["git", "add", "analysis", "queue.json", "catalog.json", "data", "docs/controle",
-                        "docs/BILAN.md", "docs/POLITIQUE.md", "study"], cwd=ROOT)
+                        "docs/BILAN.md", "docs/POLITIQUE.md", "docs/MEMOIRE.md", "study"], cwd=ROOT)
         r = subprocess.run(["git", "commit", "-m", f"cycle PC {datetime.now():%Y-%m-%d %H:%M}"], cwd=ROOT)
         if r.returncode == 0:
             subprocess.run(["git", "push", "origin", BRANCH], cwd=ROOT)

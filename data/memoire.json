@@ -1,0 +1,6615 @@
+{
+ "generated": "2026-12-14",
+ "reports": [
+  "2026-12-13",
+  "2026-12-14"
+ ],
+ "n_seen": 352,
+ "n_top": 137,
+ "codes": [
+  {
+   "word": "song",
+   "top": 5,
+   "top_share": 0.04,
+   "rest_share": 0.0,
+   "lift": 7.9
+  },
+  {
+   "word": "never",
+   "top": 4,
+   "top_share": 0.03,
+   "rest_share": 0.0,
+   "lift": 6.3
+  },
+  {
+   "word": "game",
+   "top": 4,
+   "top_share": 0.03,
+   "rest_share": 0.0,
+   "lift": 6.3
+  },
+  {
+   "word": "jax",
+   "top": 3,
+   "top_share": 0.02,
+   "rest_share": 0.0,
+   "lift": 4.7
+  },
+  {
+   "word": "animation",
+   "top": 6,
+   "top_share": 0.04,
+   "rest_share": 0.0,
+   "lift": 4.7
+  },
+  {
+   "word": "funk",
+   "top": 3,
+   "top_share": 0.02,
+   "rest_share": 0.0,
+   "lift": 4.7
+  },
+  {
+   "word": "video",
+   "top": 15,
+   "top_share": 0.11,
+   "rest_share": 0.02,
+   "lift": 3.9
+  },
+  {
+   "word": "clip",
+   "top": 5,
+   "top_share": 0.04,
+   "rest_share": 0.0,
+   "lift": 3.9
+  },
+  {
+   "word": "memories",
+   "top": 12,
+   "top_share": 0.09,
+   "rest_share": 0.02,
+   "lift": 3.8
+  },
+  {
+   "word": "meme",
+   "top": 7,
+   "top_share": 0.05,
+   "rest_share": 0.01,
+   "lift": 3.7
+  },
+  {
+   "word": "music",
+   "top": 11,
+   "top_share": 0.08,
+   "rest_share": 0.02,
+   "lift": 3.5
+  },
+  {
+   "word": "house",
+   "top": 4,
+   "top_share": 0.03,
+   "rest_share": 0.0,
+   "lift": 3.2
+  },
+  {
+   "word": "outcome",
+   "top": 4,
+   "top_share": 0.03,
+   "rest_share": 0.0,
+   "lift": 3.2
+  },
+  {
+   "word": "sonic",
+   "top": 8,
+   "top_share": 0.06,
+   "rest_share": 0.01,
+   "lift": 3.2
+  },
+  {
+   "word": "dance",
+   "top": 4,
+   "top_share": 0.03,
+   "rest_share": 0.0,
+   "lift": 3.2
+  },
+  {
+   "word": "one",
+   "top": 9,
+   "top_share": 0.07,
+   "rest_share": 0.02,
+   "lift": 2.8
+  },
+  {
+   "word": "vs",
+   "top": 3,
+   "top_share": 0.02,
+   "rest_share": 0.0,
+   "lift": 2.4
+  },
+  {
+   "word": "default",
+   "top": 3,
+   "top_share": 0.02,
+   "rest_share": 0.0,
+   "lift": 2.4
+  },
+  {
+   "word": "real",
+   "top": 3,
+   "top_share": 0.02,
+   "rest_share": 0.0,
+   "lift": 2.4
+  },
+  {
+   "word": "edit",
+   "top": 14,
+   "top_share": 0.1,
+   "rest_share": 0.06,
+   "lift": 1.6
+  },
+  {
+   "word": "montage",
+   "top": 5,
+   "top_share": 0.04,
+   "rest_share": 0.02,
+   "lift": 1.6
+  },
+  {
+   "word": "emote",
+   "top": 7,
+   "top_share": 0.05,
+   "rest_share": 0.03,
+   "lift": 1.6
+  },
+  {
+   "word": "fix",
+   "top": 3,
+   "top_share": 0.02,
+   "rest_share": 0.01,
+   "lift": 1.6
+  },
+  {
+   "word": "best",
+   "top": 5,
+   "top_share": 0.04,
+   "rest_share": 0.02,
+   "lift": 1.6
+  },
+  {
+   "word": "see",
+   "top": 3,
+   "top_share": 0.02,
+   "rest_share": 0.01,
+   "lift": 1.6
+  }
+ ],
+ "durations": {
+  "top": 62,
+  "rest": 47
+ },
+ "sounds": [
+  {
+   "sound": "coffee shop bop sarah maddack",
+   "weeks": 1,
+   "views": 5846002,
+   "last_seen": "2026-12-14",
+   "still_here": true
+  },
+  {
+   "sound": "eminem godzilla ft juice wrld",
+   "weeks": 1,
+   "views": 3625359,
+   "last_seen": "2026-12-14",
+   "still_here": true
+  },
+  {
+   "sound": "staysolidrocky party girl official music video",
+   "weeks": 1,
+   "views": 2573894,
+   "last_seen": "2026-12-14",
+   "still_here": true
+  },
+  {
+   "sound": "house of memories funk plxyx, ryan farzanehkari",
+   "weeks": 1,
+   "views": 1627490,
+   "last_seen": "2026-12-14",
+   "still_here": true
+  },
+  {
+   "sound": "persona 4 who's there",
+   "weeks": 1,
+   "views": 1499340,
+   "last_seen": "2026-12-14",
+   "still_here": true
+  },
+  {
+   "sound": "lumi athena icewhore bye bye",
+   "weeks": 1,
+   "views": 1279569,
+   "last_seen": "2026-12-14",
+   "still_here": true
+  },
+  {
+   "sound": "medasin magic",
+   "weeks": 1,
+   "views": 1195397,
+   "last_seen": "2026-12-14",
+   "still_here": true
+  },
+  {
+   "sound": "travis scott goosebumps ft kendrick lamar",
+   "weeks": 1,
+   "views": 511946,
+   "last_seen": "2026-12-14",
+   "still_here": true
+  },
+  {
+   "sound": "payphone maroon 5 ft wiz khalifa",
+   "weeks": 1,
+   "views": 334541,
+   "last_seen": "2026-12-14",
+   "still_here": true
+  },
+  {
+   "sound": "aglow intro and looped",
+   "weeks": 1,
+   "views": 124712,
+   "last_seen": "2026-12-14",
+   "still_here": true
+  },
+  {
+   "sound": "memories lil he77",
+   "weeks": 1,
+   "views": 106098,
+   "last_seen": "2026-12-14",
+   "still_here": true
+  },
+  {
+   "sound": "strain by ashess",
+   "weeks": 1,
+   "views": 32327,
+   "last_seen": "2026-12-14",
+   "still_here": true
+  }
+ ],
+ "rising": [],
+ "items": [
+  {
+   "id": "ibY5qR4CYU8",
+   "url": "https://www.youtube.com/watch?v=ibY5qR4CYU8",
+   "title": "Pomni and Jax from The Amazing Digital Circus are coming to Fortnite!",
+   "channel": "Fortnite",
+   "duration": 86,
+   "followers": 139,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 5702889,
+     "outlier": 5702.9
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 5702.9,
+   "speed": null
+  },
+  {
+   "id": "txwr_JL63fE",
+   "url": "https://www.youtube.com/watch?v=txwr_JL63fE",
+   "title": "NickEh30 reacts to Never Back Down but it's a Fortnite music video!",
+   "channel": "Nick Eh 30 Shorts",
+   "duration": 173,
+   "followers": 30,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 3034423,
+     "outlier": 3034.4
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 3034.4,
+   "speed": null
+  },
+  {
+   "id": "dywWkusTgcU",
+   "url": "https://www.youtube.com/watch?v=dywWkusTgcU",
+   "title": "THE ONE PIECE - Main Trailer",
+   "channel": "ONE PIECE Official - ENG",
+   "duration": 91,
+   "followers": 316,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 2467638,
+     "outlier": 2467.6
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 2467.6,
+   "speed": null
+  },
+  {
+   "id": "AC979eEzzUE",
+   "url": "https://www.youtube.com/watch?v=AC979eEzzUE",
+   "title": "Mario Judah - I Miss the Rage",
+   "channel": "732zachary",
+   "duration": 175,
+   "followers": 29400,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 38859500,
+     "outlier": 1321.8
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 1321.8,
+   "speed": null
+  },
+  {
+   "id": "h0-WO6xRbAo",
+   "url": "https://www.youtube.com/watch?v=h0-WO6xRbAo",
+   "title": "Tippy - \"Daddy Chill\" Moment In Eviction Day! McJuggerNuggets | #shorts",
+   "channel": "McJuggerNuggets 2.0",
+   "duration": 22,
+   "followers": 14900,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 16450734,
+     "outlier": 1104.1
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 1104.1,
+   "speed": null
+  },
+  {
+   "id": "6dck03SrEmM",
+   "url": "https://www.youtube.com/watch?v=6dck03SrEmM",
+   "title": "Fortnite Default Dance Greenscreen",
+   "channel": "Greenscreen Stuff",
+   "duration": 7,
+   "followers": 1580,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 1570057,
+     "outlier": 993.7
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 993.7,
+   "speed": null
+  },
+  {
+   "id": "qa8lx-Ntf44",
+   "url": "https://www.youtube.com/watch?v=qa8lx-Ntf44",
+   "title": "19 dollar Fortnite card meme (original)",
+   "channel": "Crispy Cronchy",
+   "duration": 15,
+   "followers": 2360,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 2334702,
+     "outlier": 989.3
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 989.3,
+   "speed": null
+  },
+  {
+   "id": "5bfE9vjK29M",
+   "url": "https://www.youtube.com/watch?v=5bfE9vjK29M",
+   "title": "We like fortnite meme",
+   "channel": "drgyors",
+   "duration": 19,
+   "followers": 4130,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 3864520,
+     "outlier": 935.7
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 935.7,
+   "speed": null
+  },
+  {
+   "id": "aAxaTLO39vg",
+   "url": "https://www.youtube.com/watch?v=aAxaTLO39vg",
+   "title": "2011 jupiter incident o algo key origin",
+   "channel": "BURGER MASTER666",
+   "duration": 42,
+   "followers": 2230,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 1599396,
+     "outlier": 717.2
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 717.2,
+   "speed": null
+  },
+  {
+   "id": "pJPBNvY-1dk",
+   "url": "https://www.youtube.com/watch?v=pJPBNvY-1dk",
+   "title": "You're one of those heros aren't you, not anymore ~ full song with flashbacks",
+   "channel": "cloudust",
+   "duration": 153,
+   "followers": 3220,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 2095133,
+     "outlier": 650.7
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 650.7,
+   "speed": null
+  },
+  {
+   "id": "lBKxkBFCcjk",
+   "url": "https://www.youtube.com/watch?v=lBKxkBFCcjk",
+   "title": "HOUSE OF MEMORIES FUNK",
+   "channel": "PLXYX - Topic",
+   "duration": 83,
+   "followers": 1390,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 899533,
+     "outlier": 647.1
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 647.1,
+   "speed": null
+  },
+  {
+   "id": "_rH1r86bdvE",
+   "url": "https://www.youtube.com/watch?v=_rH1r86bdvE",
+   "title": "Fortnite deleted dance (3rd v of default dance)",
+   "channel": "Randome",
+   "duration": 9,
+   "followers": 1160,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 716765,
+     "outlier": 617.9
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 617.9,
+   "speed": null
+  },
+  {
+   "id": "w1ngYYmsNQ4",
+   "url": "https://www.youtube.com/watch?v=w1ngYYmsNQ4",
+   "title": "One Piece Opening Episode 1 & Opening Episode 1000 Animation Comparison",
+   "channel": "Extra Delta",
+   "duration": 110,
+   "followers": 5110,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 3154507,
+     "outlier": 617.3
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 617.3,
+   "speed": null
+  },
+  {
+   "id": "pyGU-UudvrM",
+   "url": "https://www.youtube.com/watch?v=pyGU-UudvrM",
+   "title": "She & Him - I Thought I Saw Your Face Today (Official Lyric Video)",
+   "channel": "SheandHimOfficial",
+   "duration": 170,
+   "followers": 225000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 127582879,
+     "outlier": 567.0
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 567.0,
+   "speed": null
+  },
+  {
+   "id": "3WL2ZQx7IwU",
+   "url": "https://www.youtube.com/watch?v=3WL2ZQx7IwU",
+   "title": "Pennywise Tells Marge Her Future | It: Welcome To Derry Episode 8",
+   "channel": "certified_4u",
+   "duration": 110,
+   "followers": 1580,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 753586,
+     "outlier": 477.0
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 477.0,
+   "speed": null
+  },
+  {
+   "id": "di3rHkEZuUw",
+   "url": "https://www.youtube.com/watch?v=di3rHkEZuUw",
+   "title": "Erwin Smith's Final Speech - My Soldiers",
+   "channel": "Ussen",
+   "duration": 111,
+   "followers": 13800,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 6448973,
+     "outlier": 467.3
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 467.3,
+   "speed": null
+  },
+  {
+   "id": "DnPgmkuobkI",
+   "url": "https://www.youtube.com/watch?v=DnPgmkuobkI",
+   "title": "Kid Sings Fortnite Battle Pass On America Got Talent",
+   "channel": "Jairsteel",
+   "duration": 68,
+   "followers": 25000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 8298341,
+     "outlier": 331.9
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 331.9,
+   "speed": null
+  },
+  {
+   "id": "g1pqXX1obCY",
+   "url": "https://www.youtube.com/watch?v=g1pqXX1obCY",
+   "title": "HOUSE OF MEMORIES FUNK - Super Slowed",
+   "channel": "PLXYX - Topic",
+   "duration": 97,
+   "followers": 1390,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 390302,
+     "outlier": 280.8
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 280.8,
+   "speed": null
+  },
+  {
+   "id": "6y1DsTWPVHc",
+   "url": "https://www.youtube.com/watch?v=6y1DsTWPVHc",
+   "title": "Fallen Knight...",
+   "channel": "Z NoMi7",
+   "duration": 13,
+   "followers": 3460,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 921213,
+     "outlier": 266.2
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 266.2,
+   "speed": null
+  },
+  {
+   "id": "uIbKh9avmgo",
+   "url": "https://www.youtube.com/watch?v=uIbKh9avmgo",
+   "title": "Rarin - Kompa 🌴 Fortnite montage",
+   "channel": "Stanichu",
+   "duration": 74,
+   "followers": 13200,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 3292423,
+     "outlier": 249.4
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 249.4,
+   "speed": null
+  },
+  {
+   "id": "ADGTTWOgeV4",
+   "url": "https://www.youtube.com/watch?v=ADGTTWOgeV4",
+   "title": "HOUSE OF MEMORIES FUNK - Edit Slowed",
+   "channel": "PLXYX - Topic",
+   "duration": 116,
+   "followers": 1390,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 337655,
+     "outlier": 242.9
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 242.9,
+   "speed": null
+  },
+  {
+   "id": "wq2O4WynMwk",
+   "url": "https://www.youtube.com/watch?v=wq2O4WynMwk",
+   "title": "OUTCOME MEMORIES OST - Fastest Egg Alive (Eggman Concept Emote Music)",
+   "channel": "Monotono",
+   "duration": 125,
+   "followers": 11000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 2496018,
+     "outlier": 226.9
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 226.9,
+   "speed": null
+  },
+  {
+   "id": "hEsKVngUleA",
+   "url": "https://www.youtube.com/watch?v=hEsKVngUleA",
+   "title": "HOW TO REMOVE EDIT HOLD TIME ON CONTROLLER(Fortnite)",
+   "channel": "BubbaAJ",
+   "duration": 63,
+   "followers": 496,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 203808,
+     "outlier": 203.8
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 203.8,
+   "speed": null
+  },
+  {
+   "id": "gaF0dsDkiLc",
+   "url": "https://www.youtube.com/watch?v=gaF0dsDkiLc",
+   "title": "Resident Evil makes a home delivery on Sony Pictures Core",
+   "channel": "PlayStation",
+   "duration": 57,
+   "followers": 173,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 173009,
+     "outlier": 173.0
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 173.0,
+   "speed": null
+  },
+  {
+   "id": "HKKDP38bMoo",
+   "url": "https://www.youtube.com/watch?v=HKKDP38bMoo",
+   "title": "IN MEMORY OF TASK FORCE 141, ONCE AGAIN.",
+   "channel": "GM-Edits",
+   "duration": 148,
+   "followers": 3950,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 645254,
+     "outlier": 163.4
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 163.4,
+   "speed": null
+  },
+  {
+   "id": "9x65PKyTqXk",
+   "url": "https://www.youtube.com/watch?v=9x65PKyTqXk",
+   "title": "Dancin 🕺🏻| Preview for @exmtweaks  | Need a VERY CHEAP Fortnite Montage/Highlights Editor?",
+   "channel": "VisionFX",
+   "duration": 56,
+   "followers": 9460,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 1542953,
+     "outlier": 163.1
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 163.1,
+   "speed": null
+  },
+  {
+   "id": "XmdkP68yDxg",
+   "url": "https://www.youtube.com/watch?v=XmdkP68yDxg",
+   "title": "Fortnite 19h45 M6 du 10 09 2018",
+   "channel": "Profaites",
+   "duration": 128,
+   "followers": 470,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 158399,
+     "outlier": 158.4
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 158.4,
+   "speed": null
+  },
+  {
+   "id": "L7D1EMA392I",
+   "url": "https://www.youtube.com/watch?v=L7D1EMA392I",
+   "title": "Mmm puppy, this chicken's bussin | Popeyes chicken breast meme",
+   "channel": "Crispy Cronchy",
+   "duration": 16,
+   "followers": 2360,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 372239,
+     "outlier": 157.7
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 157.7,
+   "speed": null
+  },
+  {
+   "id": "9HaH083DntE",
+   "url": "https://www.youtube.com/watch?v=9HaH083DntE",
+   "title": "FNAF shorts: Volume 1",
+   "channel": "Hydro",
+   "duration": 76,
+   "followers": 8350,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 1287172,
+     "outlier": 154.2
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 154.2,
+   "speed": null
+  },
+  {
+   "id": "lm4JylRfC6I",
+   "url": "https://www.youtube.com/watch?v=lm4JylRfC6I",
+   "title": "Best Clip In History!",
+   "channel": "AkRoel",
+   "duration": 36,
+   "followers": 17400,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 2609259,
+     "outlier": 150.0
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 150.0,
+   "speed": null
+  },
+  {
+   "id": "uEVNX22k8Vs",
+   "url": "https://www.youtube.com/watch?v=uEVNX22k8Vs",
+   "title": "Olivia Rodrigo is coming to Fortnite!",
+   "channel": "Fortnite",
+   "duration": 30,
+   "followers": 139,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 143856,
+     "outlier": 143.9
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 143.9,
+   "speed": null
+  },
+  {
+   "id": "A06UH4Batb8",
+   "url": "https://www.youtube.com/watch?v=A06UH4Batb8",
+   "title": "TKANDZ - NOW OR NEVER [Official Video]",
+   "channel": "TKANDZ",
+   "duration": 123,
+   "followers": 108000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 15446225,
+     "outlier": 143.0
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 143.0,
+   "speed": null
+  },
+  {
+   "id": "PL7bgz1od18",
+   "url": "https://www.youtube.com/watch?v=PL7bgz1od18",
+   "title": "THE POWER OF GOD | Prince Of Egypt Edit | Fainted",
+   "channel": "Christian Crusadersz",
+   "duration": 64,
+   "followers": 2260,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 298181,
+     "outlier": 131.9
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 131.9,
+   "speed": null
+  },
+  {
+   "id": "rnENrKnH-kw",
+   "url": "https://www.youtube.com/watch?v=rnENrKnH-kw",
+   "title": "*NEW* Fortnite JABBA SWITCHWAY and GO MUFASA Dance Emotes (DaBaby - Bop Dance)",
+   "channel": "Dr AI",
+   "duration": 30,
+   "followers": 4090,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 516631,
+     "outlier": 126.3
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 126.3,
+   "speed": null
+  },
+  {
+   "id": "Z0Uh3OJCx3o",
+   "url": "https://www.youtube.com/watch?v=Z0Uh3OJCx3o",
+   "title": "Chug Jug With You - Parody of American Boy (Number One Victory Royale)",
+   "channel": "Leviathan",
+   "duration": 178,
+   "followers": 341000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 42169687,
+     "outlier": 123.7
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 123.7,
+   "speed": null
+  },
+  {
+   "id": "iAOjGtm_hp4",
+   "url": "https://www.youtube.com/watch?v=iAOjGtm_hp4",
+   "title": "Best 2 finger Fortnite mobile player",
+   "channel": "Team Hp3",
+   "duration": 16,
+   "followers": 356,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 119341,
+     "outlier": 119.3
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 119.3,
+   "speed": null
+  },
+  {
+   "id": "0l-7Qc-SyAY",
+   "url": "https://www.youtube.com/watch?v=0l-7Qc-SyAY",
+   "title": "BANG BANG BANG MEME (Sonic Cover) Animation",
+   "channel": "Jad the Rad",
+   "duration": 45,
+   "followers": 15700,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 1756907,
+     "outlier": 111.9
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 111.9,
+   "speed": null
+  },
+  {
+   "id": "m9Rz337aqlc",
+   "url": "https://www.youtube.com/watch?v=m9Rz337aqlc",
+   "title": "Fortnite - ONE SHOT MEME!!! #Shorts #Fortnite",
+   "channel": "Aj Josh",
+   "duration": 16,
+   "followers": 437,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 111567,
+     "outlier": 111.6
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 111.6,
+   "speed": null
+  },
+  {
+   "id": "K83p4noIcaA",
+   "url": "https://www.youtube.com/watch?v=K83p4noIcaA",
+   "title": "Story of a Warrior | Technoblade Short | song by @JohnMichaelHowell",
+   "channel": "WBProductions",
+   "duration": 41,
+   "followers": 1470,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 160382,
+     "outlier": 109.1
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 109.1,
+   "speed": null
+  },
+  {
+   "id": "3iV54pjmstA",
+   "url": "https://www.youtube.com/watch?v=3iV54pjmstA",
+   "title": "[8k] That One Minecraft Edit - Aria Math",
+   "channel": "Sylem",
+   "duration": 49,
+   "followers": 27900,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 2681199,
+     "outlier": 96.1
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 96.1,
+   "speed": null
+  },
+  {
+   "id": "jRLeErPLZ_M",
+   "url": "https://www.youtube.com/watch?v=jRLeErPLZ_M",
+   "title": "Fortnite You Don't Know Me Lobby Music Original (By Hoshikuma Minami)",
+   "channel": "Fortnite Lobby Music",
+   "duration": 180,
+   "followers": 11700,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 1091979,
+     "outlier": 93.3
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 93.3,
+   "speed": null
+  },
+  {
+   "id": "B6_5n_1-gsY",
+   "url": "https://www.youtube.com/watch?v=B6_5n_1-gsY",
+   "title": "How To MASTER Simple Edit (Fortnite Chapter 6)",
+   "channel": "kym",
+   "duration": 45,
+   "followers": 1570,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 138783,
+     "outlier": 88.4
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 88.4,
+   "speed": null
+  },
+  {
+   "id": "zpNRY92cCF0",
+   "url": "https://www.youtube.com/watch?v=zpNRY92cCF0",
+   "title": "Old Fortnite | Fortnite Nostalgia Edit",
+   "channel": "Nostalgia",
+   "duration": 117,
+   "followers": 1750,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 136188,
+     "outlier": 77.8
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 77.8,
+   "speed": null
+  },
+  {
+   "id": "9wafxM-vA0E",
+   "url": "https://www.youtube.com/watch?v=9wafxM-vA0E",
+   "title": "[This video is Endless]",
+   "channel": "InsertBruh",
+   "duration": 9,
+   "followers": 224000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 17253139,
+     "outlier": 77.0
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 77.0,
+   "speed": null
+  },
+  {
+   "id": "FLGCGc7sAUw",
+   "url": "https://www.youtube.com/watch?v=FLGCGc7sAUw",
+   "title": "Bella Poarch - Build a B*tch (Official Music Video)",
+   "channel": "Bella Poarch",
+   "duration": 170,
+   "followers": 7110000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 540030713,
+     "outlier": 76.0
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 76.0,
+   "speed": null
+  },
+  {
+   "id": "AE6GjFtwjEk",
+   "url": "https://www.youtube.com/watch?v=AE6GjFtwjEk",
+   "title": "You Played Yourself - IDW Sonic Dub",
+   "channel": "Austin Lee Matthews (Maus)",
+   "duration": 102,
+   "followers": 18300,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 1225852,
+     "outlier": 67.0
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 67.0,
+   "speed": null
+  },
+  {
+   "id": "OT7LDMGaoH4",
+   "url": "https://www.youtube.com/watch?v=OT7LDMGaoH4",
+   "title": "Lonely Emote (Metal Sonic MIX) - Outcome Memories OST",
+   "channel": "Hamcs6",
+   "duration": 62,
+   "followers": 16300,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 963328,
+     "outlier": 59.1
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 59.1,
+   "speed": null
+  },
+  {
+   "id": "XaPJxy0d0K0",
+   "url": "https://www.youtube.com/watch?v=XaPJxy0d0K0",
+   "title": "Detroit Become Human Edit | Memory Reboot | ....... Or Give Up",
+   "channel": "Lotusium",
+   "duration": 13,
+   "followers": 23300,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 1304005,
+     "outlier": 56.0
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 56.0,
+   "speed": null
+  },
+  {
+   "id": "p-7_wODQIi0",
+   "url": "https://www.youtube.com/watch?v=p-7_wODQIi0",
+   "title": "When The Killer Is Friendly… | Sonic.EXE TD Animation",
+   "channel": "UnauthorizedArtz",
+   "duration": 21,
+   "followers": 18900,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 1015614,
+     "outlier": 53.7
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 53.7,
+   "speed": null
+  },
+  {
+   "id": "l62-NJ2ZmAw",
+   "url": "https://www.youtube.com/watch?v=l62-NJ2ZmAw",
+   "title": "HAKARI RAP SONG ♫ HIT THE JACKPOT - GameboyJones [Brazilian Phonk + Hakari Dance]",
+   "channel": "GameboyJones",
+   "duration": 132,
+   "followers": 549000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 26508682,
+     "outlier": 48.3
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 48.3,
+   "speed": null
+  },
+  {
+   "id": "RMoI8w-MJHE",
+   "url": "https://www.youtube.com/watch?v=RMoI8w-MJHE",
+   "title": "Poppy Playtime Chapter 5 - Game Trailer Remake",
+   "channel": "ZackNM",
+   "duration": 147,
+   "followers": 548,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 46946,
+     "outlier": 46.9
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 46.9,
+   "speed": null
+  },
+  {
+   "id": "Otu95t8idXY",
+   "url": "https://www.youtube.com/watch?v=Otu95t8idXY",
+   "title": "Custom Fortnite Comsetics | Doors Figure | Misc Cosmetics #PanBarrierSeries #fortnite",
+   "channel": "PanBarrier",
+   "duration": 67,
+   "followers": 8040,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 348732,
+     "outlier": 43.4
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 43.4,
+   "speed": null
+  },
+  {
+   "id": "ojvgR7nDyvk",
+   "url": "https://www.youtube.com/watch?v=ojvgR7nDyvk",
+   "title": "FNF Musical Memory - But Everyone Sings It 🎤 (Different Characters Sing It) VS Bunzo Bunny",
+   "channel": "NeirOnX",
+   "duration": 152,
+   "followers": 855000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 33125058,
+     "outlier": 38.7
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 38.7,
+   "speed": null
+  },
+  {
+   "id": "J-Yjyr6OM4Y",
+   "url": "https://www.youtube.com/watch?v=J-Yjyr6OM4Y",
+   "title": "the best fortnite clip you will ever see..",
+   "channel": "Scrubz",
+   "duration": 22,
+   "followers": 117000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 4201199,
+     "outlier": 35.9
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 35.9,
+   "speed": null
+  },
+  {
+   "id": "inxay5kEHsA",
+   "url": "https://www.youtube.com/watch?v=inxay5kEHsA",
+   "title": "Jones’ Inferno - Charlie’s Inferno | Fortnite Shattered Live Event Edit [Excuse Me Sir]",
+   "channel": "Skullzy",
+   "duration": 40,
+   "followers": 728,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 32871,
+     "outlier": 32.9
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 32.9,
+   "speed": null
+  },
+  {
+   "id": "2OWiR2ysukY",
+   "url": "https://www.youtube.com/watch?v=2OWiR2ysukY",
+   "title": "FREE FORTNITE CLIP PACK! 20+ CLIPS!",
+   "channel": "BadmiGame",
+   "duration": 41,
+   "followers": 8170,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 257609,
+     "outlier": 31.5
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 31.5,
+   "speed": null
+  },
+  {
+   "id": "alH13KnTUbI",
+   "url": "https://www.youtube.com/watch?v=alH13KnTUbI",
+   "title": "Custom Fortnite Skin | Murder Drones Cyn | Emote Batch 2 #murderdrones #fortnite",
+   "channel": "PanBarrier",
+   "duration": 164,
+   "followers": 8040,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 241642,
+     "outlier": 30.1
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 30.1,
+   "speed": null
+  },
+  {
+   "id": "d5jK8BB3Ra8",
+   "url": "https://www.youtube.com/watch?v=d5jK8BB3Ra8",
+   "title": "How to FIX EDITING BUG - Fortnite Chapter 7",
+   "channel": "Ayviate",
+   "duration": 124,
+   "followers": 1430,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 39057,
+     "outlier": 27.3
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 27.3,
+   "speed": null
+  },
+  {
+   "id": "ubB3jqt7xRE",
+   "url": "https://www.youtube.com/watch?v=ubB3jqt7xRE",
+   "title": "T³, Pomni and Jax | Fortnite: Out Of Time",
+   "channel": "PanBarrier",
+   "duration": 58,
+   "followers": 8040,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 217305,
+     "outlier": 27.0
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 27.0,
+   "speed": null
+  },
+  {
+   "id": "MGer6lCVYhg",
+   "url": "https://www.youtube.com/watch?v=MGer6lCVYhg",
+   "title": "Hopefully this reaches the OGs🫠… #fortnite #art #nostalgia",
+   "channel": "Nostalgia",
+   "duration": 13,
+   "followers": 1750,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 44887,
+     "outlier": 25.6
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 25.6,
+   "speed": null
+  },
+  {
+   "id": "9bp-8xnUVhk",
+   "url": "https://www.youtube.com/watch?v=9bp-8xnUVhk",
+   "title": "That One Christian Edit",
+   "channel": "MMA_INF",
+   "duration": 142,
+   "followers": 101000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 2556292,
+     "outlier": 25.3
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 25.3,
+   "speed": null
+  },
+  {
+   "id": "YfHBIBMgwG8",
+   "url": "https://www.youtube.com/watch?v=YfHBIBMgwG8",
+   "title": "YoungBoy Never Broke Again - Right Foot Creep (Official Fortnite Music Video) | GET GRIDDY EMOTE",
+   "channel": "Placcy",
+   "duration": 159,
+   "followers": 730000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 17784327,
+     "outlier": 24.4
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 24.4,
+   "speed": null
+  },
+  {
+   "id": "9zdBsiAdAGw",
+   "url": "https://www.youtube.com/watch?v=9zdBsiAdAGw",
+   "title": "How To Get Any Username In Fortnite! (2025 Easiest Tutorial!)",
+   "channel": "x_x",
+   "duration": 89,
+   "followers": 3250,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 78538,
+     "outlier": 24.2
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 24.2,
+   "speed": null
+  },
+  {
+   "id": "tAN5C3mbCtk",
+   "url": "https://www.youtube.com/watch?v=tAN5C3mbCtk",
+   "title": "What Parents See When Their Child Is Buying From The Item Shop",
+   "channel": "Kobes Shorts",
+   "duration": 75,
+   "followers": 499000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 10987181,
+     "outlier": 22.0
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 22.0,
+   "speed": null
+  },
+  {
+   "id": "16jQ-7eWIhg",
+   "url": "https://www.youtube.com/watch?v=16jQ-7eWIhg",
+   "title": "”New” squid game vault in fortnite #fortnite #fortniteclips",
+   "channel": "Zecyz Nostalgia",
+   "duration": 51,
+   "followers": 1850,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 39193,
+     "outlier": 21.2
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 21.2,
+   "speed": null
+  },
+  {
+   "id": "A4XNsR4relk",
+   "url": "https://www.youtube.com/watch?v=A4XNsR4relk",
+   "title": "Ring Door bell captures kid getting caught stealing candy on Halloween",
+   "channel": "Just Drip",
+   "duration": 10,
+   "followers": 724,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 20994,
+     "outlier": 21.0
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 21.0,
+   "speed": null
+  },
+  {
+   "id": "99FxagCl6TU",
+   "url": "https://www.youtube.com/watch?v=99FxagCl6TU",
+   "title": "APPLE Nineteen Eighty Four VS EPIC GAMES Nineteen Eighty Fortnite SIDE BY SIDE COMPARISON VIDEO!",
+   "channel": "Zeywerks",
+   "duration": 48,
+   "followers": 33600,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 701438,
+     "outlier": 20.9
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 20.9,
+   "speed": null
+  },
+  {
+   "id": "BD4HUISh0sM",
+   "url": "https://www.youtube.com/watch?v=BD4HUISh0sM",
+   "title": "LET ME OUT! FORTNITE MEME",
+   "channel": "Get chills",
+   "duration": 10,
+   "followers": 634,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 20772,
+     "outlier": 20.8
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 20.8,
+   "speed": null
+  },
+  {
+   "id": "smrd3b0UOmQ",
+   "url": "https://www.youtube.com/watch?v=smrd3b0UOmQ",
+   "title": "Verbalase meme trend #trending #verbalase #hazbinhotel",
+   "channel": "Jairsteel",
+   "duration": 8,
+   "followers": 25000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 509009,
+     "outlier": 20.4
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 20.4,
+   "speed": null
+  },
+  {
+   "id": "fy11D5i2eJk",
+   "url": "https://www.youtube.com/watch?v=fy11D5i2eJk",
+   "title": "DUMB DAYS",
+   "channel": "quikfv",
+   "duration": 141,
+   "followers": 544,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 20271,
+     "outlier": 20.3
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 20.3,
+   "speed": null
+  },
+  {
+   "id": "K71Tgkan9SM",
+   "url": "https://www.youtube.com/watch?v=K71Tgkan9SM",
+   "title": "I Hopped Into A Coffee Shop Official Video - Sarah Maddack",
+   "channel": "Sarah Maddack",
+   "duration": 62,
+   "followers": 303000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 5846002,
+     "outlier": 19.3
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 19.3,
+   "speed": null
+  },
+  {
+   "id": "lFmvUs29etc",
+   "url": "https://www.youtube.com/watch?v=lFmvUs29etc",
+   "title": "Teto in Fortnite",
+   "channel": "tostikiu",
+   "duration": 32,
+   "followers": 25400,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 487799,
+     "outlier": 19.2
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 19.2,
+   "speed": null
+  },
+  {
+   "id": "H8O3KgcRerA",
+   "url": "https://www.youtube.com/watch?v=H8O3KgcRerA",
+   "title": "Nick is the real griefer😂 #fortnite #fortniteclips #nickeh30",
+   "channel": "Zecyz Nostalgia",
+   "duration": 53,
+   "followers": 1850,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 34313,
+     "outlier": 18.5
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 18.5,
+   "speed": null
+  },
+  {
+   "id": "ucomBZWA_rY",
+   "url": "https://www.youtube.com/watch?v=ucomBZWA_rY",
+   "title": "Custom Fortnite Skin | Murder Drones Cyn | Birdbrain #murderdrones #fortnite",
+   "channel": "PanBarrier",
+   "duration": 26,
+   "followers": 8040,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 144224,
+     "outlier": 17.9
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 17.9,
+   "speed": null
+  },
+  {
+   "id": "Oqw9Xnzhrw4",
+   "url": "https://www.youtube.com/watch?v=Oqw9Xnzhrw4",
+   "title": "How to check how much your Fortnite account is worth?",
+   "channel": "VideoGamer",
+   "duration": 48,
+   "followers": 4380,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 71146,
+     "outlier": 16.2
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 16.2,
+   "speed": null
+  },
+  {
+   "id": "fioL3t41cAE",
+   "url": "https://www.youtube.com/watch?v=fioL3t41cAE",
+   "title": "Fortnite Chapter 2 Memories bye chapter 2 😔",
+   "channel": "Just Drip",
+   "duration": 47,
+   "followers": 724,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 15502,
+     "outlier": 15.5
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 15.5,
+   "speed": null
+  },
+  {
+   "id": "MPZEAUajN4s",
+   "url": "https://www.youtube.com/watch?v=MPZEAUajN4s",
+   "title": "Fortnite - Chicken Wing It (Official Fortnite Music Video) | The Chicken Wing Beat | NEW EMOTE",
+   "channel": "Placcy",
+   "duration": 133,
+   "followers": 730000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 11161575,
+     "outlier": 15.3
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 15.3,
+   "speed": null
+  },
+  {
+   "id": "g1TCR7DorNU",
+   "url": "https://www.youtube.com/watch?v=g1TCR7DorNU",
+   "title": "Godzilla Evolved Arrives in Fortnite - Cinematic trailer",
+   "channel": "FeraalsVFX",
+   "duration": 56,
+   "followers": 181000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 2711908,
+     "outlier": 15.0
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 15.0,
+   "speed": null
+  },
+  {
+   "id": "bakmFoD8cgs",
+   "url": "https://www.youtube.com/watch?v=bakmFoD8cgs",
+   "title": "How to get Any NAME In Fortnite (UPDATED 2026)",
+   "channel": "Klixc FPS",
+   "duration": 75,
+   "followers": 425,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 14352,
+     "outlier": 14.4
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 14.4,
+   "speed": null
+  },
+  {
+   "id": "YI4zi1tb8XM",
+   "url": "https://www.youtube.com/watch?v=YI4zi1tb8XM",
+   "title": "Fortnite: Out of Time if it was Well Written. (TADC Edit)",
+   "channel": "Poké681",
+   "duration": 122,
+   "followers": 41200,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 587585,
+     "outlier": 14.3
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 14.3,
+   "speed": null
+  },
+  {
+   "id": "QFs5-QrVPtk",
+   "url": "https://www.youtube.com/watch?v=QFs5-QrVPtk",
+   "title": "Best Pistols in Fortnite👀",
+   "channel": "Nostalgia Focus",
+   "duration": 11,
+   "followers": 128000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 1791169,
+     "outlier": 14.0
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 14.0,
+   "speed": null
+  },
+  {
+   "id": "YCVXe5ZmZrs",
+   "url": "https://www.youtube.com/watch?v=YCVXe5ZmZrs",
+   "title": "Leviathan - Chug Jug With You (Fortnite Music Video) | Number One Victory Royale..",
+   "channel": "Placcy",
+   "duration": 111,
+   "followers": 730000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 9722597,
+     "outlier": 13.3
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 13.3,
+   "speed": null
+  },
+  {
+   "id": "KL8Ry0PTv2c",
+   "url": "https://www.youtube.com/watch?v=KL8Ry0PTv2c",
+   "title": "Only the real OGs will see this #ogfortnite #fortnite",
+   "channel": "Nostalgia",
+   "duration": 12,
+   "followers": 1750,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 23346,
+     "outlier": 13.3
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 13.3,
+   "speed": null
+  },
+  {
+   "id": "atrHqbFc_7Y",
+   "url": "https://www.youtube.com/watch?v=atrHqbFc_7Y",
+   "title": "Fortnite Chapter End events In a Nutshell (Ch1 - Ch7) P4 #shorts #fortnite",
+   "channel": "SlayBet",
+   "duration": 54,
+   "followers": 13600,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 180671,
+     "outlier": 13.3
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 13.3,
+   "speed": null
+  },
+  {
+   "id": "C5m_-oSaXPg",
+   "url": "https://www.youtube.com/watch?v=C5m_-oSaXPg",
+   "title": "Tutorial on how to fix the new *can’t pull out builds* bug (chapter 7 season 4)",
+   "channel": "Zappybruf",
+   "duration": 33,
+   "followers": 365,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 13195,
+     "outlier": 13.2
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 13.2,
+   "speed": null
+  },
+  {
+   "id": "pAmqH8rqMco",
+   "url": "https://www.youtube.com/watch?v=pAmqH8rqMco",
+   "title": "Basically the Spice skin (fortnite animation)",
+   "channel": "Siris the virus",
+   "duration": 8,
+   "followers": 64100,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 848633,
+     "outlier": 13.2
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 13.2,
+   "speed": null
+  },
+  {
+   "id": "5fPyuaQH7pk",
+   "url": "https://www.youtube.com/watch?v=5fPyuaQH7pk",
+   "title": "All Character Introduction Animations (Fortnite Chapter 2 Season 2)",
+   "channel": "Perfect Score",
+   "duration": 110,
+   "followers": 853000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 11018351,
+     "outlier": 12.9
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 12.9,
+   "speed": null
+  },
+  {
+   "id": "bVHjMgTms9c",
+   "url": "https://www.youtube.com/watch?v=bVHjMgTms9c",
+   "title": "Evolution of Sonic the Hedgehog Movie Titles (2020–2030)",
+   "channel": "The Yeti",
+   "duration": 116,
+   "followers": 99000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 1241301,
+     "outlier": 12.5
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 12.5,
+   "speed": null
+  },
+  {
+   "id": "rDmnClt__f8",
+   "url": "https://www.youtube.com/watch?v=rDmnClt__f8",
+   "title": "A Fortnite Montage But I Miss Every Clip... (Idea From Blizzard)",
+   "channel": "Wxddles",
+   "duration": 67,
+   "followers": 1420,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 17538,
+     "outlier": 12.4
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 12.4,
+   "speed": null
+  },
+  {
+   "id": "IE8o9LFercA",
+   "url": "https://www.youtube.com/watch?v=IE8o9LFercA",
+   "title": "Sonic Adventure 2 (OVA) | Short animation",
+   "channel": "kotoriyrisuet",
+   "duration": 127,
+   "followers": 52700,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 605149,
+     "outlier": 11.5
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 11.5,
+   "speed": null
+  },
+  {
+   "id": "qPuEwl7Wggc",
+   "url": "https://www.youtube.com/watch?v=qPuEwl7Wggc",
+   "title": "OBSESSICA",
+   "channel": "POKIA",
+   "duration": 17,
+   "followers": 129000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 1460254,
+     "outlier": 11.3
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 11.3,
+   "speed": null
+  },
+  {
+   "id": "AvUq65q6Mas",
+   "url": "https://www.youtube.com/watch?v=AvUq65q6Mas",
+   "title": "Tighten that fabric",
+   "channel": "Telepurte",
+   "duration": 4,
+   "followers": 2520000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 28309509,
+     "outlier": 11.2
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 11.2,
+   "speed": null
+  },
+  {
+   "id": "CCJ8fW4esjg",
+   "url": "https://www.youtube.com/watch?v=CCJ8fW4esjg",
+   "title": "Stay 💔 (ft. FNCS Champion)",
+   "channel": "Pham",
+   "duration": 119,
+   "followers": 375000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 4016553,
+     "outlier": 10.7
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 10.7,
+   "speed": null
+  },
+  {
+   "id": "AkJYdRGu14Y",
+   "url": "https://www.youtube.com/watch?v=AkJYdRGu14Y",
+   "title": "Fortnite Battlepass Freestyle",
+   "channel": "Abdul Cisse",
+   "duration": 35,
+   "followers": 678000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 6605388,
+     "outlier": 9.7
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 9.7,
+   "speed": null
+  },
+  {
+   "id": "WxH7CKxF-Ac",
+   "url": "https://www.youtube.com/watch?v=WxH7CKxF-Ac",
+   "title": "House of Memories - Fortnite Cinematic Montage",
+   "channel": "MaKo",
+   "duration": 145,
+   "followers": 126,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 9511,
+     "outlier": 9.5
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 9.5,
+   "speed": null
+  },
+  {
+   "id": "b3zzIXu3FmQ",
+   "url": "https://www.youtube.com/watch?v=b3zzIXu3FmQ",
+   "title": "Monkey D. Luffy does the Griddy in Fortnite",
+   "channel": "i0 Kuny",
+   "duration": 66,
+   "followers": 17600,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 164286,
+     "outlier": 9.3
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 9.3,
+   "speed": null
+  },
+  {
+   "id": "4E7j8fVJb4A",
+   "url": "https://www.youtube.com/watch?v=4E7j8fVJb4A",
+   "title": "Chapter 2 memories.",
+   "channel": "WaynePlaysGames",
+   "duration": 101,
+   "followers": 553,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 8868,
+     "outlier": 8.9
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 8.9,
+   "speed": null
+  },
+  {
+   "id": "qGYBcSJ33sE",
+   "url": "https://www.youtube.com/watch?v=qGYBcSJ33sE",
+   "title": "Prime 3.0 Melee All Variants in-game Showcase // #valorant",
+   "channel": "MetaSCREAM",
+   "duration": 11,
+   "followers": 11600,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 100712,
+     "outlier": 8.7
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 8.7,
+   "speed": null
+  },
+  {
+   "id": "qJ72aYQLZTs",
+   "url": "https://www.youtube.com/watch?v=qJ72aYQLZTs",
+   "title": "RIP Fortnite Battle Bus Driver  | Tribute & Memories Inside the Bus.",
+   "channel": "DarkPrime Tube",
+   "duration": 56,
+   "followers": 1330,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 11254,
+     "outlier": 8.5
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 8.5,
+   "speed": null
+  },
+  {
+   "id": "BmSgsuNEIp8",
+   "url": "https://www.youtube.com/watch?v=BmSgsuNEIp8",
+   "title": "\"I wish I could go back\"🥹 | Russell Westbrook Edit",
+   "channel": "aiyuk",
+   "duration": 20,
+   "followers": 12600,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 106029,
+     "outlier": 8.4
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 8.4,
+   "speed": null
+  },
+  {
+   "id": "ZSqivxbIeOg",
+   "url": "https://www.youtube.com/watch?v=ZSqivxbIeOg",
+   "title": "Party Girl 💃 (OG Fortnite Montage)",
+   "channel": "Lof",
+   "duration": 101,
+   "followers": 309000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 2573894,
+     "outlier": 8.3
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 8.3,
+   "speed": null
+  },
+  {
+   "id": "6YzVY1y1Gmc",
+   "url": "https://www.youtube.com/watch?v=6YzVY1y1Gmc",
+   "title": "FIX ESP-DIST-001 error in Fortnite on Switch by clearing the cache",
+   "channel": "iPhoneGeek me",
+   "duration": 74,
+   "followers": 81500,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 656176,
+     "outlier": 8.1
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 8.1,
+   "speed": null
+  },
+  {
+   "id": "KxX-gPx90Z8",
+   "url": "https://www.youtube.com/watch?v=KxX-gPx90Z8",
+   "title": "Jax from The Amazing Digital Circus puts on a finale in Fortnite?",
+   "channel": "i0 Kuny",
+   "duration": 174,
+   "followers": 17600,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 133585,
+     "outlier": 7.6
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 7.6,
+   "speed": null
+  },
+  {
+   "id": "TLmqGGI_GO4",
+   "url": "https://www.youtube.com/watch?v=TLmqGGI_GO4",
+   "title": "Rest in Peace Little Bro - Kobe Bryant x Michael Jordan Edit | VØJ & Narvent - Memory Reboot",
+   "channel": "aiyuk",
+   "duration": 60,
+   "followers": 12600,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 95885,
+     "outlier": 7.6
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 7.6,
+   "speed": null
+  },
+  {
+   "id": "4WKc4vIISxQ",
+   "url": "https://www.youtube.com/watch?v=4WKc4vIISxQ",
+   "title": "RABBIT RAIDER MEETS BUNNY BRAWLER *FORTNITE SEASON 6 SHORT FILM*",
+   "channel": "Fortnite Short Films Central",
+   "duration": 168,
+   "followers": 419,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 7261,
+     "outlier": 7.3
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 7.3,
+   "speed": null
+  },
+  {
+   "id": "jwDKcsbkyiw",
+   "url": "https://www.youtube.com/watch?v=jwDKcsbkyiw",
+   "title": "Saying Goodbye To Every Location In Fortnite",
+   "channel": "Kobes Shorts",
+   "duration": 65,
+   "followers": 499000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 3448037,
+     "outlier": 6.9
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 6.9,
+   "speed": null
+  },
+  {
+   "id": "fuyMzV5xBzY",
+   "url": "https://www.youtube.com/watch?v=fuyMzV5xBzY",
+   "title": "KEBOU - On M'appelle L'ovni // Parodie Fortnite // 2018",
+   "channel": "Kebou",
+   "duration": 128,
+   "followers": 1130000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 7510344,
+     "outlier": 6.6
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 6.6,
+   "speed": null
+  },
+  {
+   "id": "opU031Pca2U",
+   "url": "https://www.youtube.com/watch?v=opU031Pca2U",
+   "title": "I Hit This Clip in Roblox..",
+   "channel": "Brux",
+   "duration": 40,
+   "followers": 825000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 5460820,
+     "outlier": 6.6
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 6.6,
+   "speed": null
+  },
+  {
+   "id": "v5E6d3prLNk",
+   "url": "https://www.youtube.com/watch?v=v5E6d3prLNk",
+   "title": "Is This Real?",
+   "channel": "Kobes Shorts",
+   "duration": 99,
+   "followers": 499000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 2847506,
+     "outlier": 5.7
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 5.7,
+   "speed": null
+  },
+  {
+   "id": "vIpSXh0lDC8",
+   "url": "https://www.youtube.com/watch?v=vIpSXh0lDC8",
+   "title": "Trippie Redd - Drop In (Official Fortnite Music Video) New Squash & Stretch Emote!!",
+   "channel": "RageQuit Bitt",
+   "duration": 128,
+   "followers": 487000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 2720965,
+     "outlier": 5.6
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 5.6,
+   "speed": null
+  },
+  {
+   "id": "-Pe6es-r4_0",
+   "url": "https://www.youtube.com/watch?v=-Pe6es-r4_0",
+   "title": "Evori Dreamwings 2.0 Is Coming? // #valorant",
+   "channel": "MetaSCREAM",
+   "duration": 27,
+   "followers": 11600,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 63371,
+     "outlier": 5.5
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 5.5,
+   "speed": null
+  },
+  {
+   "id": "l505F9M-2rk",
+   "url": "https://www.youtube.com/watch?v=l505F9M-2rk",
+   "title": "Fortnite - Throw That Mf (Official Fortnite Music VIdeo) BTTMFRN TREND",
+   "channel": "Placcy",
+   "duration": 89,
+   "followers": 730000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 3925331,
+     "outlier": 5.4
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 5.4,
+   "speed": null
+  },
+  {
+   "id": "wgekl_oNT2U",
+   "url": "https://www.youtube.com/watch?v=wgekl_oNT2U",
+   "title": "OG Roblox Songs or New?! Play these sounds with the Kartier Keyboard @DJ_Kartier",
+   "channel": "Tunetastic",
+   "duration": 87,
+   "followers": 1690000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 9051531,
+     "outlier": 5.4
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 5.4,
+   "speed": null
+  },
+  {
+   "id": "CeA09EVKw40",
+   "url": "https://www.youtube.com/watch?v=CeA09EVKw40",
+   "title": "Nah this is actually creepy💀",
+   "channel": "Nostalgia Focus",
+   "duration": 13,
+   "followers": 128000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 661007,
+     "outlier": 5.2
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 5.2,
+   "speed": null
+  },
+  {
+   "id": "vvFfpLkM3vo",
+   "url": "https://www.youtube.com/watch?v=vvFfpLkM3vo",
+   "title": "\"Both Of My Parents Failed To Show Up\" | Doofenshmirtz Edit | Restless (Instrumental) | #CapCut",
+   "channel": "Tob",
+   "duration": 37,
+   "followers": 5640,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 29211,
+     "outlier": 5.2
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 5.2,
+   "speed": null
+  },
+  {
+   "id": "M52gsFMrv84",
+   "url": "https://www.youtube.com/watch?v=M52gsFMrv84",
+   "title": "Kamehameha Mythic Is OP In Fortnite x Dragon Ball",
+   "channel": "Kobes Shorts",
+   "duration": 100,
+   "followers": 499000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 2324469,
+     "outlier": 4.7
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 4.7,
+   "speed": null
+  },
+  {
+   "id": "L-cmZbv0-ow",
+   "url": "https://www.youtube.com/watch?v=L-cmZbv0-ow",
+   "title": "Lara Croft: Tomb Raider (2001) Cast & Set 🔫 Then vs Now (2026) Latest Selfies 🔫 Action Legend",
+   "channel": "DeimCast",
+   "duration": 127,
+   "followers": 7970,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 37803,
+     "outlier": 4.7
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 4.7,
+   "speed": null
+  },
+  {
+   "id": "KsLz6M-TWhY",
+   "url": "https://www.youtube.com/watch?v=KsLz6M-TWhY",
+   "title": "Fortnite Chapter 5 Season 1 Nostalgia Edit (Song- I'm God)",
+   "channel": "Zecyz Nostalgia",
+   "duration": 62,
+   "followers": 1850,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 8519,
+     "outlier": 4.6
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 4.6,
+   "speed": null
+  },
+  {
+   "id": "ZVGktAl7kXY",
+   "url": "https://www.youtube.com/watch?v=ZVGktAl7kXY",
+   "title": "Are you sure you want to delete ALL your Fortnite memories?",
+   "channel": "s1ghf1y",
+   "duration": 59,
+   "followers": 3110,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 14212,
+     "outlier": 4.6
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 4.6,
+   "speed": null
+  },
+  {
+   "id": "YmmdTc2g3aA",
+   "url": "https://www.youtube.com/watch?v=YmmdTc2g3aA",
+   "title": "Big Dill - Runamok (Official Fortnite Music Video)",
+   "channel": "G_WICK",
+   "duration": 146,
+   "followers": 34000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 150419,
+     "outlier": 4.4
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 4.4,
+   "speed": null
+  },
+  {
+   "id": "k1sVG9A8aGc",
+   "url": "https://www.youtube.com/watch?v=k1sVG9A8aGc",
+   "title": "you are actually fat.",
+   "channel": "eclipsebornmdv",
+   "duration": 12,
+   "followers": 42200,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 179939,
+     "outlier": 4.3
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 4.3,
+   "speed": null
+  },
+  {
+   "id": "MZivxNDzuf4",
+   "url": "https://www.youtube.com/watch?v=MZivxNDzuf4",
+   "title": "Why Epic Games Will Never Bring Back The OG Fortnite Movement.",
+   "channel": "Bashio TV",
+   "duration": 171,
+   "followers": 2260,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 9274,
+     "outlier": 4.1
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 4.1,
+   "speed": null
+  },
+  {
+   "id": "AQXC4l28OiU",
+   "url": "https://www.youtube.com/watch?v=AQXC4l28OiU",
+   "title": "If Fortnite Released on the Wii..",
+   "channel": "Brux",
+   "duration": 51,
+   "followers": 825000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 3368692,
+     "outlier": 4.1
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 4.1,
+   "speed": null
+  },
+  {
+   "id": "x2HVsjobzoo",
+   "url": "https://www.youtube.com/watch?v=x2HVsjobzoo",
+   "title": "I Spectated A Default Flexing His Edits",
+   "channel": "Kobes Shorts",
+   "duration": 144,
+   "followers": 499000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 2055951,
+     "outlier": 4.1
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 4.1,
+   "speed": null
+  },
+  {
+   "id": "-CaUkBzEsQE",
+   "url": "https://www.youtube.com/watch?v=-CaUkBzEsQE",
+   "title": "2011X crash out (Sonic.exe / Outcome memories animation)",
+   "channel": "DarkDreams",
+   "duration": 24,
+   "followers": 57800,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 224811,
+     "outlier": 3.9
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 3.9,
+   "speed": null
+  },
+  {
+   "id": "_TnAzrSx9CM",
+   "url": "https://www.youtube.com/watch?v=_TnAzrSx9CM",
+   "title": "Fortnite Chapter 7’s Map Changes are Absolutely INSANE! #fortnite #fortnitechapter7",
+   "channel": "SlayBet",
+   "duration": 30,
+   "followers": 13600,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 53418,
+     "outlier": 3.9
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 3.9,
+   "speed": null
+  },
+  {
+   "id": "Cjh_IypSlV4",
+   "url": "https://www.youtube.com/watch?v=Cjh_IypSlV4",
+   "title": "OUTCOME MEMORIES UST- Giri-Giri Dansu Duo Emote | Outcome Memories #outcomememories #sonicexe #sonic",
+   "channel": "Monotono",
+   "duration": 26,
+   "followers": 11000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 41289,
+     "outlier": 3.8
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 3.8,
+   "speed": null
+  },
+  {
+   "id": "WU9wahvX104",
+   "url": "https://www.youtube.com/watch?v=WU9wahvX104",
+   "title": "Fortnite battle pass song",
+   "channel": "FriendlyMachine",
+   "duration": 22,
+   "followers": 2540000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 9318669,
+     "outlier": 3.7
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 3.7,
+   "speed": null
+  },
+  {
+   "id": "KkUt5bxxAmY",
+   "url": "https://www.youtube.com/watch?v=KkUt5bxxAmY",
+   "title": "An Even EVEN Smaller Version of Fortnite Reload/Blitz (FN Map Concept) #shorts #fortnite",
+   "channel": "SlayBet",
+   "duration": 28,
+   "followers": 13600,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 50495,
+     "outlier": 3.7
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 3.7,
+   "speed": null
+  },
+  {
+   "id": "smWj2poR-wQ",
+   "url": "https://www.youtube.com/watch?v=smWj2poR-wQ",
+   "title": "Fortnite - Copines (Fortnite Music Video) Aya Nakamura - Copines",
+   "channel": "Placcy",
+   "duration": 160,
+   "followers": 730000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 2655160,
+     "outlier": 3.6
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 3.6,
+   "speed": null
+  },
+  {
+   "id": "oEyifiFrhFU",
+   "url": "https://www.youtube.com/watch?v=oEyifiFrhFU",
+   "title": "VERITY x MEMES",
+   "channel": "SuperKek",
+   "duration": 81,
+   "followers": 1180000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 4119683,
+     "outlier": 3.5
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 3.5,
+   "speed": null
+  },
+  {
+   "id": "nFXeIH-zZF4",
+   "url": "https://www.youtube.com/watch?v=nFXeIH-zZF4",
+   "title": "I Did Take The L To The Last Player In Fortnite",
+   "channel": "Kobes Shorts",
+   "duration": 90,
+   "followers": 499000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 1757496,
+     "outlier": 3.5
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 3.5,
+   "speed": null
+  },
+  {
+   "id": "-NHohZUB1ts",
+   "url": "https://www.youtube.com/watch?v=-NHohZUB1ts",
+   "title": "How To Do INFINITE Quad Edits In Fortnite!",
+   "channel": "Intangible",
+   "duration": 128,
+   "followers": 35600,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 124712,
+     "outlier": 3.5
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 3.5,
+   "speed": null
+  },
+  {
+   "id": "ygsX3cNgfwU",
+   "url": "https://www.youtube.com/watch?v=ygsX3cNgfwU",
+   "title": "How to Turn On Aim Assist in Fortnite 2025 - Aim Assist Setting (PS4, PS5, Xbox, Switch, PC, Mobile)",
+   "channel": "Th3Havoc",
+   "duration": 45,
+   "followers": 89900,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 301790,
+     "outlier": 3.4
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 3.4,
+   "speed": null
+  },
+  {
+   "id": "EpTbkuONJ9Y",
+   "url": "https://www.youtube.com/watch?v=EpTbkuONJ9Y",
+   "title": "[Locked Video]",
+   "channel": "ContANT",
+   "duration": 40,
+   "followers": 1000000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 3423534,
+     "outlier": 3.4
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 3.4,
+   "speed": null
+  },
+  {
+   "id": "-8UYXMq_hRE",
+   "url": "https://www.youtube.com/watch?v=-8UYXMq_hRE",
+   "title": "This Is Totally One Of My Best Shots",
+   "channel": "Kobes Shorts",
+   "duration": 39,
+   "followers": 499000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 1590197,
+     "outlier": 3.2
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 3.2,
+   "speed": null
+  },
+  {
+   "id": "IsOYowkEXFQ",
+   "url": "https://www.youtube.com/watch?v=IsOYowkEXFQ",
+   "title": "Prime 3.0 Melee All Animations in-game Look // #valorant",
+   "channel": "MetaSCREAM",
+   "duration": 18,
+   "followers": 11600,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 35880,
+     "outlier": 3.1
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 3.1,
+   "speed": null
+  },
+  {
+   "id": "NrLwRVpuMns",
+   "url": "https://www.youtube.com/watch?v=NrLwRVpuMns",
+   "title": "IShowSpeed Reacts To His Fortnite Emote! 🤩",
+   "channel": "itsRabies",
+   "duration": 32,
+   "followers": 306000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 894555,
+     "outlier": 2.9
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 2.9,
+   "speed": null
+  },
+  {
+   "id": "fmiLxl7iMLY",
+   "url": "https://www.youtube.com/watch?v=fmiLxl7iMLY",
+   "title": "Fortnite Chapter 5 Season 1 Nostalgia Edit (When I’m back in Chicago)",
+   "channel": "Zecyz Nostalgia",
+   "duration": 62,
+   "followers": 1850,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 5454,
+     "outlier": 2.9
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 2.9,
+   "speed": null
+  },
+  {
+   "id": "0itcKx3uDps",
+   "url": "https://www.youtube.com/watch?v=0itcKx3uDps",
+   "title": "\"Back in Chicago\"🥹🥲 | Derrick Rose Edit",
+   "channel": "aiyuk",
+   "duration": 59,
+   "followers": 12600,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 34808,
+     "outlier": 2.8
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 2.8,
+   "speed": null
+  },
+  {
+   "id": "xI3rdNOLp3U",
+   "url": "https://www.youtube.com/watch?v=xI3rdNOLp3U",
+   "title": "goodbye 2022, welcome 2023",
+   "channel": "Alexa Real",
+   "duration": 45,
+   "followers": 4430000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 11964784,
+     "outlier": 2.7
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 2.7,
+   "speed": null
+  },
+  {
+   "id": "53485ZbOXf4",
+   "url": "https://www.youtube.com/watch?v=53485ZbOXf4",
+   "title": "PORT-A-FORT | NEW ITEM",
+   "channel": "Fortnite",
+   "duration": 19,
+   "followers": 13900000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 37774411,
+     "outlier": 2.7
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 2.7,
+   "speed": null
+  },
+  {
+   "id": "-7jkAO2v6Xs",
+   "url": "https://www.youtube.com/watch?v=-7jkAO2v6Xs",
+   "title": "Are Fortnite Commercials Realistic?",
+   "channel": "Kobes Shorts",
+   "duration": 99,
+   "followers": 499000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 1326015,
+     "outlier": 2.7
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 2.7,
+   "speed": null
+  },
+  {
+   "id": "1SiEInrlae0",
+   "url": "https://www.youtube.com/watch?v=1SiEInrlae0",
+   "title": "Godzilla 👹 (OG Fortnite)",
+   "channel": "Dodoeu",
+   "duration": 63,
+   "followers": 1410000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 3625359,
+     "outlier": 2.6
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 2.6,
+   "speed": null
+  },
+  {
+   "id": "_ua3_H-nQjw",
+   "url": "https://www.youtube.com/watch?v=_ua3_H-nQjw",
+   "title": "What happened to THE FOUNDATION?! #shorts #Fortnite",
+   "channel": "SlayBet",
+   "duration": 67,
+   "followers": 13600,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 35970,
+     "outlier": 2.6
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 2.6,
+   "speed": null
+  },
+  {
+   "id": "xRktSojLWkc",
+   "url": "https://www.youtube.com/watch?v=xRktSojLWkc",
+   "title": "Custom Fortnite Skin | Murder Drones Cyn | Emote Batch 3 #murderdrones #fortnite",
+   "channel": "PanBarrier",
+   "duration": 166,
+   "followers": 8040,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 21117,
+     "outlier": 2.6
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 2.6,
+   "speed": null
+  },
+  {
+   "id": "DhLPWw4qNEQ",
+   "url": "https://www.youtube.com/watch?v=DhLPWw4qNEQ",
+   "title": "Fortnite Made A HUGE Mistake 😡",
+   "channel": "itsRabies",
+   "duration": 31,
+   "followers": 306000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 731166,
+     "outlier": 2.4
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 2.4,
+   "speed": null
+  },
+  {
+   "id": "XXHyVeoEVrY",
+   "url": "https://www.youtube.com/watch?v=XXHyVeoEVrY",
+   "title": "How to fix Fortnite Memory Reached Critical Level error | Fortnite Memory Reached Critical Level",
+   "channel": "MetaSCREAM",
+   "duration": 127,
+   "followers": 11600,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 27845,
+     "outlier": 2.4
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 2.4,
+   "speed": null
+  },
+  {
+   "id": "bh3geQIyNnE",
+   "url": "https://www.youtube.com/watch?v=bh3geQIyNnE",
+   "title": "Kyrie Irving x Unlike Me",
+   "channel": "aiyuk",
+   "duration": 17,
+   "followers": 12600,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 29718,
+     "outlier": 2.4
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 2.4,
+   "speed": null
+  },
+  {
+   "id": "NVB3JHq8L-A",
+   "url": "https://www.youtube.com/watch?v=NVB3JHq8L-A",
+   "title": "When a Wolf runied your snipe😑😭| 1 hp  | fortnite shorts",
+   "channel": "RavioTV shorts and clips ",
+   "duration": 25,
+   "followers": 5460,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 11917,
+     "outlier": 2.2
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 2.2,
+   "speed": null
+  },
+  {
+   "id": "TRUF2iPQohE",
+   "url": "https://www.youtube.com/watch?v=TRUF2iPQohE",
+   "title": "Whoever Survives Longer, Wins",
+   "channel": "Kobes Shorts",
+   "duration": 114,
+   "followers": 499000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 1114211,
+     "outlier": 2.2
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 2.2,
+   "speed": null
+  },
+  {
+   "id": "gH1oZUnOxi0",
+   "url": "https://www.youtube.com/watch?v=gH1oZUnOxi0",
+   "title": "How To Edit Builds In Fortnite Nintendo Switch",
+   "channel": "Simon Explains",
+   "duration": 58,
+   "followers": 14900,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 32625,
+     "outlier": 2.2
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 2.2,
+   "speed": null
+  },
+  {
+   "id": "uPEEkWG5nkc",
+   "url": "https://www.youtube.com/watch?v=uPEEkWG5nkc",
+   "title": "What if Michael Jackson made It's me, It's Verity #verity #michaeljackson #flstudio #sinisterminds",
+   "channel": "Hamcs6",
+   "duration": 35,
+   "followers": 16300,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 36645,
+     "outlier": 2.2
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 2.2,
+   "speed": null
+  },
+  {
+   "id": "ZzSbO2jZTu0",
+   "url": "https://www.youtube.com/watch?v=ZzSbO2jZTu0",
+   "title": "Old Fortnite | Fortnite Nostalgia Edit",
+   "channel": "Nostalgia Focus",
+   "duration": 33,
+   "followers": 128000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 273325,
+     "outlier": 2.1
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 2.1,
+   "speed": null
+  },
+  {
+   "id": "n_hxv_wsgmM",
+   "url": "https://www.youtube.com/watch?v=n_hxv_wsgmM",
+   "title": "Can more higher buildings stop Fortnite Kevin the Cube? #shorts",
+   "channel": "GPDUDE",
+   "duration": 31,
+   "followers": 16500,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 35220,
+     "outlier": 2.1
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 2.1,
+   "speed": null
+  },
+  {
+   "id": "9Ay_BE8PKIc",
+   "url": "https://www.youtube.com/watch?v=9Ay_BE8PKIc",
+   "title": "This Might Be The Dumbest Fortnite Player You'll See",
+   "channel": "Kobes Shorts",
+   "duration": 51,
+   "followers": 499000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 1053152,
+     "outlier": 2.1
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 2.1,
+   "speed": null
+  },
+  {
+   "id": "DM2v2ioTKyI",
+   "url": "https://www.youtube.com/watch?v=DM2v2ioTKyI",
+   "title": "I brought back every movement to see which is the best…",
+   "channel": "MrTimmy",
+   "duration": 101,
+   "followers": 19500,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 40881,
+     "outlier": 2.1
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 2.1,
+   "speed": null
+  },
+  {
+   "id": "DHQ5hT-so-k",
+   "url": "https://www.youtube.com/watch?v=DHQ5hT-so-k",
+   "title": "I will make you PEE in 7 seconds! (Real)",
+   "channel": "Jokix",
+   "duration": 73,
+   "followers": 815000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 1706275,
+     "outlier": 2.1
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 2.1,
+   "speed": null
+  },
+  {
+   "id": "W9M3koUkNFs",
+   "url": "https://www.youtube.com/watch?v=W9M3koUkNFs",
+   "title": "Nostalgic Fortnite Edit [ Memory Reboot ] | #edit #fortnite #nostalgia",
+   "channel": "Tob",
+   "duration": 34,
+   "followers": 5640,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 11486,
+     "outlier": 2.0
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 2.0,
+   "speed": null
+  },
+  {
+   "id": "Xyf0XT0oRkI",
+   "url": "https://www.youtube.com/watch?v=Xyf0XT0oRkI",
+   "title": "Fortnite Players With 0 IQ",
+   "channel": "Kobes Shorts",
+   "duration": 58,
+   "followers": 499000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 976037,
+     "outlier": 2.0
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 2.0,
+   "speed": null
+  },
+  {
+   "id": "ydKcG_wC-xU",
+   "url": "https://www.youtube.com/watch?v=ydKcG_wC-xU",
+   "title": "EYUH 😩 (Fortnite Montage)",
+   "channel": "Pham",
+   "duration": 116,
+   "followers": 375000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 742572,
+     "outlier": 2.0
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 2.0,
+   "speed": null
+  },
+  {
+   "id": "0I4YCdL_CEI",
+   "url": "https://www.youtube.com/watch?v=0I4YCdL_CEI",
+   "title": "Toothless dancing at various famous locations",
+   "channel": "Kadz",
+   "duration": 42,
+   "followers": 1600000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 3142798,
+     "outlier": 2.0
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 2.0,
+   "speed": null
+  },
+  {
+   "id": "sKURoslTCvc",
+   "url": "https://www.youtube.com/watch?v=sKURoslTCvc",
+   "title": "Prime 3.0 Kunai vs Champions 2023 Kunai Comparison // #valorant",
+   "channel": "MetaSCREAM",
+   "duration": 18,
+   "followers": 11600,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 22527,
+     "outlier": 1.9
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 1.9,
+   "speed": null
+  },
+  {
+   "id": "7runU8RACUc",
+   "url": "https://www.youtube.com/watch?v=7runU8RACUc",
+   "title": "DELTARUNE - Need a Hero!? [ Need a Hand!? Sonic Mix] #deltarune  #undertale #sonicthehedgehog",
+   "channel": "Monotono",
+   "duration": 47,
+   "followers": 11000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 20976,
+     "outlier": 1.9
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 1.9,
+   "speed": null
+  },
+  {
+   "id": "OM_QJkD-Mr8",
+   "url": "https://www.youtube.com/watch?v=OM_QJkD-Mr8",
+   "title": "Fortnite X Avengers: Endgame Trailer",
+   "channel": "Fortnite",
+   "duration": 27,
+   "followers": 13900000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 24930721,
+     "outlier": 1.8
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 1.8,
+   "speed": null
+  },
+  {
+   "id": "5brfTL38Ev8",
+   "url": "https://www.youtube.com/watch?v=5brfTL38Ev8",
+   "title": "I Gave A Fortnite Bot The Win & Here's What I Found",
+   "channel": "Kobes Shorts",
+   "duration": 143,
+   "followers": 499000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 907197,
+     "outlier": 1.8
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 1.8,
+   "speed": null
+  },
+  {
+   "id": "4t9WN_orqPw",
+   "url": "https://www.youtube.com/watch?v=4t9WN_orqPw",
+   "title": "Schmoovin is now an actual emote | Outcome Memories #sonic #outcomememories",
+   "channel": "Monotono",
+   "duration": 13,
+   "followers": 11000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 20238,
+     "outlier": 1.8
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 1.8,
+   "speed": null
+  },
+  {
+   "id": "AyVOkCtMRY4",
+   "url": "https://www.youtube.com/watch?v=AyVOkCtMRY4",
+   "title": "Do Y'all Remember This Adventure Time Ad???",
+   "channel": "Unorthodox Individual",
+   "duration": 50,
+   "followers": 254000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 424275,
+     "outlier": 1.7
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 1.7,
+   "speed": null
+  },
+  {
+   "id": "0arD7nbY6JU",
+   "url": "https://www.youtube.com/watch?v=0arD7nbY6JU",
+   "title": "Fortnite Battle Pass",
+   "channel": "Psycho PenG",
+   "duration": 51,
+   "followers": 82700,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 132352,
+     "outlier": 1.6
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 1.6,
+   "speed": null
+  },
+  {
+   "id": "wBq4OG88vso",
+   "url": "https://www.youtube.com/watch?v=wBq4OG88vso",
+   "title": "Panic! At The Disco - House Of Memories (Sped Up Version)",
+   "channel": "Panic! At The Disco",
+   "duration": 165,
+   "followers": 5280000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 8552085,
+     "outlier": 1.6
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 1.6,
+   "speed": null
+  },
+  {
+   "id": "dw0JK--CWP8",
+   "url": "https://www.youtube.com/watch?v=dw0JK--CWP8",
+   "title": "How to Create a Custom Match in Fortnite 2026 (PS4, PS5, Xbox, Switch, PC)",
+   "channel": "SlurpTech",
+   "duration": 69,
+   "followers": 104000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 163501,
+     "outlier": 1.6
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 1.6,
+   "speed": null
+  },
+  {
+   "id": "wwK4xNItxTY",
+   "url": "https://www.youtube.com/watch?v=wwK4xNItxTY",
+   "title": "Waiting For Him To Stop Editing...",
+   "channel": "Kobes Shorts",
+   "duration": 31,
+   "followers": 499000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 822841,
+     "outlier": 1.6
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 1.6,
+   "speed": null
+  },
+  {
+   "id": "qPo_Ptly4pI",
+   "url": "https://www.youtube.com/watch?v=qPo_Ptly4pI",
+   "title": "don't watch this video",
+   "channel": "GKI",
+   "duration": 34,
+   "followers": 1310000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 2081486,
+     "outlier": 1.6
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 1.6,
+   "speed": null
+  },
+  {
+   "id": "b51pJnTYp0s",
+   "url": "https://www.youtube.com/watch?v=b51pJnTYp0s",
+   "title": "The Fastest SIMPLE Editor in Fortnite 💀",
+   "channel": "Brux",
+   "duration": 48,
+   "followers": 825000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 1268798,
+     "outlier": 1.5
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 1.5,
+   "speed": null
+  },
+  {
+   "id": "4lYL7dSRGIY",
+   "url": "https://www.youtube.com/watch?v=4lYL7dSRGIY",
+   "title": "Will This 1 Shot Kill All Of Them?",
+   "channel": "Kobes Shorts",
+   "duration": 60,
+   "followers": 499000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 757260,
+     "outlier": 1.5
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 1.5,
+   "speed": null
+  },
+  {
+   "id": "NDC-kNC-GJY",
+   "url": "https://www.youtube.com/watch?v=NDC-kNC-GJY",
+   "title": "Is It Possible To Get Out Of Here Without Mats?",
+   "channel": "Kobes Shorts",
+   "duration": 60,
+   "followers": 499000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 726766,
+     "outlier": 1.5
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 1.5,
+   "speed": null
+  },
+  {
+   "id": "x2aInXaiN1A",
+   "url": "https://www.youtube.com/watch?v=x2aInXaiN1A",
+   "title": "I still don't get this💀",
+   "channel": "Nostalgia Focus",
+   "duration": 13,
+   "followers": 128000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 195849,
+     "outlier": 1.5
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 1.5,
+   "speed": null
+  },
+  {
+   "id": "qsCOpKa09O4",
+   "url": "https://www.youtube.com/watch?v=qsCOpKa09O4",
+   "title": "This Glitch Killed Two Players",
+   "channel": "Kobes Shorts",
+   "duration": 29,
+   "followers": 499000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 713903,
+     "outlier": 1.4
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 1.4,
+   "speed": null
+  },
+  {
+   "id": "Qc-X2wkc58w",
+   "url": "https://www.youtube.com/watch?v=Qc-X2wkc58w",
+   "title": "Goosebumps 🕷️ (OG Fortnite Montage)",
+   "channel": "Pham",
+   "duration": 115,
+   "followers": 375000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 511946,
+     "outlier": 1.4
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 1.4,
+   "speed": null
+  },
+  {
+   "id": "X8yp4CnLizA",
+   "url": "https://www.youtube.com/watch?v=X8yp4CnLizA",
+   "title": "How To EDIT FASTER in Fortnite and Reduce Input Delay | Best Settings and Pro Tips!",
+   "channel": "Limit Wayz",
+   "duration": 178,
+   "followers": 170000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 230254,
+     "outlier": 1.4
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 1.4,
+   "speed": null
+  },
+  {
+   "id": "IJibujuTwBE",
+   "url": "https://www.youtube.com/watch?v=IJibujuTwBE",
+   "title": "Our Hero",
+   "channel": "Blunt Brothers Productions",
+   "duration": 74,
+   "followers": 1690000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 2128353,
+     "outlier": 1.3
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 1.3,
+   "speed": null
+  },
+  {
+   "id": "VQXmplGM-O8",
+   "url": "https://www.youtube.com/watch?v=VQXmplGM-O8",
+   "title": "Fish hat! - TADC shorts",
+   "channel": "Emz_Cast",
+   "duration": 47,
+   "followers": 419000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 560466,
+     "outlier": 1.3
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 1.3,
+   "speed": null
+  },
+  {
+   "id": "kuSShfuB0G8",
+   "url": "https://www.youtube.com/watch?v=kuSShfuB0G8",
+   "title": "The Truth About EZFN: In-Depth",
+   "channel": "covy_blox",
+   "duration": 158,
+   "followers": 28200,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 36555,
+     "outlier": 1.3
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 1.3,
+   "speed": null
+  },
+  {
+   "id": "Omb3-RPQtUQ",
+   "url": "https://www.youtube.com/watch?v=Omb3-RPQtUQ",
+   "title": "Fortnite: How to Reset & Restore Settings to Default Tutorial! (Easy Method) *UPDATED*",
+   "channel": "VVaby",
+   "duration": 42,
+   "followers": 103000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 137582,
+     "outlier": 1.3
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 1.3,
+   "speed": null
+  },
+  {
+   "id": "c2qrqSSRkyA",
+   "url": "https://www.youtube.com/watch?v=c2qrqSSRkyA",
+   "title": "How to get Potato Graphics on Fortnite Console | PS5/XBOX",
+   "channel": "Doctor Glitch",
+   "duration": 102,
+   "followers": 339000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 399938,
+     "outlier": 1.2
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 1.2,
+   "speed": null
+  },
+  {
+   "id": "cWd353Dq7vc",
+   "url": "https://www.youtube.com/watch?v=cWd353Dq7vc",
+   "title": "How to Delete a Fortnite Account on PS5: A Step-by-Step Guide",
+   "channel": "EfiRun",
+   "duration": 54,
+   "followers": 12300,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 15186,
+     "outlier": 1.2
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 1.2,
+   "speed": null
+  },
+  {
+   "id": "H5zZyDYdOSA",
+   "url": "https://www.youtube.com/watch?v=H5zZyDYdOSA",
+   "title": "TEAM OUTFIT - FORTNITE BLOCK PARTY SHORT",
+   "channel": "Fortnite",
+   "duration": 70,
+   "followers": 13900000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 16223068,
+     "outlier": 1.2
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 1.2,
+   "speed": null
+  },
+  {
+   "id": "F3gxFtA-qbY",
+   "url": "https://www.youtube.com/watch?v=F3gxFtA-qbY",
+   "title": "spiderman skin is pay to win",
+   "channel": "GKI",
+   "duration": 40,
+   "followers": 1310000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 1592984,
+     "outlier": 1.2
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 1.2,
+   "speed": null
+  },
+  {
+   "id": "MQsI7GgjPTg",
+   "url": "https://www.youtube.com/watch?v=MQsI7GgjPTg",
+   "title": "How to Recover Fortnite Account if Unlinked or Pressed Skip - Easy Guide",
+   "channel": "Chad Reddings",
+   "duration": 100,
+   "followers": 184000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 209037,
+     "outlier": 1.1
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 1.1,
+   "speed": null
+  },
+  {
+   "id": "a-d8_DA_ZGo",
+   "url": "https://www.youtube.com/watch?v=a-d8_DA_ZGo",
+   "title": "Bus Fulla Tomatoes - Fortnite Shorts",
+   "channel": "Fortnite",
+   "duration": 40,
+   "followers": 13900000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 15210256,
+     "outlier": 1.1
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 1.1,
+   "speed": null
+  },
+  {
+   "id": "ncAll-X8J4Q",
+   "url": "https://www.youtube.com/watch?v=ncAll-X8J4Q",
+   "title": "Fortnite I'm A Mystery Dance Emote (Chapter 5 Battle Pass)",
+   "channel": "Kingzi Kingz",
+   "duration": 34,
+   "followers": 100000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 107310,
+     "outlier": 1.1
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 1.1,
+   "speed": null
+  },
+  {
+   "id": "RvzV4Z-OtiY",
+   "url": "https://www.youtube.com/watch?v=RvzV4Z-OtiY",
+   "title": "ONE PIECE Fortnite Anime Intro",
+   "channel": "Refortniter",
+   "duration": 63,
+   "followers": 467000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 531638,
+     "outlier": 1.1
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 1.1,
+   "speed": null
+  },
+  {
+   "id": "JNqv8jPNkVc",
+   "url": "https://www.youtube.com/watch?v=JNqv8jPNkVc",
+   "title": "So I Tried Fortnite",
+   "channel": "CarbotAnimations",
+   "duration": 90,
+   "followers": 2480000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 2700790,
+     "outlier": 1.1
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 1.1,
+   "speed": null
+  },
+  {
+   "id": "IGFX6Xg0d3g",
+   "url": "https://www.youtube.com/watch?v=IGFX6Xg0d3g",
+   "title": "IT’S ABOUT DRIVE 😤 IT’S ABOUT POWER 💪🔥",
+   "channel": "GKI",
+   "duration": 18,
+   "followers": 1310000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 1420928,
+     "outlier": 1.1
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 1.1,
+   "speed": null
+  },
+  {
+   "id": "j9TvzGxzesI",
+   "url": "https://www.youtube.com/watch?v=j9TvzGxzesI",
+   "title": "How to Refund or Return Emotes or Skins in Fortnite OG (Quick Tutorial)",
+   "channel": "YourSixGaming",
+   "duration": 94,
+   "followers": 182000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 184230,
+     "outlier": 1.0
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 1.0,
+   "speed": null
+  },
+  {
+   "id": "fJEzgPkL5Eg",
+   "url": "https://www.youtube.com/watch?v=fJEzgPkL5Eg",
+   "title": "FORTNITE RELOAD WITH MEMES 🤣",
+   "channel": "DiZelFN",
+   "duration": 136,
+   "followers": 1570000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 1494758,
+     "outlier": 1.0
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 1.0,
+   "speed": null
+  },
+  {
+   "id": "n5T6lufFo_w",
+   "url": "https://www.youtube.com/watch?v=n5T6lufFo_w",
+   "title": "How to Boost FPS in Fortnite on Nintendo Switch (Stable 30FPS!)",
+   "channel": "Chad Reddings",
+   "duration": 133,
+   "followers": 184000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 165539,
+     "outlier": 0.9
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.9,
+   "speed": null
+  },
+  {
+   "id": "ZXy1IFl7LgU",
+   "url": "https://www.youtube.com/watch?v=ZXy1IFl7LgU",
+   "title": "Fortnite Chapter 8 “INFINITE” | Official Teaser Trailer",
+   "channel": "FortniteBRFeed",
+   "duration": 43,
+   "followers": 742000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 696172,
+     "outlier": 0.9
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.9,
+   "speed": null
+  },
+  {
+   "id": "3ELJMxEnvII",
+   "url": "https://www.youtube.com/watch?v=3ELJMxEnvII",
+   "title": "Fortnite Out Of Time Event | Official Cinematic",
+   "channel": "FortniteBRFeed",
+   "duration": 43,
+   "followers": 742000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 662170,
+     "outlier": 0.9
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.9,
+   "speed": null
+  },
+  {
+   "id": "aliMKlCllO0",
+   "url": "https://www.youtube.com/watch?v=aliMKlCllO0",
+   "title": "Fortnite Sprite Movie | Official Trailer",
+   "channel": "FortniteBRFeed",
+   "duration": 63,
+   "followers": 742000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 689964,
+     "outlier": 0.9
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.9,
+   "speed": null
+  },
+  {
+   "id": "N0qzSv9c0IY",
+   "url": "https://www.youtube.com/watch?v=N0qzSv9c0IY",
+   "title": "Peter Griffin Seeks Fitness Advice from Meowscles | Fortnite Hybrid Short",
+   "channel": "Fortnite",
+   "duration": 49,
+   "followers": 13900000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 13197391,
+     "outlier": 0.9
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.9,
+   "speed": null
+  },
+  {
+   "id": "qEuQtHwKPfw",
+   "url": "https://www.youtube.com/watch?v=qEuQtHwKPfw",
+   "title": "Only Pro Fortnite Players Can Leave Your Body Looking Like This...",
+   "channel": "Kobes Shorts",
+   "duration": 74,
+   "followers": 499000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 439970,
+     "outlier": 0.9
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.9,
+   "speed": null
+  },
+  {
+   "id": "sThGMBdO7J8",
+   "url": "https://www.youtube.com/watch?v=sThGMBdO7J8",
+   "title": "How To Edit With Your Pump Shotgun Out In Fortnite",
+   "channel": "Intangible",
+   "duration": 166,
+   "followers": 35600,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 32327,
+     "outlier": 0.9
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.9,
+   "speed": null
+  },
+  {
+   "id": "vs3am78iiRY",
+   "url": "https://www.youtube.com/watch?v=vs3am78iiRY",
+   "title": "How To Turn Off Hold To Edit Fortnite Switch",
+   "channel": "Simon Explains",
+   "duration": 44,
+   "followers": 14900,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 14027,
+     "outlier": 0.9
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.9,
+   "speed": null
+  },
+  {
+   "id": "JPw7zB3mTUQ",
+   "url": "https://www.youtube.com/watch?v=JPw7zB3mTUQ",
+   "title": "AI interrupts Big Chungus meme",
+   "channel": "Kadz",
+   "duration": 15,
+   "followers": 1600000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 1499340,
+     "outlier": 0.9
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.9,
+   "speed": null
+  },
+  {
+   "id": "KBdHmy9_UDk",
+   "url": "https://www.youtube.com/watch?v=KBdHmy9_UDk",
+   "title": "Fortnite | Memories Jam Track",
+   "channel": "LVP",
+   "duration": 164,
+   "followers": 35000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 27323,
+     "outlier": 0.8
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.8,
+   "speed": null
+  },
+  {
+   "id": "fGhqsJvn78E",
+   "url": "https://www.youtube.com/watch?v=fGhqsJvn78E",
+   "title": "I'm The Fastest Editor In Fortnite...",
+   "channel": "Tonz",
+   "duration": 20,
+   "followers": 377000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 283938,
+     "outlier": 0.8
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.8,
+   "speed": null
+  },
+  {
+   "id": "tv_y3LunU0U",
+   "url": "https://www.youtube.com/watch?v=tv_y3LunU0U",
+   "title": "Who Will When If We Shoot The Deku's Smash At The Same Time?",
+   "channel": "Kobes Shorts",
+   "duration": 105,
+   "followers": 499000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 388100,
+     "outlier": 0.8
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.8,
+   "speed": null
+  },
+  {
+   "id": "sPtiJ2g2rZ4",
+   "url": "https://www.youtube.com/watch?v=sPtiJ2g2rZ4",
+   "title": "Sonic O'Toole",
+   "channel": "AtariX",
+   "duration": 32,
+   "followers": 2010000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 1630874,
+     "outlier": 0.8
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.8,
+   "speed": null
+  },
+  {
+   "id": "h6mpvnn__lY",
+   "url": "https://www.youtube.com/watch?v=h6mpvnn__lY",
+   "title": "Fortnite REMOVED the Storm Beast's Pom Poms, Here's Why..",
+   "channel": "tmnglv",
+   "duration": 82,
+   "followers": 36800,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 30843,
+     "outlier": 0.8
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.8,
+   "speed": null
+  },
+  {
+   "id": "m45JjkQVtuU",
+   "url": "https://www.youtube.com/watch?v=m45JjkQVtuU",
+   "title": "I Spectated The Sweatiest Player In Fortnite",
+   "channel": "Kobes Shorts",
+   "duration": 89,
+   "followers": 499000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 385439,
+     "outlier": 0.8
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.8,
+   "speed": null
+  },
+  {
+   "id": "KiLpuVj9tK8",
+   "url": "https://www.youtube.com/watch?v=KiLpuVj9tK8",
+   "title": "Pov: Rouler à 200km/h  😱",
+   "channel": "L'étoile Noire",
+   "duration": 25,
+   "followers": 3820000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 2943448,
+     "outlier": 0.8
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.8,
+   "speed": null
+  },
+  {
+   "id": "HyyLFCzjasQ",
+   "url": "https://www.youtube.com/watch?v=HyyLFCzjasQ",
+   "title": "Mewing Moment",
+   "channel": "Kadz",
+   "duration": 18,
+   "followers": 1600000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 1279569,
+     "outlier": 0.8
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.8,
+   "speed": null
+  },
+  {
+   "id": "i2spVOUruIU",
+   "url": "https://www.youtube.com/watch?v=i2spVOUruIU",
+   "title": "How to Play OG Fortnite in 2025! (EASY)",
+   "channel": "Nostalgia Focus",
+   "duration": 20,
+   "followers": 128000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 90618,
+     "outlier": 0.7
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.7,
+   "speed": null
+  },
+  {
+   "id": "pnYwjKbh3Zo",
+   "url": "https://www.youtube.com/watch?v=pnYwjKbh3Zo",
+   "title": "my favourite memory from all of fortnite? 🤔",
+   "channel": "benjyfishy 2",
+   "duration": 28,
+   "followers": 73900,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 53347,
+     "outlier": 0.7
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.7,
+   "speed": null
+  },
+  {
+   "id": "AZ9WzKpm-UQ",
+   "url": "https://www.youtube.com/watch?v=AZ9WzKpm-UQ",
+   "title": "FORTNITE | FOOD FIGHT",
+   "channel": "Fortnite",
+   "duration": 45,
+   "followers": 13900000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 9435559,
+     "outlier": 0.7
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.7,
+   "speed": null
+  },
+  {
+   "id": "iZ3lSlRzOYw",
+   "url": "https://www.youtube.com/watch?v=iZ3lSlRzOYw",
+   "title": "[4K] OG Fortnite - Edit [Memory Reboot]",
+   "channel": "aiyuk",
+   "duration": 43,
+   "followers": 12600,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 9338,
+     "outlier": 0.7
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.7,
+   "speed": null
+  },
+  {
+   "id": "rURxMpMaJv8",
+   "url": "https://www.youtube.com/watch?v=rURxMpMaJv8",
+   "title": "Unreal Editor for Fortnite is Available Now",
+   "channel": "Fortnite",
+   "duration": 15,
+   "followers": 13900000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 10330628,
+     "outlier": 0.7
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.7,
+   "speed": null
+  },
+  {
+   "id": "cshNYoZDDbA",
+   "url": "https://www.youtube.com/watch?v=cshNYoZDDbA",
+   "title": "How To Create A Fortnite Map On Console 🤩",
+   "channel": "Veyo",
+   "duration": 143,
+   "followers": 129000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 88647,
+     "outlier": 0.7
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.7,
+   "speed": null
+  },
+  {
+   "id": "-cQ_V7rBHeY",
+   "url": "https://www.youtube.com/watch?v=-cQ_V7rBHeY",
+   "title": "The Stranger Things Cast Raps a Recap of the Entire Series in One Minute | The Tonight Show",
+   "channel": "The Tonight Show Starring Jimmy Fallon",
+   "duration": 79,
+   "followers": 34300000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 25205600,
+     "outlier": 0.7
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.7,
+   "speed": null
+  },
+  {
+   "id": "oxgYJQhZsq4",
+   "url": "https://www.youtube.com/watch?v=oxgYJQhZsq4",
+   "title": "I'm Fortnite's Unluckiest Player",
+   "channel": "Kobes Shorts",
+   "duration": 42,
+   "followers": 499000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 328501,
+     "outlier": 0.7
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.7,
+   "speed": null
+  },
+  {
+   "id": "eT15N-xIlrI",
+   "url": "https://www.youtube.com/watch?v=eT15N-xIlrI",
+   "title": "Fortnite Soda Pop | Official Music Video - (KPop Demon Hunters)",
+   "channel": "FortniteBRFeed",
+   "duration": 33,
+   "followers": 742000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 501828,
+     "outlier": 0.7
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.7,
+   "speed": null
+  },
+  {
+   "id": "beC48mNEN8A",
+   "url": "https://www.youtube.com/watch?v=beC48mNEN8A",
+   "title": "The NEW Oni Vandal Is 🔥🔥🔥",
+   "channel": "benjyfishy 2",
+   "duration": 14,
+   "followers": 73900,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 51579,
+     "outlier": 0.7
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.7,
+   "speed": null
+  },
+  {
+   "id": "n6qpm3ogvXw",
+   "url": "https://www.youtube.com/watch?v=n6qpm3ogvXw",
+   "title": "benjyfishy dominates valorant round 😎",
+   "channel": "benjyfishy 2",
+   "duration": 11,
+   "followers": 73900,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 51614,
+     "outlier": 0.7
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.7,
+   "speed": null
+  },
+  {
+   "id": "c0SjNc9Np3A",
+   "url": "https://www.youtube.com/watch?v=c0SjNc9Np3A",
+   "title": "AI interrupts Walmart Yodeling Kid meme",
+   "channel": "Kadz",
+   "duration": 8,
+   "followers": 1600000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 1195397,
+     "outlier": 0.7
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.7,
+   "speed": null
+  },
+  {
+   "id": "fFa49YPGjJs",
+   "url": "https://www.youtube.com/watch?v=fFa49YPGjJs",
+   "title": "FNAF Lore in 13 seconds (Discord Animation)",
+   "channel": "Jaze Cinema",
+   "duration": 14,
+   "followers": 9430000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 5353584,
+     "outlier": 0.6
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.6,
+   "speed": null
+  },
+  {
+   "id": "-uWtACM49Pc",
+   "url": "https://www.youtube.com/watch?v=-uWtACM49Pc",
+   "title": "Fortnite Chapter 2 - Season 4 Battle Pass Gameplay Trailer",
+   "channel": "Fortnite",
+   "duration": 77,
+   "followers": 13900000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 8579487,
+     "outlier": 0.6
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.6,
+   "speed": null
+  },
+  {
+   "id": "_UY71qRxSpc",
+   "url": "https://www.youtube.com/watch?v=_UY71qRxSpc",
+   "title": "Clash Royale Cards IRL",
+   "channel": "Kadz",
+   "duration": 27,
+   "followers": 1600000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 949981,
+     "outlier": 0.6
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.6,
+   "speed": null
+  },
+  {
+   "id": "xCt3EY2K-dI",
+   "url": "https://www.youtube.com/watch?v=xCt3EY2K-dI",
+   "title": "Back to the Past | Fortnite Nostalgia Edit",
+   "channel": "Nostalgia Focus",
+   "duration": 51,
+   "followers": 128000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 63751,
+     "outlier": 0.5
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.5,
+   "speed": null
+  },
+  {
+   "id": "pD9b4xIQqEQ",
+   "url": "https://www.youtube.com/watch?v=pD9b4xIQqEQ",
+   "title": "Fortnite Hope Death Scene | Official Cinematic",
+   "channel": "FortniteBRFeed",
+   "duration": 168,
+   "followers": 742000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 377400,
+     "outlier": 0.5
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.5,
+   "speed": null
+  },
+  {
+   "id": "5yfFigsKYBA",
+   "url": "https://www.youtube.com/watch?v=5yfFigsKYBA",
+   "title": "i have the rarest tent in fortnite",
+   "channel": "GKI",
+   "duration": 28,
+   "followers": 1310000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 657523,
+     "outlier": 0.5
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.5,
+   "speed": null
+  },
+  {
+   "id": "QM_0mfhqzYQ",
+   "url": "https://www.youtube.com/watch?v=QM_0mfhqzYQ",
+   "title": "FORTNITE CELEBRITY PRO-AM | E3 2018",
+   "channel": "Fortnite",
+   "duration": 48,
+   "followers": 13900000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 6366909,
+     "outlier": 0.5
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.5,
+   "speed": null
+  },
+  {
+   "id": "19ab5UCYjP0",
+   "url": "https://www.youtube.com/watch?v=19ab5UCYjP0",
+   "title": "Fortnite Infinite Season 1 | Official Cinematic Trailer",
+   "channel": "FortniteBRFeed",
+   "duration": 112,
+   "followers": 742000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 356812,
+     "outlier": 0.5
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.5,
+   "speed": null
+  },
+  {
+   "id": "XDfkckurtmE",
+   "url": "https://www.youtube.com/watch?v=XDfkckurtmE",
+   "title": "Imperial Takeover | Fortnite Galactic Battle Gameplay Trailer",
+   "channel": "Fortnite",
+   "duration": 35,
+   "followers": 13900000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 6266753,
+     "outlier": 0.5
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.5,
+   "speed": null
+  },
+  {
+   "id": "s7u58Wd2H_Q",
+   "url": "https://www.youtube.com/watch?v=s7u58Wd2H_Q",
+   "title": "P-1000 - Fortnite Shorts",
+   "channel": "Fortnite",
+   "duration": 25,
+   "followers": 13900000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 7523168,
+     "outlier": 0.5
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.5,
+   "speed": null
+  },
+  {
+   "id": "3e6dZRtsaQ8",
+   "url": "https://www.youtube.com/watch?v=3e6dZRtsaQ8",
+   "title": "Fortnite - Got That Feelin (Official Fortnite Music Video) I GOT THAT FEELING TREND",
+   "channel": "Placcy",
+   "duration": 86,
+   "followers": 730000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 370698,
+     "outlier": 0.5
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.5,
+   "speed": null
+  },
+  {
+   "id": "67Y4XqxS77E",
+   "url": "https://www.youtube.com/watch?v=67Y4XqxS77E",
+   "title": "Can You Guess His Fortnite Earnings?",
+   "channel": "Kobes Shorts",
+   "duration": 171,
+   "followers": 499000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 247877,
+     "outlier": 0.5
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.5,
+   "speed": null
+  },
+  {
+   "id": "dK_z193b9Fg",
+   "url": "https://www.youtube.com/watch?v=dK_z193b9Fg",
+   "title": "Fortnite O.M.E.G.A Alpha & Carbide OG Styles Concept Showcase!",
+   "channel": "Dr Cacahuette",
+   "duration": 160,
+   "followers": 22000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 10260,
+     "outlier": 0.5
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.5,
+   "speed": null
+  },
+  {
+   "id": "vTnDr1nHnks",
+   "url": "https://www.youtube.com/watch?v=vTnDr1nHnks",
+   "title": "Cornhole In Fortnite",
+   "channel": "Kobes Shorts",
+   "duration": 114,
+   "followers": 499000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 227228,
+     "outlier": 0.5
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.5,
+   "speed": null
+  },
+  {
+   "id": "CCnxEKGI90U",
+   "url": "https://www.youtube.com/watch?v=CCnxEKGI90U",
+   "title": "How to Turn On Confirm Edit on Release in Fortnite 2025",
+   "channel": "SlurpTech",
+   "duration": 58,
+   "followers": 104000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 47984,
+     "outlier": 0.5
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.5,
+   "speed": null
+  },
+  {
+   "id": "L1KPAraNEhc",
+   "url": "https://www.youtube.com/watch?v=L1KPAraNEhc",
+   "title": "SEASON 2 WITH MEMES 🤣",
+   "channel": "DiZelFN",
+   "duration": 175,
+   "followers": 1570000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 848816,
+     "outlier": 0.5
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.5,
+   "speed": null
+  },
+  {
+   "id": "LfbLzEWyLak",
+   "url": "https://www.youtube.com/watch?v=LfbLzEWyLak",
+   "title": "Ceux qui savent 💀🫪",
+   "channel": "L'étoile Noire",
+   "duration": 25,
+   "followers": 3820000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 1803689,
+     "outlier": 0.5
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.5,
+   "speed": null
+  },
+  {
+   "id": "3jpVAysqU1U",
+   "url": "https://www.youtube.com/watch?v=3jpVAysqU1U",
+   "title": "Fortnite Map Concepts I Remade Fortnite Chapter 1 Season 9 And 10 Look Way Better!",
+   "channel": "SlayBet",
+   "duration": 27,
+   "followers": 13600,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 5640,
+     "outlier": 0.4
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.4,
+   "speed": null
+  },
+  {
+   "id": "mMx-mEasXsg",
+   "url": "https://www.youtube.com/watch?v=mMx-mEasXsg",
+   "title": "How Long Does it Take To Find The Pirate Shop in Fortnite",
+   "channel": "EveryDay FN",
+   "duration": 42,
+   "followers": 370000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 164783,
+     "outlier": 0.4
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.4,
+   "speed": null
+  },
+  {
+   "id": "XyJaleZNX1s",
+   "url": "https://www.youtube.com/watch?v=XyJaleZNX1s",
+   "title": "Fortnite Infinite Battle Pass | Teaser Trailer",
+   "channel": "FortniteBRFeed",
+   "duration": 45,
+   "followers": 742000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 276232,
+     "outlier": 0.4
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.4,
+   "speed": null
+  },
+  {
+   "id": "QPPvEKVRd1c",
+   "url": "https://www.youtube.com/watch?v=QPPvEKVRd1c",
+   "title": "Full Fortnite Superhack Live Event Gameplay",
+   "channel": "EveryDay FN",
+   "duration": 50,
+   "followers": 370000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 150801,
+     "outlier": 0.4
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.4,
+   "speed": null
+  },
+  {
+   "id": "bjXe5SHiN-Y",
+   "url": "https://www.youtube.com/watch?v=bjXe5SHiN-Y",
+   "title": "Would You Do The Full Tilt Emote With Naruto?",
+   "channel": "Kobes Shorts",
+   "duration": 72,
+   "followers": 499000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 201388,
+     "outlier": 0.4
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.4,
+   "speed": null
+  },
+  {
+   "id": "UYVBuM2Yjk8",
+   "url": "https://www.youtube.com/watch?v=UYVBuM2Yjk8",
+   "title": "Chance Of Survival: 0.084%",
+   "channel": "Kobes Shorts",
+   "duration": 39,
+   "followers": 499000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 200897,
+     "outlier": 0.4
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.4,
+   "speed": null
+  },
+  {
+   "id": "FZya1m-PnRk",
+   "url": "https://www.youtube.com/watch?v=FZya1m-PnRk",
+   "title": "Fortnite x Kung Fu Panda | Official Trailer",
+   "channel": "FortniteBRFeed",
+   "duration": 49,
+   "followers": 742000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 322527,
+     "outlier": 0.4
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.4,
+   "speed": null
+  },
+  {
+   "id": "BC-LIJAeWlg",
+   "url": "https://www.youtube.com/watch?v=BC-LIJAeWlg",
+   "title": "World's Fastest Editor Attempts The Hardest Edit Course In Fortnite",
+   "channel": "Kobes Shorts",
+   "duration": 110,
+   "followers": 499000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 196588,
+     "outlier": 0.4
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.4,
+   "speed": null
+  },
+  {
+   "id": "BcXLZR0Xls8",
+   "url": "https://www.youtube.com/watch?v=BcXLZR0Xls8",
+   "title": "BANANA RIFT - FORTNITE BLOCK PARTY SHORT",
+   "channel": "Fortnite",
+   "duration": 34,
+   "followers": 13900000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 5300427,
+     "outlier": 0.4
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.4,
+   "speed": null
+  },
+  {
+   "id": "OxDVhAf6xmU",
+   "url": "https://www.youtube.com/watch?v=OxDVhAf6xmU",
+   "title": "Pomni In Fortnite Is Kinda…",
+   "channel": "Lessons in Meme Culture",
+   "duration": 154,
+   "followers": 2280000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 917091,
+     "outlier": 0.4
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.4,
+   "speed": null
+  },
+  {
+   "id": "xKQV04WTJHo",
+   "url": "https://www.youtube.com/watch?v=xKQV04WTJHo",
+   "title": "Fortnite Pirate Shop Is Making Gamers Go Insane",
+   "channel": "Lessons in Meme Culture",
+   "duration": 173,
+   "followers": 2280000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 831214,
+     "outlier": 0.4
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.4,
+   "speed": null
+  },
+  {
+   "id": "9Mn4LwiSSEc",
+   "url": "https://www.youtube.com/watch?v=9Mn4LwiSSEc",
+   "title": "RIP JONESY 💔😭 #fortnite #shorts",
+   "channel": "FortniteBRFeed",
+   "duration": 20,
+   "followers": 742000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 293324,
+     "outlier": 0.4
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.4,
+   "speed": null
+  },
+  {
+   "id": "LlIEOQUQ_c4",
+   "url": "https://www.youtube.com/watch?v=LlIEOQUQ_c4",
+   "title": "Testing which fortnite skin is worthy of lifting Thor's Hammer",
+   "channel": "Nick Eh 30 Shorts",
+   "duration": 47,
+   "followers": 4450000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 1679907,
+     "outlier": 0.4
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.4,
+   "speed": null
+  },
+  {
+   "id": "F9qIv8bKUSg",
+   "url": "https://www.youtube.com/watch?v=F9qIv8bKUSg",
+   "title": "ASAP Rocky Easter Egg in Fortnite",
+   "channel": "Nick Eh 30 Shorts",
+   "duration": 13,
+   "followers": 4450000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 1634800,
+     "outlier": 0.4
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.4,
+   "speed": null
+  },
+  {
+   "id": "JDsXCeuON_k",
+   "url": "https://www.youtube.com/watch?v=JDsXCeuON_k",
+   "title": "Quand tu vois cette île mystérieuse 💀",
+   "channel": "L'étoile Noire",
+   "duration": 12,
+   "followers": 3820000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 1606301,
+     "outlier": 0.4
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.4,
+   "speed": null
+  },
+  {
+   "id": "SGAyMWeXmfM",
+   "url": "https://www.youtube.com/watch?v=SGAyMWeXmfM",
+   "title": "Je suis un Monstre 😳",
+   "channel": "L'étoile Noire",
+   "duration": 19,
+   "followers": 3820000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 1671040,
+     "outlier": 0.4
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.4,
+   "speed": null
+  },
+  {
+   "id": "a7kI_euocbA",
+   "url": "https://www.youtube.com/watch?v=a7kI_euocbA",
+   "title": "Squint your eyes…",
+   "channel": "Kadz",
+   "duration": 31,
+   "followers": 1600000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 583586,
+     "outlier": 0.4
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.4,
+   "speed": null
+  },
+  {
+   "id": "Mm1xtC1c-Yc",
+   "url": "https://www.youtube.com/watch?v=Mm1xtC1c-Yc",
+   "title": "Most Iconic Mobile Phone Ringtone Played on Different Music Instruments",
+   "channel": "Tunetastic",
+   "duration": 85,
+   "followers": 1690000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 645245,
+     "outlier": 0.4
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.4,
+   "speed": null
+  },
+  {
+   "id": "vuIKw1qViQQ",
+   "url": "https://www.youtube.com/watch?v=vuIKw1qViQQ",
+   "title": "Memories 💔 (Fortnite Montage)",
+   "channel": "WoodsBets",
+   "duration": 129,
+   "followers": 331000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 106098,
+     "outlier": 0.3
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.3,
+   "speed": null
+  },
+  {
+   "id": "GE6O9BUlNkw",
+   "url": "https://www.youtube.com/watch?v=GE6O9BUlNkw",
+   "title": "Fortnite Chapter 1 Arrives",
+   "channel": "FortniteBRFeed",
+   "duration": 64,
+   "followers": 742000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 193717,
+     "outlier": 0.3
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.3,
+   "speed": null
+  },
+  {
+   "id": "IZ2eL2XoRh8",
+   "url": "https://www.youtube.com/watch?v=IZ2eL2XoRh8",
+   "title": "How to Open SECRET CAVE in Fortune's Fort in Fortnite",
+   "channel": "Comrad3s",
+   "duration": 92,
+   "followers": 233000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 66323,
+     "outlier": 0.3
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.3,
+   "speed": null
+  },
+  {
+   "id": "rqA1YTEUp0o",
+   "url": "https://www.youtube.com/watch?v=rqA1YTEUp0o",
+   "title": "Fortnite Item Shop *NEW* FISH SKIN!? [December 26th, 2018] (Fortnite Battle Royale)",
+   "channel": "I Talk",
+   "duration": 163,
+   "followers": 1150000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 316173,
+     "outlier": 0.3
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.3,
+   "speed": null
+  },
+  {
+   "id": "tq3NZvuhRh0",
+   "url": "https://www.youtube.com/watch?v=tq3NZvuhRh0",
+   "title": "How To Fix Out of Video Memory Trying To Allocate a Texture (Valorant)",
+   "channel": "Your Fix Guide",
+   "duration": 82,
+   "followers": 109000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 37760,
+     "outlier": 0.3
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.3,
+   "speed": null
+  },
+  {
+   "id": "v-Koeiui2CI",
+   "url": "https://www.youtube.com/watch?v=v-Koeiui2CI",
+   "title": "Clix Reacts To The NEW Updated Movement In Fortnite Chapter 5!",
+   "channel": "Daily Clips Central",
+   "duration": 51,
+   "followers": 546000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 185539,
+     "outlier": 0.3
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.3,
+   "speed": null
+  },
+  {
+   "id": "Mk27F-_bLEc",
+   "url": "https://www.youtube.com/watch?v=Mk27F-_bLEc",
+   "title": "Fortnite Death Of JONESY | Cinematic Trailer",
+   "channel": "FortniteBRFeed",
+   "duration": 56,
+   "followers": 742000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 196188,
+     "outlier": 0.3
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.3,
+   "speed": null
+  },
+  {
+   "id": "5QxK8foqdvE",
+   "url": "https://www.youtube.com/watch?v=5QxK8foqdvE",
+   "title": "Bassassin - Fortnite Shorts",
+   "channel": "Fortnite",
+   "duration": 32,
+   "followers": 13900000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 4819005,
+     "outlier": 0.3
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.3,
+   "speed": null
+  },
+  {
+   "id": "n6TjEldM690",
+   "url": "https://www.youtube.com/watch?v=n6TjEldM690",
+   "title": "IShowSpeed - Headshot (Fortnite Music Video) ISHOWSPEED ARRIVES TO FORTNITE @IShowSpeed",
+   "channel": "Placcy",
+   "duration": 61,
+   "followers": 730000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 241587,
+     "outlier": 0.3
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.3,
+   "speed": null
+  },
+  {
+   "id": "5lddZVFmxaw",
+   "url": "https://www.youtube.com/watch?v=5lddZVFmxaw",
+   "title": "Fortnitemares 2026 | Cinematic Trailer",
+   "channel": "Fortnite",
+   "duration": 47,
+   "followers": 13900000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 4323873,
+     "outlier": 0.3
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.3,
+   "speed": null
+  },
+  {
+   "id": "xWWlTWaq-ZM",
+   "url": "https://www.youtube.com/watch?v=xWWlTWaq-ZM",
+   "title": "Testing which fortnite skin has the best infinite win ending",
+   "channel": "Nick Eh 30 Shorts",
+   "duration": 93,
+   "followers": 4450000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 1378828,
+     "outlier": 0.3
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.3,
+   "speed": null
+  },
+  {
+   "id": "ehXvB-OBz7E",
+   "url": "https://www.youtube.com/watch?v=ehXvB-OBz7E",
+   "title": "Do not try this in Fortnite...",
+   "channel": "Nick Eh 30 Shorts",
+   "duration": 36,
+   "followers": 4450000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 1470277,
+     "outlier": 0.3
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.3,
+   "speed": null
+  },
+  {
+   "id": "9npO028PziA",
+   "url": "https://www.youtube.com/watch?v=9npO028PziA",
+   "title": "cypher is basically a duelist #benjyfishy #valorant #radiant",
+   "channel": "benjyfishy 2",
+   "duration": 15,
+   "followers": 73900,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 25502,
+     "outlier": 0.3
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.3,
+   "speed": null
+  },
+  {
+   "id": "2MUF-_M1FdQ",
+   "url": "https://www.youtube.com/watch?v=2MUF-_M1FdQ",
+   "title": "FREE *PIRATE SHOP TOKEN* for EVERYONE!",
+   "channel": "FriendlyMachine",
+   "duration": 53,
+   "followers": 2540000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 779097,
+     "outlier": 0.3
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.3,
+   "speed": null
+  },
+  {
+   "id": "5-5cPL2cpjM",
+   "url": "https://www.youtube.com/watch?v=5-5cPL2cpjM",
+   "title": "Chapter 1 | Fortnite Nostalgia Edit",
+   "channel": "Nostalgia Focus",
+   "duration": 31,
+   "followers": 128000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 19821,
+     "outlier": 0.2
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.2,
+   "speed": null
+  },
+  {
+   "id": "i95_5CEYwiI",
+   "url": "https://www.youtube.com/watch?v=i95_5CEYwiI",
+   "title": "I think I discovered a memory..",
+   "channel": "shadowX6",
+   "duration": 78,
+   "followers": 121000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 25639,
+     "outlier": 0.2
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.2,
+   "speed": null
+  },
+  {
+   "id": "1iSzipMS7qk",
+   "url": "https://www.youtube.com/watch?v=1iSzipMS7qk",
+   "title": "I'm happy I came 2nd 🥺",
+   "channel": "Vice",
+   "duration": 81,
+   "followers": 346000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 69927,
+     "outlier": 0.2
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.2,
+   "speed": null
+  },
+  {
+   "id": "zYv0YCCxXEo",
+   "url": "https://www.youtube.com/watch?v=zYv0YCCxXEo",
+   "title": "Teams of 20 Announce Trailer (Battle Royale)",
+   "channel": "Fortnite",
+   "duration": 18,
+   "followers": 13900000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 2290292,
+     "outlier": 0.2
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.2,
+   "speed": null
+  },
+  {
+   "id": "Fg2STFkmZuw",
+   "url": "https://www.youtube.com/watch?v=Fg2STFkmZuw",
+   "title": "JETPACK | NEW LIMITED TIME ITEM",
+   "channel": "Fortnite",
+   "duration": 23,
+   "followers": 13900000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 3459617,
+     "outlier": 0.2
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.2,
+   "speed": null
+  },
+  {
+   "id": "05CihfTVfZ4",
+   "url": "https://www.youtube.com/watch?v=05CihfTVfZ4",
+   "title": "Fortnite - Sneaky Snowman",
+   "channel": "Fortnite",
+   "duration": 13,
+   "followers": 13900000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 2144253,
+     "outlier": 0.2
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.2,
+   "speed": null
+  },
+  {
+   "id": "ggJ7UtddIvo",
+   "url": "https://www.youtube.com/watch?v=ggJ7UtddIvo",
+   "title": "Masters of the Universe Movie Clip - The Crescendo (2026)",
+   "channel": "Rotten Tomatoes Coming Soon",
+   "duration": 59,
+   "followers": 4190000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 760674,
+     "outlier": 0.2
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.2,
+   "speed": null
+  },
+  {
+   "id": "ro74_tScvSA",
+   "url": "https://www.youtube.com/watch?v=ro74_tScvSA",
+   "title": "Diary of a Wimpy Kid (2010) - The Wonderful Wizard of Oz Scene (5/5) | Movieclips",
+   "channel": "Movieclips",
+   "duration": 153,
+   "followers": 66900000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 15752865,
+     "outlier": 0.2
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.2,
+   "speed": null
+  },
+  {
+   "id": "TQJBnJ8_EkM",
+   "url": "https://www.youtube.com/watch?v=TQJBnJ8_EkM",
+   "title": "It Finally Happened",
+   "channel": "Pbj",
+   "duration": 60,
+   "followers": 73400,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 18261,
+     "outlier": 0.2
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.2,
+   "speed": null
+  },
+  {
+   "id": "XqlutLtFs80",
+   "url": "https://www.youtube.com/watch?v=XqlutLtFs80",
+   "title": "Fortnite Chapter 7 Season 4 Live Event Teaser",
+   "channel": "EveryDay FN",
+   "duration": 38,
+   "followers": 370000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 77028,
+     "outlier": 0.2
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.2,
+   "speed": null
+  },
+  {
+   "id": "lXtV6o49ac8",
+   "url": "https://www.youtube.com/watch?v=lXtV6o49ac8",
+   "title": "WAVY PEOPLE - FORTNITE BLOCK PARTY SHORT",
+   "channel": "Fortnite",
+   "duration": 36,
+   "followers": 13900000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 2564474,
+     "outlier": 0.2
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.2,
+   "speed": null
+  },
+  {
+   "id": "g8npbgd0GRE",
+   "url": "https://www.youtube.com/watch?v=g8npbgd0GRE",
+   "title": "Fortnite x Puss In Boots | Official Teaser",
+   "channel": "FortniteBRFeed",
+   "duration": 31,
+   "followers": 742000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 164069,
+     "outlier": 0.2
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.2,
+   "speed": null
+  },
+  {
+   "id": "hkze-xcMN6A",
+   "url": "https://www.youtube.com/watch?v=hkze-xcMN6A",
+   "title": "Fortnite Reload Launch Trailer - New Mode",
+   "channel": "Fortnite",
+   "duration": 50,
+   "followers": 13900000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 2247270,
+     "outlier": 0.2
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.2,
+   "speed": null
+  },
+  {
+   "id": "naSuFJ2Gw-Q",
+   "url": "https://www.youtube.com/watch?v=naSuFJ2Gw-Q",
+   "title": "Payphone 📞 (Fortnite Montage) | BL Halo",
+   "channel": "HaloBT",
+   "duration": 97,
+   "followers": 1650000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 334541,
+     "outlier": 0.2
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.2,
+   "speed": null
+  },
+  {
+   "id": "XRA4EfpnsQY",
+   "url": "https://www.youtube.com/watch?v=XRA4EfpnsQY",
+   "title": "SEASON 4 WITH MEMES 🤣",
+   "channel": "DiZelFN",
+   "duration": 179,
+   "followers": 1570000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 390401,
+     "outlier": 0.2
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.2,
+   "speed": null
+  },
+  {
+   "id": "uYNg0rGjAvE",
+   "url": "https://www.youtube.com/watch?v=uYNg0rGjAvE",
+   "title": "FORTNITE 2 - REVEAL",
+   "channel": "FriendlyMachine",
+   "duration": 34,
+   "followers": 2540000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 550965,
+     "outlier": 0.2
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.2,
+   "speed": null
+  },
+  {
+   "id": "m88qeKjyyW0",
+   "url": "https://www.youtube.com/watch?v=m88qeKjyyW0",
+   "title": "Thank You Fortnite.. 😳",
+   "channel": "Fortnite TikToks 38",
+   "duration": 31,
+   "followers": 1280000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 186560,
+     "outlier": 0.1
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.1,
+   "speed": null
+  },
+  {
+   "id": "ccLaBoozdMc",
+   "url": "https://www.youtube.com/watch?v=ccLaBoozdMc",
+   "title": "Fortnite NERF THIS 😡",
+   "channel": "itsRabies",
+   "duration": 31,
+   "followers": 306000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 36387,
+     "outlier": 0.1
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.1,
+   "speed": null
+  },
+  {
+   "id": "uGdNohdlrM8",
+   "url": "https://www.youtube.com/watch?v=uGdNohdlrM8",
+   "title": "Fortnitemares 2026 | Official Cinematic Trailer",
+   "channel": "FortniteBRFeed",
+   "duration": 55,
+   "followers": 742000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 90545,
+     "outlier": 0.1
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.1,
+   "speed": null
+  },
+  {
+   "id": "6Gz5sfmz4Zk",
+   "url": "https://www.youtube.com/watch?v=6Gz5sfmz4Zk",
+   "title": "Fortnite Shorts - Triggerfish",
+   "channel": "Fortnite",
+   "duration": 15,
+   "followers": 13900000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 1965363,
+     "outlier": 0.1
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.1,
+   "speed": null
+  },
+  {
+   "id": "VUJJCMAjzZ4",
+   "url": "https://www.youtube.com/watch?v=VUJJCMAjzZ4",
+   "title": "Fighting Doom | Fortnite x Marvel Cinematic Short",
+   "channel": "Fortnite",
+   "duration": 62,
+   "followers": 13900000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 1557379,
+     "outlier": 0.1
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.1,
+   "speed": null
+  },
+  {
+   "id": "c8IWbKQgdIU",
+   "url": "https://www.youtube.com/watch?v=c8IWbKQgdIU",
+   "title": "YouTube Rewind 2018 but only the Fortnite references",
+   "channel": "Kadz",
+   "duration": 86,
+   "followers": 1600000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 94014,
+     "outlier": 0.1
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.1,
+   "speed": null
+  },
+  {
+   "id": "1NBQHt86lFk",
+   "url": "https://www.youtube.com/watch?v=1NBQHt86lFk",
+   "title": "Everytime Peely DIED in Fortnite (2018-2022)",
+   "channel": "LOOTSTATION",
+   "duration": 97,
+   "followers": 2080000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 136011,
+     "outlier": 0.1
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.1,
+   "speed": null
+  },
+  {
+   "id": "TbtO1pacwMk",
+   "url": "https://www.youtube.com/watch?v=TbtO1pacwMk",
+   "title": "FORTNITE | PORT-A-FORTRESS | NEW ITEM",
+   "channel": "Fortnite",
+   "duration": 22,
+   "followers": 13900000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 1982697,
+     "outlier": 0.1
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.1,
+   "speed": null
+  },
+  {
+   "id": "yaWI4yQ8Xm8",
+   "url": "https://www.youtube.com/watch?v=yaWI4yQ8Xm8",
+   "title": "Fortnite - Creative Free Launch",
+   "channel": "Fortnite",
+   "duration": 104,
+   "followers": 13900000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 1235228,
+     "outlier": 0.1
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.1,
+   "speed": null
+  },
+  {
+   "id": "bmNhcNJEEMA",
+   "url": "https://www.youtube.com/watch?v=bmNhcNJEEMA",
+   "title": "100 Days - Fortnite Battle Royale",
+   "channel": "Fortnite",
+   "duration": 39,
+   "followers": 13900000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 1343288,
+     "outlier": 0.1
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.1,
+   "speed": null
+  },
+  {
+   "id": "Mwh7WFCW3f8",
+   "url": "https://www.youtube.com/watch?v=Mwh7WFCW3f8",
+   "title": "Chapter 6 Finale Live Event | Teaser Trailer",
+   "channel": "Fortnite",
+   "duration": 30,
+   "followers": 13900000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 1492299,
+     "outlier": 0.1
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.1,
+   "speed": null
+  },
+  {
+   "id": "XSB8s0Yfoi4",
+   "url": "https://www.youtube.com/watch?v=XSB8s0Yfoi4",
+   "title": "Midas Returns!! | Fortnite’s Rise of Midas",
+   "channel": "Fortnite",
+   "duration": 45,
+   "followers": 13900000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 1486516,
+     "outlier": 0.1
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.1,
+   "speed": null
+  },
+  {
+   "id": "Bw69QXyFmt4",
+   "url": "https://www.youtube.com/watch?v=Bw69QXyFmt4",
+   "title": "Gather for the Short Nite Film Festival in Fortnite Party Royale!",
+   "channel": "Fortnite",
+   "duration": 42,
+   "followers": 13900000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 884064,
+     "outlier": 0.1
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.1,
+   "speed": null
+  },
+  {
+   "id": "LjBJMX52qKo",
+   "url": "https://www.youtube.com/watch?v=LjBJMX52qKo",
+   "title": "The End Of An Era…(Fortnite Chapters Tribute)",
+   "channel": "SecretAsian6",
+   "duration": 105,
+   "followers": 114000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 5965,
+     "outlier": 0.1
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.1,
+   "speed": null
+  },
+  {
+   "id": "ew_re3H4tDk",
+   "url": "https://www.youtube.com/watch?v=ew_re3H4tDk",
+   "title": "Fortnite The Foundation Death Scene | Official Cinematic",
+   "channel": "FortniteBRFeed",
+   "duration": 76,
+   "followers": 742000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 43998,
+     "outlier": 0.1
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.1,
+   "speed": null
+  },
+  {
+   "id": "Dh8wBxUv3Is",
+   "url": "https://www.youtube.com/watch?v=Dh8wBxUv3Is",
+   "title": "THE ONE PIECE | Official Trailer | Netflix",
+   "channel": "Netflix",
+   "duration": 102,
+   "followers": 34000000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 4088071,
+     "outlier": 0.1
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.1,
+   "speed": null
+  },
+  {
+   "id": "VxIBjFwAHDk",
+   "url": "https://www.youtube.com/watch?v=VxIBjFwAHDk",
+   "title": "HOW TO GET FREE CODES IN FORTNITE!",
+   "channel": "ShuffleGamer",
+   "duration": 48,
+   "followers": 6350000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 544526,
+     "outlier": 0.1
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.1,
+   "speed": null
+  },
+  {
+   "id": "LlEYrrllRIA",
+   "url": "https://www.youtube.com/watch?v=LlEYrrllRIA",
+   "title": "fortnite is removing your levels…",
+   "channel": "Aid",
+   "duration": 41,
+   "followers": 1830000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 187234,
+     "outlier": 0.1
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.1,
+   "speed": null
+  },
+  {
+   "id": "4QkMHu8Vo7Q",
+   "url": "https://www.youtube.com/watch?v=4QkMHu8Vo7Q",
+   "title": "fortnite REMOVED travis scotts emote..",
+   "channel": "Aid",
+   "duration": 38,
+   "followers": 1830000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 221730,
+     "outlier": 0.1
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.1,
+   "speed": null
+  },
+  {
+   "id": "NZk-9zv3VX0",
+   "url": "https://www.youtube.com/watch?v=NZk-9zv3VX0",
+   "title": "what happens if you delete the zero point?",
+   "channel": "Aid",
+   "duration": 41,
+   "followers": 1830000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 104719,
+     "outlier": 0.1
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.1,
+   "speed": null
+  },
+  {
+   "id": "yR7j6VSIJ9w",
+   "url": "https://www.youtube.com/watch?v=yR7j6VSIJ9w",
+   "title": "Foltyn RUINED His Pants On Stream.. 🤮",
+   "channel": "Foltyn Reacts",
+   "duration": 30,
+   "followers": 7300000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 962301,
+     "outlier": 0.1
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.1,
+   "speed": null
+  },
+  {
+   "id": "ieVR7iSGXDs",
+   "url": "https://www.youtube.com/watch?v=ieVR7iSGXDs",
+   "title": "Fortnitemares 2025 Cinematic Short",
+   "channel": "Fortnite",
+   "duration": 43,
+   "followers": 13900000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 1627109,
+     "outlier": 0.1
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.1,
+   "speed": null
+  },
+  {
+   "id": "Bd_SrTDvSaY",
+   "url": "https://www.youtube.com/watch?v=Bd_SrTDvSaY",
+   "title": "Fortnite x Post Malone | Official Trailer",
+   "channel": "FortniteBRFeed",
+   "duration": 85,
+   "followers": 742000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 79193,
+     "outlier": 0.1
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.1,
+   "speed": null
+  },
+  {
+   "id": "IKjrp_fexy4",
+   "url": "https://www.youtube.com/watch?v=IKjrp_fexy4",
+   "title": "Become Godzilla in Titan Takedown | Godzilla x Kong in Fortnite",
+   "channel": "Fortnite",
+   "duration": 38,
+   "followers": 13900000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 1889994,
+     "outlier": 0.1
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.1,
+   "speed": null
+  },
+  {
+   "id": "5CieZp072Oc",
+   "url": "https://www.youtube.com/watch?v=5CieZp072Oc",
+   "title": "JONESY IS ALIVE 😭🙏 #fortnite #shorts",
+   "channel": "FortniteBRFeed",
+   "duration": 26,
+   "followers": 742000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 68015,
+     "outlier": 0.1
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.1,
+   "speed": null
+  },
+  {
+   "id": "8NvWArNFR68",
+   "url": "https://www.youtube.com/watch?v=8NvWArNFR68",
+   "title": "Fortnite INFINITE Gameplay TRAILER!",
+   "channel": "FriendlyMachine",
+   "duration": 17,
+   "followers": 2540000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 230286,
+     "outlier": 0.1
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.1,
+   "speed": null
+  },
+  {
+   "id": "VtcjRKHthKQ",
+   "url": "https://www.youtube.com/watch?v=VtcjRKHthKQ",
+   "title": "Fortnite INFINITE Season 1 BATTLE PASS",
+   "channel": "FriendlyMachine",
+   "duration": 33,
+   "followers": 2540000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 249907,
+     "outlier": 0.1
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.1,
+   "speed": null
+  },
+  {
+   "id": "iyprj54PoK4",
+   "url": "https://www.youtube.com/watch?v=iyprj54PoK4",
+   "title": "How to Get GOLD CAPTAIN X Skin in Fortnite!",
+   "channel": "FriendlyMachine",
+   "duration": 25,
+   "followers": 2540000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 198350,
+     "outlier": 0.1
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.1,
+   "speed": null
+  },
+  {
+   "id": "KhQDxtcqb70",
+   "url": "https://www.youtube.com/watch?v=KhQDxtcqb70",
+   "title": "So... did you win?​#XBOX #Gaming​",
+   "channel": "XBOX",
+   "duration": 37,
+   "followers": 5890000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 355214,
+     "outlier": 0.1
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.1,
+   "speed": null
+  },
+  {
+   "id": "_CdogEV52lo",
+   "url": "https://www.youtube.com/watch?v=_CdogEV52lo",
+   "title": "#fortnite #desacorde #fortniteclips #fortnitemontage",
+   "channel": "Kebou",
+   "duration": 58,
+   "followers": 1130000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 76693,
+     "outlier": 0.1
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0.1,
+   "speed": null
+  },
+  {
+   "id": "YUjA6xMtMIY",
+   "url": "https://www.youtube.com/watch?v=YUjA6xMtMIY",
+   "title": "Who do you think is the best player at the Invitational? | FNCS INVITATIONAL 2022",
+   "channel": "Fortnite",
+   "duration": 64,
+   "followers": 13900000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 61149,
+     "outlier": 0.0
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0,
+   "speed": null
+  },
+  {
+   "id": "bjeLNe4EyCk",
+   "url": "https://www.youtube.com/watch?v=bjeLNe4EyCk",
+   "title": "Fortnite - Pirates of the Caribbean Cinematic Short | PS5 & PS4 Games",
+   "channel": "PlayStation",
+   "duration": 24,
+   "followers": 17300000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 64543,
+     "outlier": 0.0
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0,
+   "speed": null
+  },
+  {
+   "id": "yoDEm9e1JzY",
+   "url": "https://www.youtube.com/watch?v=yoDEm9e1JzY",
+   "title": "Marshmello Claps Back At Major Lazer - (Fortnite Short Film)",
+   "channel": "Marshmello",
+   "duration": 47,
+   "followers": 58700000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 1395944,
+     "outlier": 0.0
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0,
+   "speed": null
+  },
+  {
+   "id": "dLYPHqbtQi8",
+   "url": "https://www.youtube.com/watch?v=dLYPHqbtQi8",
+   "title": "Fortnite x Pixar's Toy Story | Cinematic Trailer",
+   "channel": "FortniteBRFeed",
+   "duration": 61,
+   "followers": 742000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 23601,
+     "outlier": 0.0
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0,
+   "speed": null
+  },
+  {
+   "id": "Uz4gb2XDSXw",
+   "url": "https://www.youtube.com/watch?v=Uz4gb2XDSXw",
+   "title": "Fortnite Anime Legends Pack - Release Date Trailer",
+   "channel": "Fortnite",
+   "duration": 19,
+   "followers": 13900000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 523720,
+     "outlier": 0.0
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0,
+   "speed": null
+  },
+  {
+   "id": "nYVx00FTv8o",
+   "url": "https://www.youtube.com/watch?v=nYVx00FTv8o",
+   "title": "season 1 glitches (nostalgia)",
+   "channel": "OrangeGuy",
+   "duration": 37,
+   "followers": 731000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 29427,
+     "outlier": 0.0
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0,
+   "speed": null
+  },
+  {
+   "id": "u50OARXop6c",
+   "url": "https://www.youtube.com/watch?v=u50OARXop6c",
+   "title": "Fortnite ALL LEVEL UP Sounds! (Chapter 3 - Chapter 4)",
+   "channel": "LOOTSTATION",
+   "duration": 23,
+   "followers": 2080000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 25829,
+     "outlier": 0.0
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0,
+   "speed": null
+  },
+  {
+   "id": "R55ftyxxmx4",
+   "url": "https://www.youtube.com/watch?v=R55ftyxxmx4",
+   "title": "Fortnite Myths & Mortals Cinematic Short | Ares",
+   "channel": "Fortnite",
+   "duration": 25,
+   "followers": 13900000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 493305,
+     "outlier": 0.0
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0,
+   "speed": null
+  },
+  {
+   "id": "F0uBmlrhdvM",
+   "url": "https://www.youtube.com/watch?v=F0uBmlrhdvM",
+   "title": "Fortnite - Fortnitemares 2018 Trailer",
+   "channel": "XBOX",
+   "duration": 63,
+   "followers": 5890000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 222196,
+     "outlier": 0.0
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0,
+   "speed": null
+  },
+  {
+   "id": "fKc7FpxhECs",
+   "url": "https://www.youtube.com/watch?v=fKc7FpxhECs",
+   "title": "BOUTIQUE FORTNITE du 27 Décembre 2018 ! ITEM SHOP December 27 2018",
+   "channel": "L'étoile Noire",
+   "duration": 94,
+   "followers": 3820000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 180038,
+     "outlier": 0.0
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0,
+   "speed": null
+  },
+  {
+   "id": "9xPZaCw3HzM",
+   "url": "https://www.youtube.com/watch?v=9xPZaCw3HzM",
+   "title": "Only Up Fortnite by Army - Created In Fortnite",
+   "channel": "Fortnite",
+   "duration": 55,
+   "followers": 13900000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 202934,
+     "outlier": 0.0
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0,
+   "speed": null
+  },
+  {
+   "id": "6Etg4ptsgB4",
+   "url": "https://www.youtube.com/watch?v=6Etg4ptsgB4",
+   "title": "Fortnite Reload - FEEL THE RUSH Trailer (ft. Eric André and Kyle Mooney)",
+   "channel": "Fortnite",
+   "duration": 48,
+   "followers": 13900000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 266751,
+     "outlier": 0.0
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0,
+   "speed": null
+  },
+  {
+   "id": "UKWheXxMk9E",
+   "url": "https://www.youtube.com/watch?v=UKWheXxMk9E",
+   "title": "Zero Point One Shot by Yojj - Created In Fortnite",
+   "channel": "Fortnite",
+   "duration": 49,
+   "followers": 13900000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 125932,
+     "outlier": 0.0
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0,
+   "speed": null
+  },
+  {
+   "id": "EE1t45vRyCs",
+   "url": "https://www.youtube.com/watch?v=EE1t45vRyCs",
+   "title": "Kim Kardashian Is Coming To Fortnite!",
+   "channel": "Fortnite",
+   "duration": 29,
+   "followers": 13900000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 686112,
+     "outlier": 0.0
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0,
+   "speed": null
+  },
+  {
+   "id": "O3qusA0bVwg",
+   "url": "https://www.youtube.com/watch?v=O3qusA0bVwg",
+   "title": "UEFN Creator Made Islands Sizzle Trailer - March 2024",
+   "channel": "Fortnite",
+   "duration": 34,
+   "followers": 13900000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 228060,
+     "outlier": 0.0
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0,
+   "speed": null
+  },
+  {
+   "id": "zjfJ2NeSEo4",
+   "url": "https://www.youtube.com/watch?v=zjfJ2NeSEo4",
+   "title": "Daenerys, Jon Snow and the Night King are in Fortnite!",
+   "channel": "Fortnite",
+   "duration": 26,
+   "followers": 13900000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 109320,
+     "outlier": 0.0
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0,
+   "speed": null
+  },
+  {
+   "id": "72IbIUOO85s",
+   "url": "https://www.youtube.com/watch?v=72IbIUOO85s",
+   "title": "Worlds Collide…Again! OG Season 5 is LIVE!",
+   "channel": "XBOX",
+   "duration": 38,
+   "followers": 5890000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 8625,
+     "outlier": 0.0
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0,
+   "speed": null
+  },
+  {
+   "id": "bVG4A4PktxI",
+   "url": "https://www.youtube.com/watch?v=bVG4A4PktxI",
+   "title": "how to get the Typical Gamer skin for free",
+   "channel": "ShuffleGamer",
+   "duration": 100,
+   "followers": 6350000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 84045,
+     "outlier": 0.0
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0,
+   "speed": null
+  },
+  {
+   "id": "EmNjMh_B0uM",
+   "url": "https://www.youtube.com/watch?v=EmNjMh_B0uM",
+   "title": "Fortnite Winterfest 2026 | Official Cinematic Trailer",
+   "channel": "FortniteBRFeed",
+   "duration": 128,
+   "followers": 742000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 35882,
+     "outlier": 0.0
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0,
+   "speed": null
+  },
+  {
+   "id": "tDn68qtSJ3Y",
+   "url": "https://www.youtube.com/watch?v=tDn68qtSJ3Y",
+   "title": "Fortnite Shorts - Meowscles In Toona Trouble | PS5, PS4",
+   "channel": "PlayStation",
+   "duration": 26,
+   "followers": 17300000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 154032,
+     "outlier": 0.0
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0,
+   "speed": null
+  },
+  {
+   "id": "FbuAYu0GOjU",
+   "url": "https://www.youtube.com/watch?v=FbuAYu0GOjU",
+   "title": "Fortnite Myths & Mortals Cinematic Short | Hades",
+   "channel": "Fortnite",
+   "duration": 25,
+   "followers": 13900000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 496159,
+     "outlier": 0.0
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0,
+   "speed": null
+  },
+  {
+   "id": "tIkemvVEpSA",
+   "url": "https://www.youtube.com/watch?v=tIkemvVEpSA",
+   "title": "Freddy Krueger is slashing into Fortnite!",
+   "channel": "Fortnite",
+   "duration": 25,
+   "followers": 13900000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 399751,
+     "outlier": 0.0
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0,
+   "speed": null
+  },
+  {
+   "id": "SZ-111d_myk",
+   "url": "https://www.youtube.com/watch?v=SZ-111d_myk",
+   "title": "EASIEST Fortnite XP MAP to LEVEL UP in Chapter 6 Season 3! 🏆⭐ #shorts",
+   "channel": "Fortnite TikToks 38",
+   "duration": 31,
+   "followers": 1280000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 51314,
+     "outlier": 0.0
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0,
+   "speed": null
+  },
+  {
+   "id": "yp8GpA8_d14",
+   "url": "https://www.youtube.com/watch?v=yp8GpA8_d14",
+   "title": "Introducing the transparent Prism Collection, launching February 4",
+   "channel": "PlayStation",
+   "duration": 55,
+   "followers": 17300000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 297141,
+     "outlier": 0.0
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0,
+   "speed": null
+  },
+  {
+   "id": "XN11U50KO2w",
+   "url": "https://www.youtube.com/watch?v=XN11U50KO2w",
+   "title": "30 years of Tomb Raider 🎒",
+   "channel": "PlayStation",
+   "duration": 49,
+   "followers": 17300000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 403455,
+     "outlier": 0.0
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0,
+   "speed": null
+  },
+  {
+   "id": "7c1zkMzPn0c",
+   "url": "https://www.youtube.com/watch?v=7c1zkMzPn0c",
+   "title": "Level up with #LISAxPLAYSTATION",
+   "channel": "PlayStation",
+   "duration": 52,
+   "followers": 17300000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 204227,
+     "outlier": 0.0
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0,
+   "speed": null
+  },
+  {
+   "id": "ePvVcC_mWlI",
+   "url": "https://www.youtube.com/watch?v=ePvVcC_mWlI",
+   "title": "Pay Your Respects To Fortnite’s Fallen Heroes.. 💔",
+   "channel": "LOOTSTATION",
+   "duration": 43,
+   "followers": 2080000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 77799,
+     "outlier": 0.0
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0,
+   "speed": null
+  },
+  {
+   "id": "wNFuid4drrA",
+   "url": "https://www.youtube.com/watch?v=wNFuid4drrA",
+   "title": "The biggest week of gaming is coming. We have THE KEY to you playing uninterrupted.",
+   "channel": "XBOX",
+   "duration": 31,
+   "followers": 5890000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 212289,
+     "outlier": 0.0
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0,
+   "speed": null
+  },
+  {
+   "id": "PNir4KhKTeY",
+   "url": "https://www.youtube.com/watch?v=PNir4KhKTeY",
+   "title": "OG style at your fingertips. Pre-order the XBOX Controller X25 today #OGXBOX #X25",
+   "channel": "XBOX",
+   "duration": 15,
+   "followers": 5890000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 249298,
+     "outlier": 0.0
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0,
+   "speed": null
+  },
+  {
+   "id": "j2VK4N5fs9E",
+   "url": "https://www.youtube.com/watch?v=j2VK4N5fs9E",
+   "title": "Let's hear it 👇",
+   "channel": "XBOX",
+   "duration": 10,
+   "followers": 5890000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 220800,
+     "outlier": 0.0
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0,
+   "speed": null
+  },
+  {
+   "id": "BFPJR5z0Wg0",
+   "url": "https://www.youtube.com/watch?v=BFPJR5z0Wg0",
+   "title": "Rejoint moi sur TikTok",
+   "channel": "Kebou",
+   "duration": 19,
+   "followers": 1130000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 39909,
+     "outlier": 0.0
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0,
+   "speed": null
+  },
+  {
+   "id": "0-wqvuEhSUc",
+   "url": "https://www.youtube.com/watch?v=0-wqvuEhSUc",
+   "title": "#jeux",
+   "channel": "Kebou",
+   "duration": 7,
+   "followers": 1130000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 36068,
+     "outlier": 0.0
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 0,
+   "speed": null
+  }
+ ]
+}

@@ -412,6 +412,12 @@ def main() -> None:
                               recent="month" if a.intensif or a.rapide else "week"):
             if (e.get("view_count") or 0) >= 5_000:
                 urls.setdefault(f"https://www.youtube.com/shorts/{e['id']}", {"seen_in": f"récents : {q}"})
+    # Mémoire : re-mesurer les pépites des semaines passées -> leur vitesse réelle (shorts/memoire.py)
+    mem_p = Path(__file__).resolve().parent.parent / "data" / "memoire.json"
+    if mem_p.exists() and not a.rapide:
+        for m in json.loads(mem_p.read_text("utf-8")).get("items", [])[:40]:
+            if m.get("url") and (m.get("outlier") or 0) >= 3:
+                urls.setdefault(m["url"], {"seen_in": "mémoire : re-mesure d'une pépite passée"})
     print(f"\n{len(urls)} vidéos à mesurer")
     items = []
     for url, extra in urls.items():
