@@ -33,6 +33,14 @@ STOP = set("the a an of in to and is it i my you your for on this that with was 
 NOSTALGIA = re.compile(r"\bog\b|\bold\b|nostalg|201[789]|chapter ?1\b|season ?(?:[1-9]|x)\b|remember|throwback|"
                        r"\bmiss\b|back in|\bvs\.?\b|then and now|used to|goodbye|fallen|vaulted|\brip\b|\bera\b|"
                        r"hit different|memories|classic", re.I)
+NOT_NOSTALGIA = re.compile(r"chapter ?[2-9]\d?\b.*season|infinite|official|trailer|live event|battle pass", re.I)
+
+
+def is_nostalgia(title: str) -> bool:
+    """Titre de la niche nostalgie (OG, ancien vs nouveau, adieux) ; pas l'actu de la saison en cours."""
+    return bool(NOSTALGIA.search(title or "")) and not NOT_NOSTALGIA.search(title or "")
+
+
 SOUND_VARIANTS = re.compile(r"\b(super slowed|slowed|sped up|speed up|edit|remix|reverb|version|audio|tiktok)\b")
 
 
@@ -117,7 +125,7 @@ def build(reps: list[dict]) -> dict:
     sounds = sorted(({"sound": k, "weeks": len(v), "views": sound_views[k], "last_seen": max(v),
                       "still_here": max(v) == last} for k, v in sound_weeks.items()),
                     key=lambda x: (-x["weeks"], -x["views"]))
-    niche = sorted((m for m in items if NOSTALGIA.search(m.get("title") or "") and (m["outlier"] or 0) >= 3
+    niche = sorted((m for m in items if is_nostalgia(m.get("title")) and (m["outlier"] or 0) >= 3
                     and re.search(r"fortnite|fortnight", m.get("title") or "", re.I)
                     and not (m.get("channel") or "").endswith("- Topic")),
                    key=lambda m: -(m["outlier"] or 0))[:20]

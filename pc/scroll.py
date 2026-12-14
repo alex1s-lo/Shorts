@@ -51,11 +51,11 @@ FORTNITE = re.compile(r"fortnite|fortnight|victory royale|tilted|battle ?bus|\bv
 OFFICIAL = {"fortnite", "epic games", "fortnite competitive", "netflix", "fortnitebrfeed"}  # + rediffuseurs de trailers
 
 
-from shorts.memoire import NOSTALGIA  # noqa: E402  (la niche : une seule définition)
+from shorts.memoire import is_nostalgia  # noqa: E402  (la niche : une seule définition)
 
 
 def nostalgia(d: dict) -> bool:
-    return bool(NOSTALGIA.search(d.get("title") or ""))
+    return is_nostalgia(d.get("title") or "")
 
 
 def creator_pick_ok(d: dict) -> bool:

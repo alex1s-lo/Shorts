@@ -17,9 +17,9 @@ Plus il y a de semaines, plus ces chiffres sont fiables : un code vu une seule s
 | animation | 9 | 5% | 1% | x4.9 |
 | dance | 9 | 5% | 1% | x4.9 |
 | parody | 3 | 2% | 0% | x4.9 |
-| incident | 3 | 2% | 0% | x4.9 |
 | 2011 | 3 | 2% | 0% | x4.9 |
 | jupiter | 3 | 2% | 0% | x4.9 |
+| incident | 3 | 2% | 0% | x4.9 |
 | any | 3 | 2% | 0% | x4.9 |
 | song | 5 | 3% | 0% | x4.1 |
 | sonic | 10 | 5% | 1% | x4.1 |
@@ -77,11 +77,11 @@ Durée médiane : 61.0 s chez ceux qui explosent, 47 s chez les autres.
 | [APPLE Nineteen Eighty Four VS EPIC GAMES Nineteen Eighty For](https://www.youtube.com/watch?v=99FxagCl6TU) | Zeywerks | 701 438 | x20.9 |
 | [Old fortnite clips compilation](https://www.youtube.com/watch?v=rdm0zFPVnHs) | Kamarion | 20 172 | x20.2 |
 | [Fortnite Chapter 2 Memories bye chapter 2 😔](https://www.youtube.com/watch?v=fioL3t41cAE) | Just Drip | 15 502 | x15.5 |
-| [All Character Introduction Animations (Fortnite Chapter 2 Se](https://www.youtube.com/watch?v=5fPyuaQH7pk) | Perfect Score | 11 018 632 | x12.9 |
 | [A Fortnite Montage But I Miss Every Clip... (Idea From Blizz](https://www.youtube.com/watch?v=rDmnClt__f8) | Wxddles | 17 538 | x12.4 |
 | [Fortnite Nostalgia [Swing Lynn]](https://www.youtube.com/watch?v=OSTS87pqnRw) | Ashy Not Assy | 10 041 | x10 |
 | [House of Memories - Fortnite Cinematic Montage](https://www.youtube.com/watch?v=WxH7CKxF-Ac) | MaKo | 9 512 | x9.5 |
 | [RIP Fortnite Battle Bus Driver  | Tribute & Memories Inside ](https://www.youtube.com/watch?v=qJ72aYQLZTs) | DarkPrime Tube | 11 255 | x8.5 |
+| [Party Girl 💃 (OG Fortnite Montage)](https://www.youtube.com/watch?v=ZSqivxbIeOg) | Lof | 2 573 894 | x8.3 |
 
 ## Shorts qui accélèrent encore (vues gagnées par jour entre deux veilles)
 

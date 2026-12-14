@@ -72,13 +72,6 @@
    "lift": 4.9
   },
   {
-   "word": "incident",
-   "top": 3,
-   "top_share": 0.02,
-   "rest_share": 0.0,
-   "lift": 4.9
-  },
-  {
    "word": "2011",
    "top": 3,
    "top_share": 0.02,
@@ -87,6 +80,13 @@
   },
   {
    "word": "jupiter",
+   "top": 3,
+   "top_share": 0.02,
+   "rest_share": 0.0,
+   "lift": 4.9
+  },
+  {
+   "word": "incident",
    "top": 3,
    "top_share": 0.02,
    "rest_share": 0.0,
@@ -948,29 +948,6 @@
    "speed": 0
   },
   {
-   "id": "5fPyuaQH7pk",
-   "url": "https://www.youtube.com/watch?v=5fPyuaQH7pk",
-   "title": "All Character Introduction Animations (Fortnite Chapter 2 Season 2)",
-   "channel": "Perfect Score",
-   "duration": 110,
-   "followers": 853000,
-   "sightings": [
-    {
-     "date": "2026-12-14",
-     "views": 11018351,
-     "outlier": 12.9
-    },
-    {
-     "date": "2026-12-15",
-     "views": 11018632,
-     "outlier": 12.9
-    }
-   ],
-   "times_seen": 2,
-   "outlier": 12.9,
-   "speed": 281
-  },
-  {
    "id": "rDmnClt__f8",
    "url": "https://www.youtube.com/watch?v=rDmnClt__f8",
    "title": "A Fortnite Montage But I Miss Every Clip... (Idea From Blizzard)",
@@ -1051,6 +1028,24 @@
    "times_seen": 2,
    "outlier": 8.5,
    "speed": 1
+  },
+  {
+   "id": "ZSqivxbIeOg",
+   "url": "https://www.youtube.com/watch?v=ZSqivxbIeOg",
+   "title": "Party Girl 💃 (OG Fortnite Montage)",
+   "channel": "Lof",
+   "duration": 101,
+   "followers": 309000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 2573894,
+     "outlier": 8.3
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 8.3,
+   "speed": null
   }
  ],
  "items": [

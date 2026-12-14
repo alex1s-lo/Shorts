@@ -21,7 +21,7 @@ from collections import defaultdict
 from datetime import date
 from pathlib import Path
 
-from shorts.memoire import NOSTALGIA, reports, sound_key
+from shorts.memoire import is_nostalgia, reports, sound_key
 
 ROOT = Path(__file__).resolve().parent.parent
 MANUAL = ROOT / "data" / "sons_manuels.json"
@@ -102,7 +102,7 @@ def build(reps: list[dict] | None = None, study_metas: list[dict] | None = None,
         e["sources"].add(source)
         if week:
             e["weeks"].add(week)
-        if NOSTALGIA.search(it.get("title") or ""):
+        if is_nostalgia(it.get("title") or ""):
             e["nostalgia"] += 1
         if it.get("url") and len(e["examples"]) < 6:
             e["examples"].append({"url": it["url"], "views": it.get("views"), "title": (it.get("title") or "")[:70]})
