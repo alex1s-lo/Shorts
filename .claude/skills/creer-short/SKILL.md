@@ -71,6 +71,9 @@ Outils : docs/PLAYBOOK.md section 3 (zooms, shakes, flashes, sfx, auto_sfx, capt
 - `python -m shorts.anniversaires --days 14` : un anniversaire proche colle-t-il à cette vidéo ?
 - Lire `docs/BILAN.md` s'il existe : **ce qui a marché chez nous prime sur tout le reste.**
 - Lire `docs/ETUDE.md` s'il existe (leçons tirées des Shorts qui marchent).
+- Lire `docs/MEMOIRE.md` (mémoire cumulée de toutes les veilles) : mots de titre, sons, durées qui se
+  **confirment semaine après semaine** chez les Shorts qui explosent. S'en servir pour le titre, la durée et
+  l'angle ; dire dans `rationale` quel code de la mémoire le Short applique (ou pourquoi il s'en écarte).
 - Lister les briefs existants (`briefs/`) : séries et hooks récents, pour varier.
 - Lire la ligne de la vidéo dans `docs/IDEES.md` et `queue.json` (note), et `catalog.json` (titre, date).
 
