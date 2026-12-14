@@ -28,6 +28,11 @@ OUT_MD = ROOT / "docs" / "MEMOIRE.md"
 STOP = set("the a an of in to and is it i my you your for on this that with was were be are me at from "
            "but not no so if do did when what how all just like get got by or as up out we our us his her "
            "shorts short fortnite fyp viral".split())
+# Notre niche : la nostalgie (OG, ancien vs nouveau, adieux, saisons d'avant). Mémoire du 15/12 : « vs » et « old »
+# sont les mots les plus sur-représentés chez les Shorts qui explosent. Les customs, trailers et lives = pas pour nous.
+NOSTALGIA = re.compile(r"\bog\b|\bold\b|nostalg|201[789]|chapter ?1\b|season ?(?:[1-9]|x)\b|remember|throwback|"
+                       r"\bmiss\b|back in|\bvs\.?\b|then and now|used to|goodbye|fallen|vaulted|\brip\b|\bera\b|"
+                       r"hit different|memories|classic", re.I)
 SOUND_VARIANTS = re.compile(r"\b(super slowed|slowed|sped up|speed up|edit|remix|reverb|version|audio|tiktok)\b")
 
 
@@ -112,10 +117,14 @@ def build(reps: list[dict]) -> dict:
     sounds = sorted(({"sound": k, "weeks": len(v), "views": sound_views[k], "last_seen": max(v),
                       "still_here": max(v) == last} for k, v in sound_weeks.items()),
                     key=lambda x: (-x["weeks"], -x["views"]))
+    niche = sorted((m for m in items if NOSTALGIA.search(m.get("title") or "") and (m["outlier"] or 0) >= 3
+                    and re.search(r"fortnite|fortnight", m.get("title") or "", re.I)
+                    and not (m.get("channel") or "").endswith("- Topic")),
+                   key=lambda m: -(m["outlier"] or 0))[:20]
     rising = sorted((m for m in items if m.get("speed")), key=lambda m: -m["speed"])[:15]
     return {"generated": date.today().isoformat(), "reports": [r["date"][:10] for r in reps],
             "n_seen": len(items), "n_top": len(top), "codes": codes[:25], "durations": dur,
-            "sounds": sounds[:30], "rising": rising,
+            "sounds": sounds[:30], "rising": rising, "niche": niche,
             "items": sorted(items, key=lambda m: -(m["outlier"] or 0))}
 
 
@@ -138,6 +147,11 @@ def markdown(mem: dict) -> str:
           "|---|---|---|---|"]
     L += [f"| {s['sound'][:60]} | {s['weeks']} | {s['views']:,} | {'oui' if s['still_here'] else 'non'} |".replace(",", " ")
           for s in mem["sounds"][:20]] or ["| (aucun son relevé) | | | |"]
+    L += ["", "## Notre niche : les Shorts nostalgie qui explosent (exemples à regarder dans study/)", "",
+          "| Short | Chaîne | Vues | Écart à la chaîne |", "|---|---|---|---|"]
+    L += [f"| [{(m['title'] or '')[:60]}]({m['url']}) | {m['channel']} | "
+          f"{(m['sightings'][-1].get('views') or 0):,} | x{m['outlier'] or 0:g} |".replace(",", " ")
+          for m in mem.get("niche", [])] or ["| (aucun pour l'instant) | | | |"]
     L += ["", "## Shorts qui accélèrent encore (vues gagnées par jour entre deux veilles)", "",
           "| Short | Chaîne | Vues/jour | Vu | Écart à la chaîne |", "|---|---|---|---|---|"]
     L += [f"| [{(m['title'] or '')[:50]}]({m['url']}) | {m['channel']} | {m['speed']:,} | {m['times_seen']} fois | "

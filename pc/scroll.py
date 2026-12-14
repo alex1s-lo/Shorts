@@ -51,6 +51,13 @@ FORTNITE = re.compile(r"fortnite|fortnight|victory royale|tilted|battle ?bus|\bv
 OFFICIAL = {"fortnite", "epic games", "fortnite competitive", "netflix", "fortnitebrfeed"}  # + rediffuseurs de trailers
 
 
+from shorts.memoire import NOSTALGIA  # noqa: E402  (la niche : une seule définition)
+
+
+def nostalgia(d: dict) -> bool:
+    return bool(NOSTALGIA.search(d.get("title") or ""))
+
+
 def creator_pick_ok(d: dict) -> bool:
     return bool(FORTNITE.search(f"{d.get('title') or ''} {d.get('channel') or ''}")) and \
         (d.get("channel") or "").strip().lower() not in OFFICIAL
@@ -269,8 +276,12 @@ def pick(items: list[dict], days: int, k: int) -> list[dict]:
     """Les k meilleures pépites récentes : vues/jour, bonus si la chaîne est petite (outlier)."""
     fresh = [d for d in items if d.get("age_days") and d["age_days"] <= days and (d.get("views") or 0) >= 20_000
              and (d.get("duration") or 0) <= 180]
-    return sorted(fresh, key=lambda d: -(d["views_per_day"] * (1 + min(d.get("outlier") or 1, 50) / 10)
-                                          * (1 + min(d.get("channel_ratio") or 1, 20) / 5)))[:k]
+    ranked = sorted(fresh, key=lambda d: -(d["views_per_day"] * (1 + min(d.get("outlier") or 1, 50) / 10)
+                                            * (1 + min(d.get("channel_ratio") or 1, 20) / 5)))
+    # Au moins les deux tiers des places pour la niche nostalgie : c'est elle qu'on veut apprendre
+    nos = [d for d in ranked if nostalgia(d)][:max(1, (2 * k + 2) // 3)]
+    rest = [d for d in ranked if d not in nos][:k - len(nos)]
+    return sorted(nos + rest, key=ranked.index)
 
 
 # ---------- 5. Rapport ----------

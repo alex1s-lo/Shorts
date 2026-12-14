@@ -525,3 +525,14 @@ class TestMemoire(unittest.TestCase):
         self.assertEqual(a["speed"], 1000)
         self.assertEqual(mem["sounds"][0]["weeks"], 2)  # variantes regroupées
         self.assertIn("house of memories funk", memoire.markdown(mem))
+
+
+class TestNiche(unittest.TestCase):
+    def test_pick_favors_nostalgia(self):
+        import scroll
+        mk = lambda i, t, v: {"id": i, "title": t, "age_days": 5, "views": v, "views_per_day": v / 5, "duration": 30}
+        items = [mk("a", "Custom skin batch", 900_000), mk("b", "Trailer reveal", 800_000),
+                 mk("c", "Old Fortnite memories", 50_000), mk("d", "OG Season X vs new", 40_000)]
+        hot = [d["id"] for d in scroll.pick(items, days=21, k=3)]
+        self.assertIn("c", hot)
+        self.assertIn("d", hot)

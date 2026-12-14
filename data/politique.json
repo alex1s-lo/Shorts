@@ -178,6 +178,38 @@
     "sd": 0.495
    }
   },
+  "musique": {
+   "nostalgie": {
+    "n": 0,
+    "mean": 0.0,
+    "sd": 0.495
+   },
+   "epique": {
+    "n": 0,
+    "mean": 0.0,
+    "sd": 0.495
+   },
+   "fun": {
+    "n": 0,
+    "mean": 0.0,
+    "sd": 0.495
+   },
+   "tension": {
+    "n": 0,
+    "mean": 0.0,
+    "sd": 0.495
+   },
+   "chill": {
+    "n": 0,
+    "mean": 0.0,
+    "sd": 0.495
+   },
+   "aucune": {
+    "n": 0,
+    "mean": 0.0,
+    "sd": 0.495
+   }
+  },
   "jour": {
    "lun": {
     "n": 0,
@@ -287,6 +319,14 @@
    "clean": "explorer",
    "vhs": "explorer"
   },
+  "musique": {
+   "nostalgie": "explorer",
+   "epique": "explorer",
+   "fun": "explorer",
+   "tension": "explorer",
+   "chill": "explorer",
+   "aucune": "explorer"
+  },
   "jour": {
    "lun": "explorer",
    "mar": "explorer",
@@ -305,81 +345,88 @@
  },
  "recipes": [
   {
-   "type": "thompson",
-   "series": "moment",
-   "hook": "défi",
-   "format": "montage",
-   "durée": "25-40 s",
-   "narration": "oui",
-   "fin": "sèche",
-   "son calé": "non",
-   "look": "clean"
-  },
-  {
-   "type": "thompson",
-   "series": "tendance",
-   "hook": "situation",
-   "format": "montage",
-   "durée": "25-40 s",
-   "narration": "oui",
-   "fin": "boucle",
-   "son calé": "oui",
-   "look": "clean"
-  },
-  {
-   "type": "thompson",
-   "series": "souvenir",
+   "type": "joker",
+   "series": "disparu",
    "hook": "réaction",
-   "format": "clip",
-   "durée": "15-25 s",
+   "format": "montage",
+   "durée": "25-40 s",
    "narration": "non",
    "fin": "sèche",
-   "son calé": "non",
-   "look": "vhs"
-  },
-  {
-   "type": "thompson",
-   "series": "disparu",
-   "hook": "défi",
-   "format": "montage",
-   "durée": "<15 s",
-   "narration": "oui",
-   "fin": "sèche",
-   "son calé": "non",
-   "look": "clean"
-  },
-  {
-   "type": "joker",
-   "series": "devine",
-   "hook": "question",
-   "format": "montage",
-   "durée": "<15 s",
-   "narration": "oui",
-   "fin": "sèche",
-   "son calé": "non",
-   "look": "clean"
-  },
-  {
-   "type": "thompson",
-   "series": "souvenir",
-   "hook": "aucun",
-   "format": "clip",
-   "durée": ">40 s",
-   "narration": "oui",
-   "fin": "sèche",
-   "son calé": "non",
-   "look": "clean"
+   "son calé": "oui",
+   "look": "clean",
+   "musique": "epique"
   },
   {
    "type": "thompson",
    "series": "classement",
-   "hook": "réaction",
+   "hook": "pov",
    "format": "montage",
-   "durée": "<15 s",
+   "durée": "25-40 s",
+   "narration": "oui",
+   "fin": "sèche",
+   "son calé": "oui",
+   "look": "clean",
+   "musique": "fun"
+  },
+  {
+   "type": "thompson",
+   "series": "tendance",
+   "hook": "chiffre",
+   "format": "clip",
+   "durée": "25-40 s",
    "narration": "non",
    "fin": "sèche",
+   "son calé": "oui",
+   "look": "vhs",
+   "musique": "aucune"
+  },
+  {
+   "type": "thompson",
+   "series": "journee",
+   "hook": "date+lieu",
+   "format": "clip",
+   "durée": "15-25 s",
+   "narration": "oui",
+   "fin": "question",
+   "son calé": "oui",
+   "look": "clean",
+   "musique": "epique"
+  },
+  {
+   "type": "thompson",
+   "series": "classement",
+   "hook": "question",
+   "format": "clip",
+   "durée": "<15 s",
+   "narration": "non",
+   "fin": "question",
+   "son calé": "oui",
+   "look": "vhs",
+   "musique": "nostalgie"
+  },
+  {
+   "type": "thompson",
+   "series": "tendance",
+   "hook": "défi",
+   "format": "montage",
+   "durée": "25-40 s",
+   "narration": "non",
+   "fin": "boucle",
    "son calé": "non",
-   "look": "clean"
+   "look": "clean",
+   "musique": "epique"
+  },
+  {
+   "type": "thompson",
+   "series": "premier",
+   "hook": "adieu",
+   "format": "clip",
+   "durée": "<15 s",
+   "narration": "oui",
+   "fin": "boucle",
+   "son calé": "oui",
+   "look": "vhs",
+   "musique": "fun"
   }
  ]
 }

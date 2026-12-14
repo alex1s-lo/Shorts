@@ -3,6 +3,21 @@
 À mettre à jour chaque semaine (skill `veille-tendances`). Les tendances passent vite : une idée de ce
 fichier de plus de 2 semaines est à revérifier.
 
+## Veille du 15/12/2026 (423 vidéos, mémoire cumulée : 511 Shorts sur 3 veilles, docs/MEMOIRE.md)
+- **Ce qui se confirme sur 3 veilles** : dans les titres des Shorts qui explosent, « vs » (x10) et « old » (x8) sont
+  les mots les plus sur-représentés : le format **ancien contre nouveau** (« OG Season X vs NEW Skins », 492 k ;
+  « Old Scar Sound VS New Scar Sound », 595 k, x141 sa chaîne). Puis « memories », « goodbye old Fortnite ».
+- **Pour nous** : on n'a pas d'images du Fortnite d'aujourd'hui, donc pas de vrai « vs ». Mais on a ce que les
+  « vs » mettent en avant : **l'ancien**, surtout **le son d'époque** (pompe, SCAR, coffre, klaxon du bus).
+  Idée retenue (IDEES.md) : « The OG Fortnite sounds » montés à partir de nos clips 2018, son du jeu au premier plan.
+- **House of Memories Funk** : vu 2 semaines de suite (3 versions), en hausse : le son nostalgie du moment
+  (à ajouter dans l'appli seulement si l'utilisateur le veut ; nos fichiers ont déjà leur musique libre).
+- **Durée** : 61 s en médiane chez les Shorts qui explosent contre 47 s : les montages nostalgie longs marchent ;
+  à tester avec un montage de 45-60 s quand on aura assez de plans.
+- **Limite honnête** : beaucoup de pépites de cette veille étaient hors de notre niche (skins custom, trailers,
+  lives). Corrigé : au moins 2 places sur 3 de l'étude détaillée vont désormais à des Shorts nostalgie, et la
+  mémoire a une section « notre niche » (exemples à regarder).
+
 ## Cette semaine (veille du 14/12/2026, `data/veille/2026-12-14.md`, 352 vidéos mesurées)
 - **Fin d'une ère dans le jeu** : l'événement « Out of Time » a clos l'histoire (morts de Hope, de la Fondation…),
   le Chapitre 8 « INFINITE » démarre, et une vidéo « FORTNITE 2 - REVEAL » circule (FriendlyMachine, 551 k).

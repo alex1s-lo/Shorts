@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-15",
+ "generated": "2026-12-14",
  "reports": [
   "2026-12-13",
   "2026-12-14",
@@ -72,13 +72,6 @@
    "lift": 4.9
   },
   {
-   "word": "jupiter",
-   "top": 3,
-   "top_share": 0.02,
-   "rest_share": 0.0,
-   "lift": 4.9
-  },
-  {
    "word": "incident",
    "top": 3,
    "top_share": 0.02,
@@ -87,6 +80,13 @@
   },
   {
    "word": "2011",
+   "top": 3,
+   "top_share": 0.02,
+   "rest_share": 0.0,
+   "lift": 4.9
+  },
+  {
+   "word": "jupiter",
    "top": 3,
    "top_share": 0.02,
    "rest_share": 0.0,
@@ -654,6 +654,403 @@
    "times_seen": 2,
    "outlier": 15.0,
    "speed": 11184
+  }
+ ],
+ "niche": [
+  {
+   "id": "Ni5jkaVVCt8",
+   "url": "https://www.youtube.com/watch?v=Ni5jkaVVCt8",
+   "title": "Antoine Griezmann makes the Fortnite take the l dance in the World cup 2018 vs argentina",
+   "channel": "zemede",
+   "duration": 15,
+   "followers": 250,
+   "sightings": [
+    {
+     "date": "2026-12-15",
+     "views": 535031,
+     "outlier": 535.0
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 535.0,
+   "speed": null
+  },
+  {
+   "id": "51X4j1cJeXk",
+   "url": "https://www.youtube.com/watch?v=51X4j1cJeXk",
+   "title": "MOST NOSTALGIC FORTNITE EDIT!!!",
+   "channel": "453",
+   "duration": 40,
+   "followers": 1740,
+   "sightings": [
+    {
+     "date": "2026-12-15",
+     "views": 544245,
+     "outlier": 312.8
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 312.8,
+   "speed": null
+  },
+  {
+   "id": "XmdkP68yDxg",
+   "url": "https://www.youtube.com/watch?v=XmdkP68yDxg",
+   "title": "Fortnite 19h45 M6 du 10 09 2018",
+   "channel": "Profaites",
+   "duration": 128,
+   "followers": 470,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 158399,
+     "outlier": 158.4
+    },
+    {
+     "date": "2026-12-15",
+     "views": 158405,
+     "outlier": 158.4
+    }
+   ],
+   "times_seen": 2,
+   "outlier": 158.4,
+   "speed": 6
+  },
+  {
+   "id": "wgXzPhvs1F0",
+   "url": "https://www.youtube.com/watch?v=wgXzPhvs1F0",
+   "title": "Old Fortnite | See You Again (Wiz Khalifa Ft. Charlie Puth)",
+   "channel": "SHAD0W202",
+   "duration": 155,
+   "followers": 4870,
+   "sightings": [
+    {
+     "date": "2026-12-15",
+     "views": 762890,
+     "outlier": 156.7
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 156.7,
+   "speed": null
+  },
+  {
+   "id": "N0qytxTGLuE",
+   "url": "https://www.youtube.com/watch?v=N0qytxTGLuE",
+   "title": "Fortnite Old Scar Sound VS New Scar Sound",
+   "channel": "Oisin",
+   "duration": 109,
+   "followers": 4210,
+   "sightings": [
+    {
+     "date": "2026-12-15",
+     "views": 595156,
+     "outlier": 141.4
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 141.4,
+   "speed": null
+  },
+  {
+   "id": "HSuTudcnuK4",
+   "url": "https://www.youtube.com/watch?v=HSuTudcnuK4",
+   "title": "Goodbye Old Fortnite Pt3 (Get You The Moon)",
+   "channel": "SHAD0W202",
+   "duration": 142,
+   "followers": 4870,
+   "sightings": [
+    {
+     "date": "2026-12-15",
+     "views": 427853,
+     "outlier": 87.9
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 87.9,
+   "speed": null
+  },
+  {
+   "id": "zpNRY92cCF0",
+   "url": "https://www.youtube.com/watch?v=zpNRY92cCF0",
+   "title": "Old Fortnite | Fortnite Nostalgia Edit",
+   "channel": "Nostalgia",
+   "duration": 117,
+   "followers": 1750,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 136188,
+     "outlier": 77.8
+    },
+    {
+     "date": "2026-12-15",
+     "views": 136366,
+     "outlier": 77.9
+    }
+   ],
+   "times_seen": 2,
+   "outlier": 77.9,
+   "speed": 178
+  },
+  {
+   "id": "yE2ZDAbQrEs",
+   "url": "https://www.youtube.com/watch?v=yE2ZDAbQrEs",
+   "title": "How to get Any Name in Fortnite! (OG Username EASY)",
+   "channel": "Klixc FPS",
+   "duration": 144,
+   "followers": 427,
+   "sightings": [
+    {
+     "date": "2026-12-15",
+     "views": 72544,
+     "outlier": 72.5
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 72.5,
+   "speed": null
+  },
+  {
+   "id": "azbr9wJSa_c",
+   "url": "https://www.youtube.com/watch?v=azbr9wJSa_c",
+   "title": "Rick Prime vs Rick Sanchez #shorts #fortnite",
+   "channel": "Stealthy",
+   "duration": 13,
+   "followers": 115000,
+   "sightings": [
+    {
+     "date": "2026-12-15",
+     "views": 5227060,
+     "outlier": 45.5
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 45.5,
+   "speed": null
+  },
+  {
+   "id": "yE0DKGS8Cm8",
+   "url": "https://www.youtube.com/watch?v=yE0DKGS8Cm8",
+   "title": "NEW vs OLD: Iron Man & Captain America #shorts #fortnite",
+   "channel": "Stealthy",
+   "duration": 11,
+   "followers": 115000,
+   "sightings": [
+    {
+     "date": "2026-12-15",
+     "views": 3555568,
+     "outlier": 30.9
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 30.9,
+   "speed": null
+  },
+  {
+   "id": "MGer6lCVYhg",
+   "url": "https://www.youtube.com/watch?v=MGer6lCVYhg",
+   "title": "Hopefully this reaches the OGs🫠… #fortnite #art #nostalgia",
+   "channel": "Nostalgia",
+   "duration": 13,
+   "followers": 1750,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 44887,
+     "outlier": 25.6
+    },
+    {
+     "date": "2026-12-15",
+     "views": 44887,
+     "outlier": 25.6
+    }
+   ],
+   "times_seen": 2,
+   "outlier": 25.6,
+   "speed": 0
+  },
+  {
+   "id": "rkbAkKd0wXE",
+   "url": "https://www.youtube.com/watch?v=rkbAkKd0wXE",
+   "title": "fortnite nostalgia (very sad)",
+   "channel": "GG_Gio",
+   "duration": 176,
+   "followers": 72,
+   "sightings": [
+    {
+     "date": "2026-12-15",
+     "views": 23926,
+     "outlier": 23.9
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 23.9,
+   "speed": null
+  },
+  {
+   "id": "99FxagCl6TU",
+   "url": "https://www.youtube.com/watch?v=99FxagCl6TU",
+   "title": "APPLE Nineteen Eighty Four VS EPIC GAMES Nineteen Eighty Fortnite SIDE BY SIDE COMPARISON VIDEO!",
+   "channel": "Zeywerks",
+   "duration": 48,
+   "followers": 33600,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 701438,
+     "outlier": 20.9
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 20.9,
+   "speed": null
+  },
+  {
+   "id": "rdm0zFPVnHs",
+   "url": "https://www.youtube.com/watch?v=rdm0zFPVnHs",
+   "title": "Old fortnite clips compilation",
+   "channel": "Kamarion",
+   "duration": 116,
+   "followers": 27,
+   "sightings": [
+    {
+     "date": "2026-12-15",
+     "views": 20172,
+     "outlier": 20.2
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 20.2,
+   "speed": null
+  },
+  {
+   "id": "fioL3t41cAE",
+   "url": "https://www.youtube.com/watch?v=fioL3t41cAE",
+   "title": "Fortnite Chapter 2 Memories bye chapter 2 😔",
+   "channel": "Just Drip",
+   "duration": 47,
+   "followers": 724,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 15502,
+     "outlier": 15.5
+    },
+    {
+     "date": "2026-12-15",
+     "views": 15502,
+     "outlier": 15.5
+    }
+   ],
+   "times_seen": 2,
+   "outlier": 15.5,
+   "speed": 0
+  },
+  {
+   "id": "5fPyuaQH7pk",
+   "url": "https://www.youtube.com/watch?v=5fPyuaQH7pk",
+   "title": "All Character Introduction Animations (Fortnite Chapter 2 Season 2)",
+   "channel": "Perfect Score",
+   "duration": 110,
+   "followers": 853000,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 11018351,
+     "outlier": 12.9
+    },
+    {
+     "date": "2026-12-15",
+     "views": 11018632,
+     "outlier": 12.9
+    }
+   ],
+   "times_seen": 2,
+   "outlier": 12.9,
+   "speed": 281
+  },
+  {
+   "id": "rDmnClt__f8",
+   "url": "https://www.youtube.com/watch?v=rDmnClt__f8",
+   "title": "A Fortnite Montage But I Miss Every Clip... (Idea From Blizzard)",
+   "channel": "Wxddles",
+   "duration": 67,
+   "followers": 1420,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 17538,
+     "outlier": 12.4
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 12.4,
+   "speed": null
+  },
+  {
+   "id": "OSTS87pqnRw",
+   "url": "https://www.youtube.com/watch?v=OSTS87pqnRw",
+   "title": "Fortnite Nostalgia [Swing Lynn]",
+   "channel": "Ashy Not Assy",
+   "duration": 108,
+   "followers": 203,
+   "sightings": [
+    {
+     "date": "2026-12-15",
+     "views": 10041,
+     "outlier": 10.0
+    }
+   ],
+   "times_seen": 1,
+   "outlier": 10.0,
+   "speed": null
+  },
+  {
+   "id": "WxH7CKxF-Ac",
+   "url": "https://www.youtube.com/watch?v=WxH7CKxF-Ac",
+   "title": "House of Memories - Fortnite Cinematic Montage",
+   "channel": "MaKo",
+   "duration": 145,
+   "followers": 126,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 9511,
+     "outlier": 9.5
+    },
+    {
+     "date": "2026-12-15",
+     "views": 9512,
+     "outlier": 9.5
+    }
+   ],
+   "times_seen": 2,
+   "outlier": 9.5,
+   "speed": 1
+  },
+  {
+   "id": "qJ72aYQLZTs",
+   "url": "https://www.youtube.com/watch?v=qJ72aYQLZTs",
+   "title": "RIP Fortnite Battle Bus Driver  | Tribute & Memories Inside the Bus.",
+   "channel": "DarkPrime Tube",
+   "duration": 56,
+   "followers": 1330,
+   "sightings": [
+    {
+     "date": "2026-12-14",
+     "views": 11254,
+     "outlier": 8.5
+    },
+    {
+     "date": "2026-12-15",
+     "views": 11255,
+     "outlier": 8.5
+    }
+   ],
+   "times_seen": 2,
+   "outlier": 8.5,
+   "speed": 1
   }
  ],
  "items": [

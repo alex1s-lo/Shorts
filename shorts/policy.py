@@ -52,13 +52,15 @@ ARMS: dict[str, list[str]] = {
     "fin": ["question", "boucle", "sèche"],
     "son calé": ["oui", "non"],
     "look": ["clean", "vhs"],
+    # Ambiance de la musique intégrée (shorts/musique.py) : on apprend laquelle fait le plus de vues chez nous.
+    "musique": ["nostalgie", "epique", "fun", "tension", "chill", "aucune"],
     "jour": ["lun", "mar", "mer", "jeu", "ven", "sam", "dim"],
     # Heure de Paris (celle du PC) ; le public est anglophone : nuit = soirée aux États-Unis (côte est),
     # après-midi = midi aux États-Unis, soir = soirée au Royaume-Uni / après-midi aux États-Unis.
     "créneau": ["nuit", "matin", "après-midi", "soir"],
 }
 # Dimensions choisies au montage (les recettes) ; jour et créneau se choisissent à la publication.
-RECIPE_DIMS = ["series", "hook", "format", "durée", "narration", "fin", "son calé", "look"]
+RECIPE_DIMS = ["series", "hook", "format", "durée", "narration", "fin", "son calé", "look", "musique"]
 # A priori tirés de l'étude des 48 Shorts (docs/ETUDE.md) : petits, ils s'effacent après quelques essais.
 PRIORS: dict[tuple[str, str], float] = {
     ("narration", "oui"): 0.15,      # texte mot à mot = la voix qu'on n'a pas (code 4)
@@ -104,6 +106,7 @@ def features(b: dict, published: dict | None = None) -> dict[str, str]:
                                    or b.get("end_question") else "sèche"),
         "son calé": "oui" if b.get("beat") else "non",
         "look": b.get("look") or "clean",
+        "musique": (b.get("music") or {}).get("mood") or ("aucune" if not b.get("music") else "nostalgie"),
     }
     if published and published.get("published"):
         try:

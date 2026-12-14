@@ -78,6 +78,17 @@ Exploration (moins de 21 Shorts mesurés) : les recettes varient beaucoup exprè
 | clean | 0 | +0.00 | 0.49 | 50% | explorer |
 | vhs | 0 | +0.00 | 0.49 | 50% | explorer |
 
+## musique
+
+| Option | Essais | Récompense estimée | ± | P(meilleure) | Décision |
+|---|---|---|---|---|---|
+| nostalgie | 0 | +0.00 | 0.49 | 17% | explorer |
+| epique | 0 | +0.00 | 0.49 | 16% | explorer |
+| fun | 0 | +0.00 | 0.49 | 16% | explorer |
+| tension | 0 | +0.00 | 0.49 | 17% | explorer |
+| chill | 0 | +0.00 | 0.49 | 17% | explorer |
+| aucune | 0 | +0.00 | 0.49 | 16% | explorer |
+
 ## jour
 
 | Option | Essais | Récompense estimée | ± | P(meilleure) | Décision |
@@ -105,15 +116,15 @@ Chaque recette dit QUOI essayer ; le clip choisi doit s'y prêter vraiment (sino
 
 **joker** = tiré au hasard pur : y essayer en plus une idée nouvelle (un format vu dans `data/veille/` ou une intuition hors des cases) et la décrire dans `rationale` ; si elle marche, on l'ajoute aux options.
 
-| # | type | series | hook | format | durée | narration | fin | son calé | look |
-|---|---|---|---|---|---|---|---|---|---|
-| 1 | thompson | moment | défi | montage | 25-40 s | oui | sèche | non | clean |
-| 2 | thompson | tendance | situation | montage | 25-40 s | oui | boucle | oui | clean |
-| 3 | thompson | souvenir | réaction | clip | 15-25 s | non | sèche | non | vhs |
-| 4 | thompson | disparu | défi | montage | <15 s | oui | sèche | non | clean |
-| 5 | joker | devine | question | montage | <15 s | oui | sèche | non | clean |
-| 6 | thompson | souvenir | aucun | clip | >40 s | oui | sèche | non | clean |
-| 7 | thompson | classement | réaction | montage | <15 s | non | sèche | non | clean |
+| # | type | series | hook | format | durée | narration | fin | son calé | look | musique |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | joker | disparu | réaction | montage | 25-40 s | non | sèche | oui | clean | epique |
+| 2 | thompson | classement | pov | montage | 25-40 s | oui | sèche | oui | clean | fun |
+| 3 | thompson | tendance | chiffre | clip | 25-40 s | non | sèche | oui | vhs | aucune |
+| 4 | thompson | journee | date+lieu | clip | 15-25 s | oui | question | oui | clean | epique |
+| 5 | thompson | classement | question | clip | <15 s | non | question | oui | vhs | nostalgie |
+| 6 | thompson | tendance | défi | montage | 25-40 s | non | boucle | non | clean | epique |
+| 7 | thompson | premier | adieu | clip | <15 s | oui | boucle | oui | vhs | fun |
 
 Publication : jour estimé le meilleur **lun**, créneau **nuit** (jour et créneau restent variés tant qu'ils sont « explorer »).
 
