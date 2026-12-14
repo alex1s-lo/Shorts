@@ -37,8 +37,9 @@ Exploration (moins de 21 Shorts mesurés) : les recettes varient beaucoup exprè
 
 | Option | Essais | Récompense estimée | ± | P(meilleure) | Décision |
 |---|---|---|---|---|---|
-| montage | 0 | +0.10 | 0.49 | 56% | explorer |
-| clip | 0 | +0.00 | 0.49 | 44% | explorer |
+| montage | 0 | +0.10 | 0.49 | 36% | explorer |
+| versus | 0 | +0.10 | 0.49 | 36% | explorer |
+| clip | 0 | +0.00 | 0.49 | 29% | explorer |
 
 ## durée
 
@@ -118,13 +119,13 @@ Chaque recette dit QUOI essayer ; le clip choisi doit s'y prêter vraiment (sino
 
 | # | type | series | hook | format | durée | narration | fin | son calé | look | musique |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | joker | disparu | réaction | montage | 25-40 s | non | sèche | oui | clean | epique |
-| 2 | thompson | classement | pov | montage | 25-40 s | oui | sèche | oui | clean | fun |
-| 3 | thompson | tendance | chiffre | clip | 25-40 s | non | sèche | oui | vhs | aucune |
-| 4 | thompson | journee | date+lieu | clip | 15-25 s | oui | question | oui | clean | epique |
-| 5 | thompson | classement | question | clip | <15 s | non | question | oui | vhs | nostalgie |
-| 6 | thompson | tendance | défi | montage | 25-40 s | non | boucle | non | clean | epique |
-| 7 | thompson | premier | adieu | clip | <15 s | oui | boucle | oui | vhs | fun |
+| 1 | joker | premier | défi | montage | 15-25 s | oui | sèche | oui | clean | epique |
+| 2 | thompson | premier | situation | versus | 15-25 s | oui | boucle | non | clean | tension |
+| 3 | thompson | journee | situation | versus | <15 s | oui | boucle | oui | vhs | chill |
+| 4 | thompson | souvenir | aucun | montage | <15 s | oui | sèche | oui | vhs | nostalgie |
+| 5 | thompson | classement | chiffre | versus | 15-25 s | oui | sèche | oui | vhs | aucune |
+| 6 | thompson | classement | aucun | clip | <15 s | oui | sèche | oui | vhs | aucune |
+| 7 | thompson | souvenir | aucun | montage | 25-40 s | non | question | oui | clean | fun |
 
 Publication : jour estimé le meilleur **lun**, créneau **nuit** (jour et créneau restent variés tant qu'ils sont « explorer »).
 

@@ -46,7 +46,7 @@ PUBLISHED = ROOT / "data" / "published.csv"
 ARMS: dict[str, list[str]] = {
     "series": ["souvenir", "devine", "disparu", "premier", "moment", "journee", "classement", "tendance"],
     "hook": ["date+lieu", "question", "chiffre", "défi", "pov", "réaction", "situation", "adieu", "aucun"],
-    "format": ["clip", "montage"],
+    "format": ["clip", "montage", "versus"],
     "durée": ["<15 s", "15-25 s", "25-40 s", ">40 s"],
     "narration": ["oui", "non"],
     "fin": ["question", "boucle", "sèche"],
@@ -69,6 +69,7 @@ PRIORS: dict[tuple[str, str], float] = {
     ("fin", "boucle"): 0.1,          # code 6
     ("hook", "aucun"): -0.1,         # sauf clip exceptionnel (code 9)
     ("durée", ">40 s"): -0.1,        # seulement si chaque seconde porte
+    ("format", "versus"): 0.1,       # OLD vs NEW : 3 pépites sur 3 de la veille, « vs » x10,7 (ETUDE section 7)
 }
 PRIOR_STRENGTH = 2.0     # l'a priori vaut 2 Shorts
 DEFAULT_SIGMA = 0.7      # dispersion d'une récompense (un Short peut faire x2 ou /2 sans raison)
@@ -99,7 +100,7 @@ def features(b: dict, published: dict | None = None) -> dict[str, str]:
     f = {
         "series": b.get("series") or "autre",
         "hook": hook_category(b),
-        "format": "montage" if len(ids) > 1 or len(b.get("segments", [])) >= 5 else "clip",
+        "format": "versus" if b.get("layout") == "versus" else "montage" if len(ids) > 1 or len(b.get("segments", [])) >= 5 else "clip",
         "durée": "<15 s" if t < 15 else "15-25 s" if t < 25 else "25-40 s" if t <= 40 else ">40 s",
         "narration": "oui" if b.get("narration") else "non",
         "fin": b.get("ending") or ("question" if any(x.get("style") == "question" for x in texts)
