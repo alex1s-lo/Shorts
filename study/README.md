@@ -53,6 +53,7 @@ Généré par `pc/study.py`. Les leçons sont dans docs/ETUDE.md.
 | 779,116 | 70829 | 52.6 s | 2.1 | 153.0 | 0.45 | 0.99 | [FREE *PIRATE SHOP TOKEN* for EVERYONE!](https://www.youtube.com/watch?v=2MUF-_M1FdQ) `2MUF-_M1FdQ` | FriendlyMachine |
 | 696,268 | 49733 | 43.2 s | 1.6 | - | - | 0.4 | [Fortnite Chapter 8 “INFINITE” / Official Teaser Trailer](https://www.youtube.com/watch?v=ZXy1IFl7LgU) `ZXy1IFl7LgU` | FortniteBRFeed |
 | 662,170 | 55181 | 43.0 s | 0.5 | 123.2 | 0.5 | 0.25 | [Fortnite Out Of Time Event / Official Cinematic](https://www.youtube.com/watch?v=3ELJMxEnvII) `3ELJMxEnvII` | FortniteBRFeed |
+| 661,007 | 8367 | 12.5 s | 0.8 | 75.6 | 1.0 | 0.0 | [Nah this is actually creepy💀](https://www.youtube.com/watch?v=CeA09EVKw40) `CeA09EVKw40` | Nostalgia Focus |
 | 588,453 | 73557 | 122.0 s | 3.5 | 89.4 | 0.19 | 0.35 | [Fortnite: Out of Time if it was Well Written. (TADC Edit)](https://www.youtube.com/watch?v=YI4zi1tb8XM) `YI4zi1tb8XM` | Poké681 |
 | 551,001 | 39357 | 33.7 s | 1.8 | - | - | 0.98 | [FORTNITE 2 - REVEAL](https://www.youtube.com/watch?v=uYNg0rGjAvE) `uYNg0rGjAvE` | FriendlyMachine |
 | 377,741 | 41971 | 167.7 s | 0.8 | - | - | 0.38 | [Fortnite Hope Death Scene / Official Cinematic](https://www.youtube.com/watch?v=pD9b4xIQqEQ) `pD9b4xIQqEQ` | FortniteBRFeed |
