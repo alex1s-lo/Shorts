@@ -95,9 +95,9 @@ Tests : 37 OK. Essai rapide veille : 17 vidéos mesurées, 1 pépite. Intensif r
 Réserve : ces notes sont les miennes ; aucune vue réelle ; aucune musique ajoutée.
 
 ## Contrôle des pseudos flottants sur les rendus V3 (images pleine résolution, 1 toutes les 0,5 s, zone de jeu)
-- **cAasi_4mexM_01 : PSEUDO LISIBLE.** Le pseudo du coéquipier « kikiquint » flotte au-dessus de sa tête, de 0 à ≈ 3,5 s du Short, en minuscule mais lisible.
+- **cAasi_4mexM_01 : PSEUDO LISIBLE.** Le pseudo du coéquipier (lisible) flotte au-dessus de sa tête, de 0 à ≈ 3,5 s du Short, en minuscule mais lisible.
   Il se déplace avec le joueur : environ x 0,20-0,65 et y 0,43-0,58 de l'image rendue 1080x1920 (≈ x 0,63 y 0,57 à 0-1 s, x 0,43 y 0,50 à 2,5 s, x 0,21 y 0,44 à 3 s).
-  Aussi, vers 4,5-5,5 s, le bas de la zone floutée du « VOUS AVEZ MIS K.-O. » laisse voir la fin d'un pseudo ennemi (« ...ismail », bande y ≈ 0,77, x ≈ 0,15-0,25, partiellement lisible).
+  Aussi, vers 4,5-5,5 s, le bas de la zone floutée du « VOUS AVEZ MIS K.-O. » laisse voir la fin d'un pseudo ennemi (fin lisible, bande y ≈ 0,77, x ≈ 0,15-0,25, partiellement lisible).
   Une zone hide fixe ne suit pas le coéquipier : corriger en commençant le clip plus tard, ou par un flou suivi, ou en élargissant la zone du bas.
   **cAasi ne doit pas être mis dans notes.json avec une note ≥ 8 tant que ce n'est pas corrigé** (ma note reste 7).
 - **montage2018_01 : aucun pseudo lisible** sur les 41 images (planeur, Retail Row, Tilted Towers, Salty Springs, minigun, victoire). Texte « Signaler joue... » de l'interface : pas un pseudo.
