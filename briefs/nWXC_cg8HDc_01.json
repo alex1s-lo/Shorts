@@ -49,7 +49,6 @@
     "#nostalgia",
     "#shorts"
   ],
-  "sound_in_app": "Somewhere Only We Know (Keane), 10-15 %, ou le son nostalgie n°1 de study/README.md",
   "rationale": "Vidéo « Premier top 1 solo ! » mise en ligne le 14/02/2018 (Saison 2). Fin de partie : combat au minigun (972-981, ta voix « il n'en reste plus qu'un » à 979), puis kill final et écran « Victoire royale » à 1009,5 s avec ton « Ouais, top 1 ». Figé sur l'écran de victoire. Série « premier » = histoire perso, la plus engageante. À vérifier au montage : ce qui se passe entre 981 et 999 (si le kill final y est, décaler le 2e segment). Note prévue : 8/10. VÉRIFIÉ AU MONTAGE : 981-999 s = combat de construction continu, sans kill final (explosion à ≈ 1003 s, bannière à ≈ 1008,5 s). Saut 981 -> 999 conservé. V2 (13/12) : image du jeu agrandie (60 %), début/milieu resserrés pour la rétention. V3 (13/12, planches 0,5 s) : départ sur le minigun qui tire (972 s, plus de course), saut direct à la fin de partie (1000,5 s) avec les deux explosions vues sur la planche (1001 et 1004,5 s), kill final et bannière à 1009 s. Image figée réduite à 1 s (le contrôle qualité signalait 5 s immobiles). Narration mot à mot à la place de la voix (code 4 de docs/ETUDE.md), uniquement des faits visibles. Durée 16 s. Pic à 13 s = 81 %. Note visée : 8,5/10.",
   "voice": "remove",
   "hide": [
@@ -113,5 +112,8 @@
     "8.5 : grosse explosion contre ta construction (tremblement + flash) ; 9.6 « Still standing. »",
     "12.4 : punch-in sur le dernier échange ; 13.0 bannière Victoire royale (flash + ding)",
     "13.0-16.1 : victoire au ralenti puis figée 1 s ; question de fin"
-  ]
+  ],
+  "music": {
+    "mood": "nostalgie"
+  }
 }

@@ -20,7 +20,19 @@ from shorts.config import BRIEFS, RENDERS  # noqa: E402
 OUT = RENDERS / "a_poster"
 
 
+def credit(b: dict) -> str:
+    """Crédit de la musique intégrée (obligatoire pour les licences CC BY)."""
+    import json
+    usage_p = Path(__file__).resolve().parent.parent / "data" / "musique_usage.json"
+    f = json.loads(usage_p.read_text("utf-8")).get(b.get("short"), "") if usage_p.exists() else ""
+    from shorts import musique
+    t = next((x for x in musique.catalog() if x["file"] == f), None)
+    return f"\n\n{t['credit']}" if t and t.get("credit") else ""
+
+
 def sound_note(b: dict) -> str:
+    if b.get("music"):
+        return "\n---\nSON : rien à ajouter, la musique est déjà dans la vidéo (libre de droits, crédit ci-dessus).\n"
     s = b.get("sound_in_app")
     if not s:
         return ""
@@ -32,7 +44,7 @@ def caption(b: dict, extra: list[str]) -> str:
     tags = list(dict.fromkeys((b.get("hashtags") or ["#fortnite", "#shorts"]) + extra))
     q = next((t["text"] for t in b["texts"] if t.get("style") == "question"), "")
     body = "\n\n".join(x for x in [b.get("title", ""), b.get("description", ""), q] if x)
-    return f"{body}\n\n{' '.join(tags)}\n"
+    return f"{body}{credit(b)}\n\n{' '.join(tags)}\n"
 
 
 def package(short: str) -> Path:
@@ -47,7 +59,7 @@ def package(short: str) -> Path:
         shutil.copy2(video.with_suffix(".jpg"), d / "controle.jpg")
     yt_tags = [t for t in (b.get("hashtags") or []) if t != "#shorts"][:3]
     (d / "youtube.txt").write_text(
-        f"TITRE :\n{b.get('title', '')}\n\nDESCRIPTION :\n{b.get('description', '')}\n\n"
+        f"TITRE :\n{b.get('title', '')}\n\nDESCRIPTION :\n{b.get('description', '')}{credit(b)}\n\n"
         f"Full game: https://youtu.be/{b['id']}\n\n{' '.join(['#shorts'] + yt_tags)}\n\n"
         f"VIDÉO LIÉE (« Related video » dans YouTube Studio) : https://youtu.be/{b['id']}\n" + sound_note(b), "utf-8")
     (d / "tiktok.txt").write_text(caption(b, ["#fortnitenostalgia", "#ogfortnite"]) + sound_note(b), "utf-8")

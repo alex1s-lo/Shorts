@@ -5,7 +5,7 @@
 2. **Regarder la vidéo en entier sur le téléphone** avant de publier (son, texte lisible, rien de coupé).
 3. **YouTube** : Studio → Créer → Importer `video.mp4` ; copier `youtube.txt` ; dans « Vidéo liée »,
    choisir la vidéo d'origine (lien dans `youtube.txt`). Ou par API, ci-dessous.
-   Ajouter **dans l'appli** le son noté dans le fichier texte (volume 10-20 %, son du jeu audible).
+   **Rien à ajouter côté son** : la musique (libre de droits, créditée dans `youtube.txt`) est déjà dans la vidéo.
 4. **TikTok** : importer le même `video.mp4` depuis le téléphone, coller `tiktok.txt`.
 5. **Instagram** : Reel avec le même `video.mp4`, coller `instagram.txt`.
    Jamais le fichier téléchargé depuis TikTok (filigrane = Reel moins recommandé).

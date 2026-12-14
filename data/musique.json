@@ -1,0 +1,141 @@
+{
+ "_doc": "Musiques libres de droits intégrées au fichier (shorts/musique.py). Fichiers sur le PC : D:\\\\FortniteShorts\\\\musique\\\\ (python pc/musique.py). Le crédit va automatiquement en description (package.py). Ajouter une piste : licence qui autorise l'usage commercial sur YouTube/TikTok/Instagram, jamais une chanson du commerce.",
+ "tracks": [
+  {
+   "file": "Chill_Wave.mp3",
+   "title": "Chill Wave",
+   "artist": "Kevin MacLeod",
+   "license": "CC BY 4.0",
+   "page": "https://incompetech.com/music/royalty-free/",
+   "download": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Chill%20Wave.mp3",
+   "credit": "Music: \"Chill Wave\" by Kevin MacLeod (incompetech.com), licensed under CC BY 4.0 (creativecommons.org/licenses/by/4.0/)",
+   "moods": [
+    "nostalgie",
+    "chill"
+   ],
+   "note": "lo-fi doux, souvenir"
+  },
+  {
+   "file": "Dreamer.mp3",
+   "title": "Dreamer",
+   "artist": "Kevin MacLeod",
+   "license": "CC BY 4.0",
+   "page": "https://incompetech.com/music/royalty-free/",
+   "download": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Dreamer.mp3",
+   "credit": "Music: \"Dreamer\" by Kevin MacLeod (incompetech.com), licensed under CC BY 4.0 (creativecommons.org/licenses/by/4.0/)",
+   "moods": [
+    "nostalgie"
+   ],
+   "note": "piano rêveur, adieu"
+  },
+  {
+   "file": "Inspired.mp3",
+   "title": "Inspired",
+   "artist": "Kevin MacLeod",
+   "license": "CC BY 4.0",
+   "page": "https://incompetech.com/music/royalty-free/",
+   "download": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Inspired.mp3",
+   "credit": "Music: \"Inspired\" by Kevin MacLeod (incompetech.com), licensed under CC BY 4.0 (creativecommons.org/licenses/by/4.0/)",
+   "moods": [
+    "nostalgie",
+    "epique"
+   ],
+   "note": "montée émouvante, victoire"
+  },
+  {
+   "file": "Floating_Cities.mp3",
+   "title": "Floating Cities",
+   "artist": "Kevin MacLeod",
+   "license": "CC BY 4.0",
+   "page": "https://incompetech.com/music/royalty-free/",
+   "download": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Floating%20Cities.mp3",
+   "credit": "Music: \"Floating Cities\" by Kevin MacLeod (incompetech.com), licensed under CC BY 4.0 (creativecommons.org/licenses/by/4.0/)",
+   "moods": [
+    "nostalgie",
+    "chill"
+   ],
+   "note": "nappe aérienne, planeur, ciel"
+  },
+  {
+   "file": "Rising_Game.mp3",
+   "title": "Rising Game",
+   "artist": "Kevin MacLeod",
+   "license": "CC BY 4.0",
+   "page": "https://incompetech.com/music/royalty-free/",
+   "download": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Rising%20Game.mp3",
+   "credit": "Music: \"Rising Game\" by Kevin MacLeod (incompetech.com), licensed under CC BY 4.0 (creativecommons.org/licenses/by/4.0/)",
+   "moods": [
+    "epique",
+    "tension"
+   ],
+   "note": "jeu vidéo énergique, combat"
+  },
+  {
+   "file": "Volatile_Reaction.mp3",
+   "title": "Volatile Reaction",
+   "artist": "Kevin MacLeod",
+   "license": "CC BY 4.0",
+   "page": "https://incompetech.com/music/royalty-free/",
+   "download": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Volatile%20Reaction.mp3",
+   "credit": "Music: \"Volatile Reaction\" by Kevin MacLeod (incompetech.com), licensed under CC BY 4.0 (creativecommons.org/licenses/by/4.0/)",
+   "moods": [
+    "epique",
+    "tension"
+   ],
+   "note": "électro nerveux, action"
+  },
+  {
+   "file": "Cipher.mp3",
+   "title": "Cipher",
+   "artist": "Kevin MacLeod",
+   "license": "CC BY 4.0",
+   "page": "https://incompetech.com/music/royalty-free/",
+   "download": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Cipher.mp3",
+   "credit": "Music: \"Cipher\" by Kevin MacLeod (incompetech.com), licensed under CC BY 4.0 (creativecommons.org/licenses/by/4.0/)",
+   "moods": [
+    "tension"
+   ],
+   "note": "électro sombre, suspense"
+  },
+  {
+   "file": "Pixel_Peeker_Polka_-_faster.mp3",
+   "title": "Pixel Peeker Polka - faster",
+   "artist": "Kevin MacLeod",
+   "license": "CC BY 4.0",
+   "page": "https://incompetech.com/music/royalty-free/",
+   "download": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Pixel%20Peeker%20Polka%20-%20faster.mp3",
+   "credit": "Music: \"Pixel Peeker Polka - faster\" by Kevin MacLeod (incompetech.com), licensed under CC BY 4.0 (creativecommons.org/licenses/by/4.0/)",
+   "moods": [
+    "fun"
+   ],
+   "note": "8-bit rapide, moment drôle"
+  },
+  {
+   "file": "Monkeys_Spinning_Monkeys.mp3",
+   "title": "Monkeys Spinning Monkeys",
+   "artist": "Kevin MacLeod",
+   "license": "CC BY 4.0",
+   "page": "https://incompetech.com/music/royalty-free/",
+   "download": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Monkeys%20Spinning%20Monkeys.mp3",
+   "credit": "Music: \"Monkeys Spinning Monkeys\" by Kevin MacLeod (incompetech.com), licensed under CC BY 4.0 (creativecommons.org/licenses/by/4.0/)",
+   "moods": [
+    "fun"
+   ],
+   "note": "comique"
+  },
+  {
+   "file": "Lobby_Time.mp3",
+   "title": "Lobby Time",
+   "artist": "Kevin MacLeod",
+   "license": "CC BY 4.0",
+   "page": "https://incompetech.com/music/royalty-free/",
+   "download": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Lobby%20Time.mp3",
+   "credit": "Music: \"Lobby Time\" by Kevin MacLeod (incompetech.com), licensed under CC BY 4.0 (creativecommons.org/licenses/by/4.0/)",
+   "moods": [
+    "fun",
+    "chill"
+   ],
+   "note": "salon, ambiance légère"
+  }
+ ]
+}

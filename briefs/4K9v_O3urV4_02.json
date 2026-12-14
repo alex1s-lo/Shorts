@@ -47,7 +47,6 @@
     "#nostalgia",
     "#shorts"
   ],
-  "sound_in_app": "Habits (Stay High) (Tove Lo), 10-15 %, ou le son nostalgie le plus utilisé dans study/README.md",
   "rationale": "Salon d'avant-partie : tout le monde tourne autour de toi parce que tu portes iKONIK, le skin exclusif aux Galaxy S10 (vérifié : sorti en mars 2019, retiré le 26/09/2019). Ta phrase d'époque à 9 s raconte la scène toute seule. Skin rare = débats en commentaires (« je l'avais / jamais vu »). Note prévue : 7/10 (vrai souvenir collectif, image un peu chargée). Son : `remove`, tu parles à partir de 9 s ; on garde les coups de pioche du salon. Pseudo : coin haut gauche flouté par défaut, vérifier le fil d'éliminations et l'écran de victoire. V2 (13/12) : image du jeu agrandie (60 %), début/milieu resserrés pour la rétention. V3 (13/12, planches 0,5 s) : la planche 0-11,5 s montre une mêlée de pioches continue de 0 à 9,5 s, puis le bus (10 s, plan fixe). Format court en boucle (code 6 de docs/ETUDE.md : 9wafxM-vA0E, 9 s, 17 M) au lieu d'une image figée : 9 s, la fin coupe en pleine mêlée et le Short repart sur la même mêlée. Ta phrase d'époque devient la narration. Sans question de fin (test de la fin en boucle, docs/POLITIQUE.md). Note visée : 7,5/10.",
   "lang": "en",
   "voice": "remove",
@@ -87,5 +86,8 @@
     "0.6-6.6 : ta phrase d'époque traduite, mot à mot (« tout le monde vient autour de toi parce que t'as le skin Galaxy S10 »)",
     "2.5 : punch-in quand la pioche passe devant ; 6.3 bandeau du fait vérifié",
     "9.0 : coupe sèche avant le bus, pendant la mêlée : la vidéo repart sur la même mêlée (boucle)"
-  ]
+  ],
+  "music": {
+    "mood": "fun"
+  }
 }

@@ -62,8 +62,8 @@ sont sur la **timeline du Short** (0 = première image du Short).
 | `narration` | liste de `{text, start, end}` (+ `words` 1-2, `style`, `pos`) | **Texte raconté mot à mot** à la place d'une voix off (on n'en a pas) : 1-2 mots à la fois, gros, au centre, 2-3 mots/s (docs/ETUDE.md, code 4). Avertit au-delà de 3,2 mots/s |
 | `captions` | `"auto"` (faster-whisper) ou liste de `{text,start,end}` | Sous-titres sous le jeu |
 | `end_question` | texte, ou `{text, dur}` | Question jaune sur les dernières secondes (appel aux commentaires) |
-| `music` | `file` (dans `D:\FortniteShorts\musique`), `volume` (0,15), `start`, `source` | Musique **libre de droits** dans le fichier (voir MUSIQUE.md) ; interdit au-delà de 60 s |
-| `sound_in_app` | texte | Son tendance à ajouter **dans l'appli** au moment de publier (écrit dans les textes de `package.py`) |
+| `music` | `mood` (nostalgie, epique, fun, tension, chill) ; option `track`, `volume`, `start` ; ou `file` | Musique **libre de droits intégrée au fichier**, choisie dans `data/musique.json` et créditée automatiquement (voir MUSIQUE.md) ; interdit au-delà de 60 s. **Toujours rempli.** |
+| `sound_in_app` | texte | Facultatif, déconseillé : son tendance à ajouter à la main dans l'appli (l'utilisateur ne veut pas avoir à le faire) |
 | `title`, `description`, `hashtags` | | Publication (règles : TITRES.md, vérifiées automatiquement) |
 | `rationale` | | Pourquoi ce moment et ce hook (relu lors des bilans) |
 

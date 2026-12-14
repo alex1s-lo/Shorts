@@ -94,8 +94,9 @@ Outils : docs/PLAYBOOK.md section 3 (zooms, shakes, flashes, sfx, auto_sfx, capt
   eliminated » `{.39,.655,.24,.055}` dès qu'il y a un kill) ; `game_crop` agrandit aussi le jeu.
 - `badge: "auto"` sauf en série `devine` ; `look: "vhs"` pour `souvenir`/`disparu` par défaut.
 - `end_question` adaptée ; `title` écrit pour la recherche (≠ hook, voir TITRES.md) ; 3-5 `hashtags`.
-- Son : garder le son du jeu (sans voix) ; `sound_in_app` = **toujours rempli** avec un son populaire des Shorts similaires
-  (`study/README.md` section « Sons », sinon docs/MUSIQUE.md et docs/TENDANCES.md) ; `music` seulement avec une piste libre de droits déjà dans `D:\FortniteShorts\musique`.
+- Son : garder le son du jeu (sans voix) ; `music: {"mood": ...}` = **toujours rempli** (nostalgie, epique, fun,
+  tension, chill) : la musique libre de droits est intégrée au fichier, l'utilisateur n'ajoute rien à la main.
+  Pas de `sound_in_app` (les sons tendance sous droits ne peuvent pas aller dans le fichier ; voir docs/MUSIQUE.md).
 - `timeline` (storyboard) et effets du monteur (PLAYBOOK section 3), chacun motivé.
 - `rationale` : pourquoi ce moment, ce hook, l'angle (nostalgie ou autre, pour le maximum de vues),
   et la note /10 prévue (grille STRATEGIE section 4).

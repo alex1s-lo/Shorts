@@ -1,9 +1,20 @@
 # Musique et sons : ce qui est permis, ce qui marche
 
-## La règle d'or : le fichier exporté reste « propre »
-`render.py` produit une vidéo avec **le son du jeu** (+ ta voix off) et, au besoin, une **musique libre de
-droits**. Les musiques à la mode s'ajoutent **dans l'appli**, au moment de publier : c'est la seule façon
-légale et c'est ce que font les chaînes qui marchent.
+## La règle d'or : la musique est DANS la vidéo, rien à ajouter à la main (choix du 14/12/2026)
+`render.py` met tout seul une **musique libre de droits** dans le fichier, choisie selon l'ambiance du brief
+(`"music": {"mood": "nostalgie"}` : nostalgie, epique, fun, tension ou chill). Les pistes viennent du
+catalogue `data/musique.json` (Kevin MacLeod, licence **CC BY 4.0** : gratuite, même pour une chaîne
+monétisée, à condition de **créditer** l'auteur ; `package.py` ajoute le crédit à la description).
+`python pc/musique.py` télécharge les pistes du catalogue dans `D:\FortniteShorts\musique` (une fois).
+Le rendu prend la piste de l'ambiance **la moins utilisée** (`data/musique_usage.json`), pour ne pas
+avoir la même musique tous les jours. Volume : 0,55 sur un montage (la musique porte), 0,22 sur un clip
+(le son du jeu reste devant). On peut forcer `track`, `volume` ou `start` dans le brief.
+
+**La limite, à connaître :** une chanson à la mode (ex. House of Memories, Somewhere Only We Know) ne peut
+**jamais** être mise dans le fichier : réclamation Content ID, Short bloqué ou démonétisé. Ces sons-là ne
+s'ajoutent que **dans l'appli**, au moment de publier. C'est désormais **facultatif** : la vidéo est complète
+sans. Si un jour l'utilisateur veut le petit coup de pouce d'un son tendance, il baisse la musique intégrée
+dans l'appli et ajoute le son ; sinon, il publie tel quel (« son original » sur TikTok/Instagram, c'est bien).
 
 | Où | Quelle musique | Risque |
 |---|---|---|

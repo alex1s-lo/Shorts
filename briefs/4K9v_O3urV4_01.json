@@ -50,7 +50,6 @@
     "#nostalgia",
     "#shorts"
   ],
-  "sound_in_app": "Somewhere Only We Know (Keane), 10-15 %, ou le son nostalgie le plus utilisé dans study/README.md",
   "rationale": "Le B.R.U.T.E. (mech, Saison X) est l'objet le plus détesté de l'histoire du jeu : sujet connu de tous, et revenu dans l'actu avec Fortnite OG Saison X (sept. 2026). Moment choisi : tirs de missiles (pic sonore à 1243 s, planche m06), avec ta vraie voix « balance les missiles ». Ralenti + image figée sur la salve. Faits vérifiés : ajouté en août 2019, retiré au début du chapitre 2. Note prévue : 7/10 (sujet fort, mais action vue de loin). Son : `remove`, ton pote parle pendant les missiles ; les explosions font le moment. Pseudo : coin haut gauche flouté par défaut, vérifier le fil d'éliminations et l'écran de victoire. V2 (13/12) : image du jeu agrandie (60 %), début/milieu resserrés pour la rétention. V3 (13/12, planches 0,5 s) : départ sur une explosion à 1234,5 s (0,5 s dans le Short), salve de missiles à 1244,5 s au ralenti, impacts à 1246 et 1247 s ; on coupe avant la sortie du robot (1249 s). Les faits passent en narration mot à mot. 15,1 s. Note visée : 8/10.",
   "lang": "en",
   "voice": "remove",
@@ -119,5 +118,8 @@
     "5.2-8.6 : les deux faits vérifiés, mot à mot",
     "9.5 : salve de missiles au ralenti, punch-in, « Fire the missiles! » (paroles d'époque traduites)",
     "12.0 et 13.7 : impacts (tremblements) ; figé 0,6 s ; question de fin"
-  ]
+  ],
+  "music": {
+    "mood": "nostalgie"
+  }
 }

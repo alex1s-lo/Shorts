@@ -203,6 +203,27 @@ def auto_captions(b: dict, src: Path) -> list[dict]:
     return out
 
 
+USAGE = Path(__file__).resolve().parent.parent / "data" / "musique_usage.json"
+
+
+def music_for(b: dict) -> dict | None:
+    """Musique libre intégrée (shorts/musique.py) : l'ambiance du brief -> une piste, la moins utilisée."""
+    import json as _json
+    from shorts import musique
+    usage = _json.loads(USAGE.read_text("utf-8")) if USAGE.exists() else {}
+    used: dict[str, int] = {}
+    for s, f in usage.items():
+        if s != b.get("short"):
+            used[f] = used.get(f, 0) + 1
+    mu = musique.resolve(b, MUSIC, used)
+    if (b.get("music") or {}) and not mu:
+        print("  ! musique demandée mais aucune piste disponible : lancer `python pc/musique.py`")
+    if mu and b.get("short"):
+        usage[b["short"]] = mu["file"]
+        USAGE.write_text(_json.dumps(usage, ensure_ascii=False, indent=1) + "\n", "utf-8")
+    return mu
+
+
 def narration_texts(b: dict) -> list[dict]:
     """Texte raconté mot à mot (remplace une voix off, qu'on n'a pas) : chaque phrase de `narration`
     {text, start, end} est découpée en groupes de 1-2 mots, gros, au centre, répartis sur [start, end]
@@ -344,7 +365,7 @@ def build(b: dict, src: Path, out: Path, draft: bool = False) -> list[str]:
               f"[{k}:a]aresample=48000,adelay={int(at * 1000)}:all=1,volume={vo.get('gain', 1.6)}[voice];")
         layers = ["[game]", "[voice]"]
         k += 1
-    mu = b.get("music")
+    mu = music_for(b)
     if mu and mu.get("file"):
         mfile = Path(mu["file"]) if Path(mu["file"]).is_absolute() else MUSIC / mu["file"]
         if not mfile.exists():

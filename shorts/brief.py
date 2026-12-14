@@ -242,7 +242,7 @@ def check(b: dict, others: list[dict] | None = None) -> tuple[list[str], list[st
     mu = b.get("music") or {}
     if mu.get("file") and total > 60:
         err.append("musique + plus de 60 s : un Short de plus d'une minute avec une réclamation Content ID est bloqué")
-    if mu.get("file") and not mu.get("source"):
+    if mu.get("file") and not mu.get("source") and not mu.get("credit"):
         warn.append("musique sans `source` : noter d'où elle vient (ex. « Bibliothèque audio YouTube, licence libre »)")
     if b.get("voice") not in ("remove", "mute", "keep"):
         err.append(f"voice inconnu : {b.get('voice')} (remove | mute | keep)")
@@ -251,7 +251,7 @@ def check(b: dict, others: list[dict] | None = None) -> tuple[list[str], list[st
         if spoken:
             err.append(f"voice: keep mais on parle dans le passage ({spoken[0]}…) : choisir remove ou mute, "
                        "ou un autre passage")
-    if b.get("voice") == "mute" and not b.get("sound_in_app") and not (b.get("music") or {}).get("file"):
+    if b.get("voice") == "mute" and not b.get("sound_in_app") and not mu:
         warn.append("voice: mute sans musique ni son à ajouter dans l'appli : le Short serait muet")
     for h in b.get("hide", []):
         if not all(0 <= h.get(k, -1) <= 1 for k in ("x", "y", "w", "h")):
@@ -267,8 +267,11 @@ def check(b: dict, others: list[dict] | None = None) -> tuple[list[str], list[st
             fr = french_bits(txt)
             if fr:
                 err.append(f"{where} en français ? « {txt[:40]} » ({', '.join(fr[:4])}) : les Shorts sont en anglais")
-    if not b.get("sound_in_app"):
-        warn.append("pas de `sound_in_app` : choisir un son populaire à ajouter dans l'appli (study/README.md, docs/MUSIQUE.md)")
+    if mu and not mu.get("file") and mu.get("mood") not in ("nostalgie", "epique", "fun", "tension", "chill") \
+            and not mu.get("track"):
+        err.append("music.mood : nostalgie, epique, fun, tension ou chill (catalogue data/musique.json)")
+    if not b.get("sound_in_app") and not mu:
+        warn.append("pas de musique : mettre `music: {\"mood\": ...}` (intégrée au fichier, docs/MUSIQUE.md)")
     if not b.get("title"):
         warn.append("pas de titre")
     else:

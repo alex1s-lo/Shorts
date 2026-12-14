@@ -1,4 +1,5 @@
 """Tests : python -m unittest discover tests   (ffmpeg requis pour les tests de rendu)"""
+from unittest import mock
 import json
 import math
 import os
@@ -158,6 +159,13 @@ class TestRender(unittest.TestCase):
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "testsrc2=size=640x360:rate=30:d=20",
                         "-f", "lavfi", "-i", "sine=f=300:d=20", "-shortest", "-c:v", "libx264", "-preset",
                         "ultrafast", "-c:a", "aac", str(cls.src)], check=True)
+        import render
+        cls._usage = mock.patch.object(render, "USAGE", TMP / "usage.json")
+        cls._usage.start()
+
+    @classmethod
+    def tearDownClass(cls):
+        cls._usage.stop()
 
     def _render(self, extra):
         import render
@@ -183,6 +191,19 @@ class TestRender(unittest.TestCase):
                                 {"text": "context", "start": 3, "end": 5, "style": "label", "pos": "bottom"}],
                       "caption_style": "pop", "captions": [{"text": "no way", "start": 4, "end": 4.6}],
                       "narration": [{"text": "Goodbye old friend, see you", "start": 0.2, "end": 2.2}]})
+
+    def test_music_integrated(self):
+        """Musique libre intégrée au fichier (choix du 14/12) : l'ambiance -> une piste du catalogue."""
+        from unittest import mock
+        import render
+        from shorts.config import MUSIC
+        MUSIC.mkdir(parents=True, exist_ok=True)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "sine=f=440:d=30", str(MUSIC / "Dreamer.mp3")],
+                       check=True)
+        with mock.patch.object(render, "USAGE", TMP / "usage.json"):
+            out = self._render({"music": {"mood": "nostalgie"}, "short": "SYN_music"})
+            self.assertTrue(out.exists())
+            self.assertIn("Dreamer.mp3", (TMP / "usage.json").read_text())
 
     def test_fill_vhs(self):
         self._render({"layout": "fill", "look": "vhs", "game_crop": {"x": 0.1, "w": 0.9},
@@ -376,6 +397,19 @@ class TestAudio(unittest.TestCase):
         self.assertAlmostEqual(bpm, 120, delta=2)
         self.assertTrue(all(min(abs(c - b) for b in beats) < 0.05 for c in (1.0, 2.0, 5.5)))
         self.assertEqual(audio.tempo_beats(np.zeros(1000)), (None, []))
+
+
+class TestMusique(unittest.TestCase):
+    def test_choose_least_used(self):
+        from shorts import musique
+        tracks = [{"file": "a.mp3", "moods": ["nostalgie"]}, {"file": "b.mp3", "moods": ["nostalgie", "chill"]},
+                  {"file": "c.mp3", "moods": ["fun"]}]
+        self.assertEqual(musique.choose("nostalgie", {"a.mp3": 2, "b.mp3": 0}, tracks=tracks)["file"], "b.mp3")
+        self.assertEqual(musique.choose("fun", tracks=tracks)["file"], "c.mp3")
+        self.assertIsNone(musique.choose("epique", tracks=tracks))
+        self.assertIsNone(musique.choose("nostalgie", available={"c.mp3"}, tracks=tracks))
+        cat = musique.catalog()
+        self.assertTrue(cat and all(t["credit"] and t["license"] for t in cat))
 
 
 class TestPolicy(unittest.TestCase):
