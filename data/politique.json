@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-13",
+ "generated": "2026-12-14",
  "n_obs": 0,
  "beliefs": {
   "series": {
@@ -216,12 +216,12 @@
    }
   },
   "créneau": {
-   "matin": {
+   "nuit": {
     "n": 0,
     "mean": 0.0,
     "sd": 0.495
    },
-   "midi": {
+   "matin": {
     "n": 0,
     "mean": 0.0,
     "sd": 0.495
@@ -297,8 +297,8 @@
    "dim": "explorer"
   },
   "créneau": {
+   "nuit": "explorer",
    "matin": "explorer",
-   "midi": "explorer",
    "après-midi": "explorer",
    "soir": "explorer"
   }
@@ -306,80 +306,80 @@
  "recipes": [
   {
    "type": "thompson",
-   "series": "tendance",
-   "hook": "pov",
-   "format": "clip",
-   "durée": "15-25 s",
+   "series": "moment",
+   "hook": "défi",
+   "format": "montage",
+   "durée": "25-40 s",
    "narration": "oui",
-   "fin": "boucle",
+   "fin": "sèche",
    "son calé": "non",
    "look": "clean"
   },
   {
    "type": "thompson",
-   "series": "classement",
-   "hook": "question",
+   "series": "tendance",
+   "hook": "situation",
    "format": "montage",
    "durée": "25-40 s",
    "narration": "oui",
-   "fin": "sèche",
-   "son calé": "oui",
-   "look": "clean"
-  },
-  {
-   "type": "thompson",
-   "series": "moment",
-   "hook": "situation",
-   "format": "clip",
-   "durée": "<15 s",
-   "narration": "non",
    "fin": "boucle",
    "son calé": "oui",
    "look": "clean"
   },
   {
-   "type": "joker",
-   "series": "moment",
-   "hook": "date+lieu",
-   "format": "montage",
-   "durée": "<15 s",
-   "narration": "oui",
+   "type": "thompson",
+   "series": "souvenir",
+   "hook": "réaction",
+   "format": "clip",
+   "durée": "15-25 s",
+   "narration": "non",
    "fin": "sèche",
-   "son calé": "oui",
+   "son calé": "non",
    "look": "vhs"
   },
   {
    "type": "thompson",
    "series": "disparu",
-   "hook": "adieu",
-   "format": "clip",
-   "durée": "25-40 s",
-   "narration": "non",
-   "fin": "question",
+   "hook": "défi",
+   "format": "montage",
+   "durée": "<15 s",
+   "narration": "oui",
+   "fin": "sèche",
+   "son calé": "non",
+   "look": "clean"
+  },
+  {
+   "type": "joker",
+   "series": "devine",
+   "hook": "question",
+   "format": "montage",
+   "durée": "<15 s",
+   "narration": "oui",
+   "fin": "sèche",
    "son calé": "non",
    "look": "clean"
   },
   {
    "type": "thompson",
-   "series": "premier",
+   "series": "souvenir",
    "hook": "aucun",
    "format": "clip",
-   "durée": "25-40 s",
+   "durée": ">40 s",
    "narration": "oui",
-   "fin": "question",
+   "fin": "sèche",
    "son calé": "non",
-   "look": "vhs"
+   "look": "clean"
   },
   {
    "type": "thompson",
    "series": "classement",
-   "hook": "chiffre",
+   "hook": "réaction",
    "format": "montage",
-   "durée": "15-25 s",
+   "durée": "<15 s",
    "narration": "non",
    "fin": "sèche",
-   "son calé": "oui",
-   "look": "vhs"
+   "son calé": "non",
+   "look": "clean"
   }
  ]
 }

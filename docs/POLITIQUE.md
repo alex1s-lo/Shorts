@@ -94,8 +94,8 @@ Exploration (moins de 21 Shorts mesurés) : les recettes varient beaucoup exprè
 
 | Option | Essais | Récompense estimée | ± | P(meilleure) | Décision |
 |---|---|---|---|---|---|
-| matin | 0 | +0.00 | 0.49 | 24% | explorer |
-| midi | 0 | +0.00 | 0.49 | 25% | explorer |
+| nuit | 0 | +0.00 | 0.49 | 24% | explorer |
+| matin | 0 | +0.00 | 0.49 | 25% | explorer |
 | après-midi | 0 | +0.00 | 0.49 | 25% | explorer |
 | soir | 0 | +0.00 | 0.49 | 26% | explorer |
 
@@ -107,13 +107,13 @@ Chaque recette dit QUOI essayer ; le clip choisi doit s'y prêter vraiment (sino
 
 | # | type | series | hook | format | durée | narration | fin | son calé | look |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | thompson | tendance | pov | clip | 15-25 s | oui | boucle | non | clean |
-| 2 | thompson | classement | question | montage | 25-40 s | oui | sèche | oui | clean |
-| 3 | thompson | moment | situation | clip | <15 s | non | boucle | oui | clean |
-| 4 | joker | moment | date+lieu | montage | <15 s | oui | sèche | oui | vhs |
-| 5 | thompson | disparu | adieu | clip | 25-40 s | non | question | non | clean |
-| 6 | thompson | premier | aucun | clip | 25-40 s | oui | question | non | vhs |
-| 7 | thompson | classement | chiffre | montage | 15-25 s | non | sèche | oui | vhs |
+| 1 | thompson | moment | défi | montage | 25-40 s | oui | sèche | non | clean |
+| 2 | thompson | tendance | situation | montage | 25-40 s | oui | boucle | oui | clean |
+| 3 | thompson | souvenir | réaction | clip | 15-25 s | non | sèche | non | vhs |
+| 4 | thompson | disparu | défi | montage | <15 s | oui | sèche | non | clean |
+| 5 | joker | devine | question | montage | <15 s | oui | sèche | non | clean |
+| 6 | thompson | souvenir | aucun | clip | >40 s | oui | sèche | non | clean |
+| 7 | thompson | classement | réaction | montage | <15 s | non | sèche | non | clean |
 
-Publication : jour estimé le meilleur **lun**, créneau **matin** (jour et créneau restent variés tant qu'ils sont « explorer »).
+Publication : jour estimé le meilleur **lun**, créneau **nuit** (jour et créneau restent variés tant qu'ils sont « explorer »).
 

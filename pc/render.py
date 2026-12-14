@@ -25,8 +25,8 @@ W, H = 1080, 1920
 # ni dans les 140 px de droite entre 900 et 1700 px (boutons j'aime / commentaires).
 TOP_Y, BOTTOM_LIMIT = 250, 1560
 STYLE = {  # taille, couleur, bordure, fond (None = texte détouré, sinon couleur de la boîte)
-    "hook": (74, "white", 7, None), "big": (108, "white", 9, None), "plain": (56, "white", 6, None),
-    "question": (64, "0xFFE14D", 7, None), "caption": (66, "white", 7, None),
+    "hook": (82, "white", 8, None), "big": (108, "white", 9, None), "plain": (56, "white", 6, None),
+    "question": (74, "0xFFE14D", 8, None), "caption": (66, "white", 7, None),
     "pop": (96, "white", 9, None),            # 1-2 mots, gros, au centre (sous-titres « mot à mot »)
     "tiktok": (62, "black", 0, "white"),      # texte noir sur bandeau blanc, le style natif de TikTok
     "label": (54, "white", 0, "black@0.75"),  # bandeau noir discret (étiquettes, contexte)
@@ -224,6 +224,28 @@ def music_for(b: dict) -> dict | None:
     return mu
 
 
+def narration_groups(text: str, per: int = 2) -> list[str]:
+    """Découpe lisible : une phrase courte (4 mots max) s'affiche entière ; sinon on coupe d'abord à la
+    ponctuation, et un morceau de 4 mots max reste entier (« Goodbye, » puis « Tilted Towers. », jamais
+    « Goodbye, Tilted » puis « Towers. »). Pas de mot orphelin en fin de phrase."""
+    import re as _re
+    words = text.split()
+    if len(words) <= 4 and len(text) <= 28:
+        return [text.strip()]
+    clauses = [c.strip() for c in _re.findall(r"[^,.;:!?]+[,.;:!?]*", text) if c.strip()]
+    out = []
+    for c in clauses:
+        w = c.split()
+        if len(w) <= 4:
+            out.append(c)
+            continue
+        chunks = [w[i:i + per] for i in range(0, len(w), per)]
+        if len(chunks) > 1 and len(chunks[-1]) == 1:
+            chunks[-2] += chunks.pop()
+        out += [" ".join(x) for x in chunks]
+    return out
+
+
 def narration_texts(b: dict) -> list[dict]:
     """Texte raconté mot à mot (remplace une voix off, qu'on n'a pas) : chaque phrase de `narration`
     {text, start, end} est découpée en groupes de 1-2 mots, gros, au centre, répartis sur [start, end]
@@ -233,8 +255,7 @@ def narration_texts(b: dict) -> list[dict]:
         words = n["text"].split()
         if not words:
             continue
-        per = int(n.get("words", 2))
-        groups = [" ".join(words[i:i + per]) for i in range(0, len(words), per)]
+        groups = narration_groups(n["text"], int(n.get("words", 2)))
         weights = [len(g) + 3 for g in groups]
         t, span = float(n["start"]), float(n["end"]) - float(n["start"])
         for g, wgt in zip(groups, weights):
@@ -317,7 +338,7 @@ def build(b: dict, src: Path, out: Path, draft: bool = False) -> list[str]:
         fh = min(H, round(W * ch / cw / 2) * 2)
         middle_y = min(BOTTOM_LIMIT - 200, (H + fh) // 2 + 30)  # juste sous l'image du jeu
         f += (f"[vc]split[a][b];[a]scale={W}:{H}:force_original_aspect_ratio=increase,"
-              f"crop={W}:{H},boxblur=22:2,eq=brightness=-0.10:saturation=1.15[bg];"
+              f"crop={W}:{H},boxblur=40:2,eq=brightness=-0.22:saturation=0.9[bg];"
               f"[b]scale={W}:{fh},{zp}:s={W}x{fh}[fg];[bg][fg]overlay=0:(H-h)/2[v1];")
 
     post = []
@@ -334,7 +355,8 @@ def build(b: dict, src: Path, out: Path, draft: bool = False) -> list[str]:
         post.append(drawtext("PLAY", "80", TOP_Y - 10, 46, "white", 3, 0, min(2.5, total), mono=True))
         if badge.get("vhs_date"):
             post.append(drawtext(badge["vhs_date"], "w-text_w-80", TOP_Y - 10, 46, "white", 3, 0, total, mono=True))
-        post.append(drawtext(badge["text"], "80", BOTTOM_LIMIT - 40, 34, "white@0.85", 3, 0, total, mono=True))
+        else:  # la date du caméscope suffit : une 2e date en bas = du bruit (test du scrolleur)
+            post.append(drawtext(badge["text"], "80", BOTTOM_LIMIT - 40, 34, "white@0.85", 3, 0, total, mono=True))
         top_y = TOP_Y + 80
     elif badge:
         post.append(drawtext(badge["text"], "(w-text_w)/2", TOP_Y, 40, "white", 0, 0, total, box=True))

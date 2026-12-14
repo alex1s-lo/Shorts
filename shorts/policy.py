@@ -53,7 +53,9 @@ ARMS: dict[str, list[str]] = {
     "son calé": ["oui", "non"],
     "look": ["clean", "vhs"],
     "jour": ["lun", "mar", "mer", "jeu", "ven", "sam", "dim"],
-    "créneau": ["matin", "midi", "après-midi", "soir"],
+    # Heure de Paris (celle du PC) ; le public est anglophone : nuit = soirée aux États-Unis (côte est),
+    # après-midi = midi aux États-Unis, soir = soirée au Royaume-Uni / après-midi aux États-Unis.
+    "créneau": ["nuit", "matin", "après-midi", "soir"],
 }
 # Dimensions choisies au montage (les recettes) ; jour et créneau se choisissent à la publication.
 RECIPE_DIMS = ["series", "hook", "format", "durée", "narration", "fin", "son calé", "look"]
@@ -111,7 +113,7 @@ def features(b: dict, published: dict | None = None) -> dict[str, str]:
         h = published.get("hour")
         if h not in (None, ""):
             h = int(h)
-            f["créneau"] = "matin" if h < 11 else "midi" if h < 14 else "après-midi" if h < 18 else "soir"
+            f["créneau"] = "nuit" if h < 6 else "matin" if h < 14 else "après-midi" if h < 19 else "soir"
     return f
 
 

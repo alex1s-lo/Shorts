@@ -98,32 +98,6 @@
    "note": "électro sombre, suspense"
   },
   {
-   "file": "Pixel_Peeker_Polka_-_faster.mp3",
-   "title": "Pixel Peeker Polka - faster",
-   "artist": "Kevin MacLeod",
-   "license": "CC BY 4.0",
-   "page": "https://incompetech.com/music/royalty-free/",
-   "download": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Pixel%20Peeker%20Polka%20-%20faster.mp3",
-   "credit": "Music: \"Pixel Peeker Polka - faster\" by Kevin MacLeod (incompetech.com), licensed under CC BY 4.0 (creativecommons.org/licenses/by/4.0/)",
-   "moods": [
-    "fun"
-   ],
-   "note": "8-bit rapide, moment drôle"
-  },
-  {
-   "file": "Monkeys_Spinning_Monkeys.mp3",
-   "title": "Monkeys Spinning Monkeys",
-   "artist": "Kevin MacLeod",
-   "license": "CC BY 4.0",
-   "page": "https://incompetech.com/music/royalty-free/",
-   "download": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Monkeys%20Spinning%20Monkeys.mp3",
-   "credit": "Music: \"Monkeys Spinning Monkeys\" by Kevin MacLeod (incompetech.com), licensed under CC BY 4.0 (creativecommons.org/licenses/by/4.0/)",
-   "moods": [
-    "fun"
-   ],
-   "note": "comique"
-  },
-  {
    "file": "Lobby_Time.mp3",
    "title": "Lobby Time",
    "artist": "Kevin MacLeod",
@@ -137,5 +111,6 @@
    ],
    "note": "salon, ambiance légère"
   }
- ]
+ ],
+ "note": "Retirées le 14/12 : Monkeys Spinning Monkeys et Pixel Peeker Polka, devenues des musiques de mèmes (ça ferait « vidéo bas de gamme »)."
 }

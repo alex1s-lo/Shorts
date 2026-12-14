@@ -287,7 +287,7 @@ class TestStatsAndQC(unittest.TestCase):
         from shorts import brief
         b = {"narration": [{"text": "Goodbye Tilted Towers, you were the best", "start": 1, "end": 4}]}
         t = render.narration_texts(b)
-        self.assertEqual([x["text"] for x in t], ["Goodbye Tilted", "Towers, you", "were the", "best"])
+        self.assertEqual([x["text"] for x in t], ["Goodbye Tilted Towers,", "you were the best"])
         self.assertAlmostEqual(t[0]["start"], 1)
         self.assertAlmostEqual(t[-1]["end"], 4, places=2)
         self.assertTrue(all(a["end"] <= c["start"] + 1e-6 for a, c in zip(t, t[1:])))
@@ -476,6 +476,13 @@ class TestPlanifier(unittest.TestCase):
         self.assertEqual([(s, w.day, w.hour) for s, w in p], [("a", 16, 18), ("c", 18, 18)])  # stock < 3 : un jour sur 2
         p = planifier.plan(["a", "b", "c", "d"], date(2026, 12, 16), days=3)
         self.assertEqual(len(p), 3)
+
+    def test_slot(self):
+        import planifier
+        from datetime import date
+        self.assertEqual(planifier.slot_for(date(2026, 12, 16), {"decisions": {"créneau": {"nuit": "exploiter"}}}),
+                         ("nuit", "01:00"))
+        self.assertIn(planifier.slot_for(date(2026, 12, 16), {}), planifier.SLOTS)
 
     def test_note_lowest(self):
         import planifier

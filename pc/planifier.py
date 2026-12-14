@@ -36,7 +36,10 @@ PUB_CSV = ROOT / "data" / "published.csv"
 PUB_JSON = ROOT / "data" / "published.json"
 PLANNING = ROOT / "data" / "planning.md"
 BAR = 8.0
-SLOTS = [("soir", "18:30"), ("midi", "12:30"), ("après-midi", "16:00"), ("matin", "09:00")]
+# Le public est anglophone (surtout États-Unis) : heures de Paris choisies pour leur journée.
+# soir = 21:00 Paris = 20:00 Londres = 15:00 New York ; nuit = 01:00 Paris = 19:00 New York ;
+# après-midi = 18:00 Paris = midi à New York. Le matin en France (public endormi) n'est pas proposé.
+SLOTS = [("soir", "21:00"), ("nuit", "01:00"), ("après-midi", "18:00")]
 
 
 def _json(p: Path, default):
@@ -72,7 +75,13 @@ def ready(order: list[str] | None = None, notes: dict | None = None, done: set[s
     return ok, refused
 
 
-def slot_for(day: date) -> tuple[str, str]:
+def slot_for(day: date, politique: dict | None = None) -> tuple[str, str]:
+    """Le créneau que la politique a appris (décision « exploiter »), sinon on tourne d'une semaine à l'autre."""
+    pol = politique if politique is not None else _json(ROOT / "data" / "politique.json", {})
+    dec = pol.get("decisions", {}).get("créneau", {})
+    for name, hhmm in SLOTS:
+        if dec.get(name) == "exploiter":
+            return name, hhmm
     return SLOTS[day.isocalendar()[1] % len(SLOTS)]
 
 
@@ -95,8 +104,9 @@ def write_md(p: list[tuple[str, datetime]], refused: list[str]) -> str:
              "Rien n'est envoyé tant que tu n'as pas lancé `python pc/planifier.py --go` et tapé « oui ».", "",
              "| Jour | Heure | Short | YouTube | TikTok + Instagram (téléphone) |", "|---|---|---|---|---|"]
     for s, when in p:
+        phone = (f"la veille au soir, avant d'aller dormir" if when.hour < 7 else f"vers {when:%H:%M}")
         lines.append(f"| {when:%a %d/%m} | {when:%H:%M} | `{s}` | programmé automatiquement | "
-                     f"à poster à {when:%H:%M} (renders/a_poster/{s}) |")
+                     f"{phone} (renders/a_poster/{s}) |")
     if not p:
         lines.append("| - | - | aucun Short prêt | | |")
     if refused:
