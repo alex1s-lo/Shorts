@@ -40,6 +40,7 @@ sont sur la **timeline du Short** (0 = première image du Short).
 | `series` | `souvenir`, `devine`, `disparu`, `premier`, `moment`, `journee`, `classement`, `tendance`, `autre` | Format (docs/STRATEGIE.md) : sert à apprendre ce qui marche |
 | `hook_type` | texte libre court (`date+lieu`, `question`, `chiffre`, `défi`…) | Pour comparer les hooks dans les stats |
 | `segments` | `start`, `end` (s, source) ; `speed` (0,25 à 4, défaut 1) ; `hold` (s d'image figée à la fin) ; `label` (texte affiché pendant ce passage), `label_pos` | Morceaux enchaînés dans l'ordre |
+| `idee` | `"U-002"` (facultatif) | Le Short vient d'une idée de l'utilisateur (docs/BOITE_A_IDEES.md) : mesuré à part dans la politique |
 | `layout` | `blur` (défaut) / `fill` / `versus` | Jeu entier sur fond flouté / plein écran recadré / deux images empilées (OLD vs NEW) : chaque passage a `"track": "top"` ou `"bottom"`, les deux pistes jouent en même temps (la plus courte se fige), étiquettes `versus: {"top": "SEASON 3", "bottom": "SEASON 5", "audio": "top"}` groupées avec un « VS » vert au milieu |
 | `look` | `clean` (défaut) / `vhs` | VHS = grain, lignes, couleurs d'époque, « PLAY », date caméscope |
 | `badge` | `"auto"`, un texte, ou `{"text", "vhs_date"}` | Saison et date. `auto` = d'après la date du catalogue (ou `played_date` du brief). **Interdit en série `devine`.** |

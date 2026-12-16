@@ -71,6 +71,8 @@ Outils : docs/PLAYBOOK.md section 3 (zooms, shakes, flashes, sfx, auto_sfx, capt
 `tiktok`/`label`/`pop`).
 
 ## 1. Se mettre dans le contexte (toujours)
+- Lire `docs/BOITE_A_IDEES.md` : une idée de l'utilisateur en attente colle-t-elle à cette vidéo ? Si oui,
+  l'utiliser, mettre `"idee": "U-NNN"` dans le brief et remplir la colonne « Short(s) » de la boîte.
 - Lire `docs/PLAYBOOK.md`, `docs/STRATEGIE.md` (sections 3, 3 bis et 4), `docs/HOOKS.md`,
   `docs/TITRES.md`, `docs/MUSIQUE.md`, `docs/TENDANCES.md` (tendances de la semaine).
 - `python -m shorts.anniversaires --days 14` : un anniversaire proche colle-t-il à cette vidéo ?

@@ -31,6 +31,8 @@ Chaque semaine : skill **veille-tendances** (lit `data/veille/` et `docs/MEMOIRE
 jamais le compte de l'utilisateur, aucun like/commentaire/abonnement.
 
 ## Documents à connaître
+- `docs/BOITE_A_IDEES.md` : les idées « random » de l'utilisateur dans le tchat : toutes notées mot pour mot,
+  jugées (telle quelle / améliorée / combinée / plus tard / écartée), rangées, reliées aux briefs (`idee`), mesurées
 - `docs/STRATEGIE.md` : le plan (séries, barre de qualité /10, calendrier, tests, décisions)
 - `docs/PLAYBOOK.md` : règles de rétention et de format ; `docs/RECHERCHE.md` : les sources
 - `docs/POLITIQUE.md` : la boucle d'apprentissage (`python -m shorts.policy`) : quoi refaire, tester, abandonner ;

@@ -11,7 +11,7 @@ from datetime import date
 from pathlib import Path
 
 from shorts import catalog
-from shorts.config import ANALYSIS, BRIEFS
+from shorts.config import ANALYSIS, BRIEFS, ROOT
 from shorts.seasons import label
 
 SERIES = {"souvenir", "devine", "disparu", "premier", "moment", "journee", "classement", "tendance", "autre"}
@@ -252,6 +252,10 @@ def check(b: dict, others: list[dict] | None = None) -> tuple[list[str], list[st
             warn.append(f"narration trop rapide (> 3 mots/s) : « {n['text'][:30]} » ; les Shorts qui marchent "
                         "sont à 2-3 mots/s (docs/ETUDE.md)")
     warn += viewer_warnings(b)
+    if b.get("idee"):
+        box = ROOT / "docs" / "BOITE_A_IDEES.md"
+        if box.exists() and f"| {b['idee']} |" not in box.read_text("utf-8"):
+            warn.append(f"idee {b['idee']} absente de docs/BOITE_A_IDEES.md")
     if b.get("beat") and not b.get("sound_in_app") and not b.get("music"):
         warn.append("`beat` sans `sound_in_app` : sur quel son le montage est-il calé ?")
     # Relance du regard : un changement (coupe, zoom, texte, tremblement, flash, bruitage) au moins toutes les 4 s

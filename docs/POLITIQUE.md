@@ -90,6 +90,13 @@ Exploration (moins de 21 Shorts mesurés) : les recettes varient beaucoup exprè
 | chill | 0 | +0.00 | 0.49 | 17% | explorer |
 | aucune | 0 | +0.00 | 0.49 | 16% | explorer |
 
+## idée
+
+| Option | Essais | Récompense estimée | ± | P(meilleure) | Décision |
+|---|---|---|---|---|---|
+| utilisateur | 0 | +0.00 | 0.49 | 50% | explorer |
+| agent | 0 | +0.00 | 0.49 | 50% | explorer |
+
 ## jour
 
 | Option | Essais | Récompense estimée | ± | P(meilleure) | Décision |
@@ -119,13 +126,13 @@ Chaque recette dit QUOI essayer ; le clip choisi doit s'y prêter vraiment (sino
 
 | # | type | series | hook | format | durée | narration | fin | son calé | look | musique |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | joker | premier | défi | montage | 15-25 s | oui | sèche | oui | clean | epique |
-| 2 | thompson | premier | situation | versus | 15-25 s | oui | boucle | non | clean | tension |
-| 3 | thompson | journee | situation | versus | <15 s | oui | boucle | oui | vhs | chill |
-| 4 | thompson | souvenir | aucun | montage | <15 s | oui | sèche | oui | vhs | nostalgie |
-| 5 | thompson | classement | chiffre | versus | 15-25 s | oui | sèche | oui | vhs | aucune |
-| 6 | thompson | classement | aucun | clip | <15 s | oui | sèche | oui | vhs | aucune |
-| 7 | thompson | souvenir | aucun | montage | 25-40 s | non | question | oui | clean | fun |
+| 1 | thompson | disparu | date+lieu | montage | 15-25 s | oui | boucle | oui | clean | fun |
+| 2 | joker | journee | situation | versus | 25-40 s | non | boucle | non | clean | tension |
+| 3 | thompson | souvenir | date+lieu | montage | <15 s | oui | question | oui | clean | chill |
+| 4 | thompson | souvenir | adieu | clip | >40 s | oui | question | oui | clean | fun |
+| 5 | thompson | disparu | chiffre | versus | 15-25 s | non | boucle | non | clean | fun |
+| 6 | thompson | classement | réaction | montage | >40 s | non | boucle | oui | clean | epique |
+| 7 | thompson | classement | date+lieu | versus | 15-25 s | non | question | non | clean | epique |
 
 Publication : jour estimé le meilleur **lun**, créneau **nuit** (jour et créneau restent variés tant qu'ils sont « explorer »).
 

@@ -19,5 +19,7 @@ description: Fait le bilan des Shorts publiés (data/results.csv) : quels format
    partagé »).
 5. Écrire en haut de `docs/BILAN.md` une section « Décisions » : quoi doubler, quoi arrêter, quel test
    lancer ensuite (STRATEGIE section 6). Mettre à jour le plan de la semaine suivante.
+5 bis. Idées de l'utilisateur : remplir la colonne « Résultat » de `docs/BOITE_A_IDEES.md` (vues à 48 h
+   comparées à la moyenne) et lui dire simplement lesquelles de ses idées ont marché (dimension `idée` de la politique).
 6. Si une leçon est solide, la reporter dans `docs/PLAYBOOK.md` (section « Nos chiffres »).
 7. Commit + push, puis résumé court à l'utilisateur.

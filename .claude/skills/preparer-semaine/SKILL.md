@@ -6,7 +6,8 @@ description: Prépare les 7 Shorts de la semaine à venir : choisit les vidéos,
 # Préparer la semaine
 
 1. Lire `docs/STRATEGIE.md` (plan section 5), `docs/BILAN.md` (décisions), `queue.json`,
-   `docs/CATALOGUE.md` et `docs/IDEES.md`.
+   `docs/CATALOGUE.md`, `docs/IDEES.md` et `docs/BOITE_A_IDEES.md` (idées de l'utilisateur en attente :
+   en placer au moins une par semaine quand les images le permettent).
 2. Vérifier l'actu Fortnite (recherche web) : un événement, un retour de saison, une annonce OG ?
    Si oui, prévoir un Short lié dans les 24 h.
 3. **Suivre les recettes de `docs/POLITIQUE.md`** (une recette par Short : série, hook, format, durée,

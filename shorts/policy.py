@@ -54,6 +54,8 @@ ARMS: dict[str, list[str]] = {
     "look": ["clean", "vhs"],
     # Ambiance de la musique intégrée (shorts/musique.py) : on apprend laquelle fait le plus de vues chez nous.
     "musique": ["nostalgie", "epique", "fun", "tension", "chill", "aucune"],
+    # Idée lancée par l'utilisateur (docs/BOITE_A_IDEES.md, brief `idee`) ou trouvée par l'agent.
+    "idée": ["utilisateur", "agent"],
     "jour": ["lun", "mar", "mer", "jeu", "ven", "sam", "dim"],
     # Heure de Paris (celle du PC) ; le public est anglophone : nuit = soirée aux États-Unis (côte est),
     # après-midi = midi aux États-Unis, soir = soirée au Royaume-Uni / après-midi aux États-Unis.
@@ -107,6 +109,7 @@ def features(b: dict, published: dict | None = None) -> dict[str, str]:
                                    or b.get("end_question") else "sèche"),
         "son calé": "oui" if b.get("beat") else "non",
         "look": b.get("look") or "clean",
+        "idée": "utilisateur" if b.get("idee") else "agent",
         "musique": (b.get("music") or {}).get("mood") or ("aucune" if not b.get("music") else "nostalgie"),
     }
     if published and published.get("published"):
