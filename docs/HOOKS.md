@@ -40,6 +40,12 @@ Anglais simple et parlé, comme les comptes US : phrases courtes, pas de tournur
 - Versus (`layout: versus`, docs/ETUDE.md section 7) : aucun hook écrit, les étiquettes font le hook :
   "{SEASON 3} / VS / {SEASON 5}", "NIGHT / VS / DAY". Titre : "Old Fortnite {lieu}: {A} vs {B}".
 
+### le temps qui passe (idée de l'utilisateur, 16/12 ; format « réalisation d'âge » des comptes nostalgie)
+- "Some of you are closer to 30 than to your first game of Fortnite." (vise les joueurs de 2018, 20-23 ans aujourd'hui)
+- "2018 is now as far from us as 2010 was in 2018." (vrai : 8 ans dans les deux cas)
+- "This was {N} years ago." / "These kids are adults now." : uniquement des faits datés par l'image ou le catalogue.
+- Pas de « I'm closer to 30… » (1re personne) tant que l'utilisateur n'a pas dit que c'est vrai pour lui.
+
 ### premier (ton histoire)
 - "My very first win. {Month} {year}."
 - "The first time I got {N} kills."
