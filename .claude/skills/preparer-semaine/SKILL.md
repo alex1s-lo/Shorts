@@ -24,5 +24,5 @@ description: Prépare les 7 Shorts de la semaine à venir : choisit les vidéos,
 5 ter. `python -m shorts.variete` : la semaine doit mélanger looks, cadres et fins ; jamais deux Shorts aux mêmes images à la suite.
 6. Écrire `data/a_publier.json` : la liste des Shorts dans l'ordre de publication (le PC s'en sert pour
    `python pc/planifier.py`, qui programme la semaine sur YouTube après un « oui » tapé par l'utilisateur).
-   Seuls les Shorts notés au moins 8/10 (contrôle auto + `data/notes.json`) y passeront.
+   Seuls les Shorts notés au moins 7/10, puis 8/10 après 21 Shorts publiés (contrôle auto + `data/notes.json`) y passeront.
 7. Commit + push ; résumé de 5 lignes à l'utilisateur.

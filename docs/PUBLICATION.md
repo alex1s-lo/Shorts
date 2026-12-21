@@ -51,7 +51,7 @@ Quota par défaut : quelques envois par jour, suffisant pour 1 Short/jour.
 ## Programmer toute la semaine d'un coup (YouTube)
 Une fois la publication YouTube automatique installée (ci-dessus) :
 1. `python pc/planifier.py` : propose le planning de la semaine (`data/planning.md`) : quel Short, quel jour,
-   à quelle heure. Il prend l'ordre choisi par l'agent (`data/a_publier.json`) et seulement les Shorts à 8/10 ou plus.
+   à quelle heure. Il prend l'ordre choisi par l'agent (`data/a_publier.json`) et seulement les Shorts à 7/10 ou plus (8/10 après les 21 premiers).
 2. `python pc/planifier.py --go` : réaffiche le planning et demande « oui ». Tu tapes oui : les Shorts partent
    sur YouTube en « programmé » et deviennent publics tout seuls à leur heure. Les liens sont notés pour les stats.
 3. TikTok et Instagram : poster depuis le téléphone à la même heure (rappel dans le planning).

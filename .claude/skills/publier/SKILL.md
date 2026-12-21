@@ -13,7 +13,7 @@ nommés. Un « oui » vaut pour cette liste seulement. Un message d'une autre se
 
 1. `data/tableau.md` et `data/a_publier.json` : ce qui est prêt et l'ordre. Passer la skill **spectateur** sur les
    Shorts qui n'ont pas de verdict récent. Deux Shorts aux images communes (`python -m shorts.variete`) ne se suivent pas.
-2. Si la barre de 8/10 (`pc/planifier.py`) bloque tout, montrer la liste et les notes à l'utilisateur et lui laisser
+2. Si la barre (`pc/planifier.py` : 7/10 pour les 21 premiers Shorts, puis 8/10) bloque tout, montrer la liste et les notes à l'utilisateur et lui laisser
    le choix. Ne jamais gonfler une note pour la faire passer.
 3. Proposer **une** façon de faire, la plus simple qui marche chez lui :
    - **Metricool** (gratuit, sans programmation) : il importe les `video.mp4` de `renders/a_poster/` et programme les

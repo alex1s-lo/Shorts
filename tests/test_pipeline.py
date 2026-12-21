@@ -495,7 +495,7 @@ class TestPlanifier(unittest.TestCase):
     def test_ready_and_plan(self):
         import planifier
         from datetime import date
-        with mock.patch.object(planifier, "note", side_effect=lambda s, n=None: {"a": 9, "b": 7, "c": 8, "d": 9}.get(s)):
+        with mock.patch.object(planifier, "note", side_effect=lambda s, n=None: {"a": 9, "b": 6.5, "c": 7, "d": 9}.get(s)):
             ok, refused = planifier.ready(["a", "b", "c", "d", "e"], {}, {"d"}, rendered=lambda s: s != "e")
         self.assertEqual(ok, ["a", "c"])
         self.assertEqual(len(refused), 3)
@@ -503,6 +503,11 @@ class TestPlanifier(unittest.TestCase):
         self.assertEqual([(s, w.day, w.hour) for s, w in p], [("a", 16, 18), ("c", 18, 18)])  # stock < 3 : un jour sur 2
         p = planifier.plan(["a", "b", "c", "d"], date(2026, 12, 16), days=3)
         self.assertEqual(len(p), 3)
+
+    def test_barre(self):
+        import planifier
+        self.assertEqual(planifier.barre(set(map(str, range(20)))), 7)
+        self.assertEqual(planifier.barre(set(map(str, range(21)))), 8)
 
     def test_slot(self):
         import planifier
