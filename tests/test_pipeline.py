@@ -592,3 +592,65 @@ class TestSons(unittest.TestCase):
             st.write_text('{"sons_perso_dans_fichier": true}')
             with mock.patch("shorts.sons._json", return_value={"sounds": [{"key": "house of memories", "moods": ["nostalgie"]}]}):
                 self.assertEqual(musique.personal(b, d)["file"], "perso/house_of_memories.mp3")
+
+
+class TestVariete(unittest.TestCase):
+    def _b(self, short, look="vhs", start=0.0):
+        return {"short": short, "id": "v", "look": look, "layout": "blur", "texts": [], "_total": 10,
+                "segments": [{"id": "v", "start": start, "end": start + 5}]}
+
+    def test_monotonie(self):
+        from shorts import variete
+        bs = [self._b(str(i)) for i in range(5)]
+        self.assertIn(("look", "vhs", 5, 5), variete.monotonie(bs))
+        self.assertEqual(variete.monotonie(bs[:4]), [])  # trop peu pour juger
+        looks = [self._b(str(i), look) for i, look in enumerate(["vhs", "vhs", "vhs", "clean", "clean"])]
+        self.assertNotIn("look", [m[0] for m in variete.monotonie(looks)])
+
+    def test_images_communes(self):
+        from shorts import variete
+        bs = [self._b("a", start=0), self._b("b", start=3), self._b("c", start=50)]
+        self.assertEqual(variete.images_communes(bs), [("a", "b", 2.0)])
+
+
+class TestRetention(unittest.TestCase):
+    B = {"_total": 10.0, "segments": [{"start": 0, "end": 6, "speed": 1, "hold": 0}, {"start": 20, "end": 24, "speed": 1, "hold": 0}],
+         "texts": [{"text": "Hook", "start": 0, "end": 3}], "narration": [{"text": "Boring part", "start": 6, "end": 8}]}
+
+    def test_chute_reliee_a_l_ecran(self):
+        import retention
+        c = [(i / 10, 100.0 if i < 62 else 60.0) for i in range(101)]
+        r = retention.analyser(c, self.B)
+        self.assertEqual(len(r["chutes"]), 1)
+        self.assertIn("Boring part", r["fuite"])
+        self.assertIn("plan 2/2", r["fuite"])
+
+    def test_accroche(self):
+        import retention
+        c = [(i / 10, max(50.0, 100 - 2.5 * i)) for i in range(101)]
+        r = retention.analyser(c, self.B)
+        self.assertEqual(r["reste_a_3s"], 50)
+        self.assertIn("accroche", r["fuite"])
+        self.assertIn("pas de fuite", retention.analyser([(i / 10, 100 - i / 10) for i in range(101)], self.B)["fuite"])
+
+    def test_csv(self):
+        import retention
+        p = TMP / "r.csv"
+        attendu = [(i, 100 - i) for i in range(11)]
+        for nom, lignes in {"%": [f"{i * 10},{100 - i}%" for i in range(11)],
+                            "mm:ss": [f"0:{i:02d},{100 - i}" for i in range(11)],
+                            "0-1, français": [f"{i / 10:.1f};{(100 - i) / 100:.2f}".replace(".", ",") for i in range(11)]}.items():
+            p.write_text("position,retention\n".replace(",", ";" if "français" in nom else ",") + "\n".join(lignes), "utf-8")
+            for (x, y), (ax, ay) in zip(retention.lire_csv(p, 10.0), attendu, strict=True):
+                self.assertAlmostEqual(x, ax, msg=nom)
+                self.assertAlmostEqual(y, ay, msg=nom)
+
+    def test_api(self):
+        import retention
+        api = mock.MagicMock()
+        api.reports().query().execute.side_effect = [{"rows": [[1500, 82.34]]},
+                                                     {"rows": [[i / 100, 1.2] for i in range(1, 101)]}]
+        c, extra = retention.relever(api, "x" * 11, "2026-12-20", 10.0)
+        self.assertEqual((len(c), extra), (100, {"vues": 1500, "avg_view_pct": 82.3}))
+        self.assertAlmostEqual(c[-1][1], 120)
+        self.assertEqual(retention.video_id("https://youtube.com/shorts/abcdefghijk?x=1"), "abcdefghijk")

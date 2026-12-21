@@ -17,6 +17,21 @@
 Transfert vers le téléphone sans câble : dossier OneDrive / Google Photos du PC, ou envoi par e-mail à soi-même
 (un Short fait ~15-30 Mo).
 
+## Le plus simple pour programmer la semaine : Metricool (gratuit)
+1. Créer un compte sur metricool.com et y relier YouTube, TikTok et Instagram.
+2. Une fois par semaine, sur le PC : importer les `video.mp4` de `renders/a_poster/`, coller les textes, choisir l'heure.
+3. Noter les liens (étape 6 ci-dessus) quand les Shorts sont en ligne.
+Gratuit : 20 posts par mois. Vérifier au premier envoi si un Short sur 3 applis compte pour 1 ou 3.
+On peut aussi brancher Metricool à Claude (réglages Claude > Connecteurs) : l'agent prépare, tu dis oui.
+
+## Lire la rétention automatiquement (facultatif, 5 min une fois)
+Sert à savoir à quelle seconde les gens partent. Lecture seule : ce droit ne permet ni de publier ni de modifier.
+1. Faire les étapes 1 à 5 de « Publication YouTube automatique » ci-dessous (le même `client_secret.json` sert).
+2. Dans la Bibliothèque du même projet Google, activer aussi **YouTube Analytics API**.
+3. `python pc/retention.py --login` : une page Google s'ouvre, choisir ta chaîne. Ensuite `pc/cycle.py` s'en occupe.
+Tant que le projet Google est en mode « test », l'autorisation peut expirer au bout de 7 jours : refaire l'étape 3.
+Sans rien installer : exporter la courbe depuis Studio en CSV et la donner à l'agent.
+
 ## Publication YouTube automatique (facultatif, ~10 min une fois)
 1. https://console.cloud.google.com → créer un projet « Shorts ».
 2. « API et services » → Bibliothèque → activer **YouTube Data API v3**.

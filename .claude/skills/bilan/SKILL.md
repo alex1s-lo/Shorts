@@ -14,6 +14,7 @@ description: Fait le bilan des Shorts publiés (data/results.csv) : quels format
    condition pour passer à la suivante est remplie.
 3. Interpréter **avec prudence** : moins de 3 Shorts par groupe = pas de conclusion ; une seule variable
    change-t-elle vraiment entre les groupes ? Le jour de publication et l'actu Fortnite comptent aussi.
+3 bis. Lire `docs/retention/` (skill **retention**) : à quelle seconde partent-ils, et est-ce la même cause sur 3 Shorts ?
 4. Pour les 3 meilleurs et les 3 moins bons : relire le brief et la planche `renders/<short>.jpg` ;
    formuler une hypothèse concrète (« le hook avec date bat la question », « la fusée marche car événement
    partagé »).

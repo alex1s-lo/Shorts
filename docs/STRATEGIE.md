@@ -174,7 +174,8 @@ VHS : signature ou gadget ? Clip unique ou montage ? Combien de Shorts tirer d'u
 | Veille et étude des Shorts qui marchent | **automatique** (`pc/scroll.py`, `pc/study.py`) | - |
 | Briefs (l'idée de chaque Short) | agent, sur « vérifie » / « fais la semaine » | c'est la partie qui demande du jugement : un agent par Short |
 | **Publication** | **toi**, 5 min par jour, avec le son dans l'appli | règle du projet : rien n'est publié sans ton accord. Option possible : programmer d'avance sur YouTube (API YouTube, « publication programmée ») les Shorts que tu as validés pour la semaine. Le son tendance s'ajoute de toute façon dans l'appli, et TikTok/Instagram demandent des comptes professionnels et des autorisations d'appli : à décider ensemble |
-| Rétention (« viewed vs swiped ») | toi, depuis Studio | option : lecture automatique via l'API YouTube Analytics (accès en lecture seule à ta chaîne, avec ton accord) : la récompense deviendrait bien plus précise |
+| Courbe de rétention et durée moyenne regardée | **prêt** : `pc/retention.py` (après `--login`, ou un CSV de Studio) | dit la seconde où les gens partent et ce qui était à l'écran |
+| « Viewed vs swiped » | toi, depuis Studio | non lu par `pc/retention.py` |
 | Réponses aux commentaires | toi, dans l'heure | jamais automatisé (faux engagement interdit) ; l'agent peut proposer des réponses |
 
 ## 8. Règles à ne jamais enfreindre

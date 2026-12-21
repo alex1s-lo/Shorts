@@ -22,7 +22,9 @@ Un Short = un brief réfléchi par un agent, pas du volume. L'utilisateur début
   détaillées à 0,5 s (`pc/planche.py`, demandes de l'agent : `data/demandes_planches.json`), rendu +
   contrôle qualité auto (`pc/qc.py` → `docs/controle/<short>.md`), `package.py`, `data/tableau.md`, push.
 - Agent : skill **creer-short** → `briefs/` (penser comme un monteur pro : docs/PLAYBOOK.md, storyboard
-  `timeline`, effets motivés) ; relire `docs/controle/` et refaire tout Short < 8/10.
+  `timeline`, effets motivés) ; après le rendu, skill **spectateur** (verdict) et refaire tout Short < 8/10.
+- Faire sortir les Shorts : skill **publier** ; après : **retention** (où les gens partent) et **repondre-commentaires**.
+  Varier : `python -m shorts.variete`. Skills et plugins étudiés, pris ou écartés : `docs/OUTILS.md`.
 - Utilisateur : publie 1 Short/jour (docs/PUBLICATION.md), puis `python pc/stats.py add <short> <lien>`.
 - Agent chaque semaine : **bilan** → **veille-tendances** → **preparer-semaine** → **creer-short**.
 Apprentissage externe : `pc/study.py` (grands succès) et `pc/scroll.py` (l'agent qui scrolle : fil Shorts,
