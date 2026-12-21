@@ -28,7 +28,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from shorts import brief as briefs, queue  # noqa: E402
-from shorts.config import BRIEFS, RENDERS  # noqa: E402
+from shorts.config import BRIEFS, RENDERS, WORK  # noqa: E402
 
 PY = sys.executable
 BRANCH = "claude/kind-sagan-sradwz"
@@ -102,6 +102,8 @@ def main() -> None:
     log: list[str] = []
     step("git pull", ["git", "pull", "--no-edit", "origin", BRANCH], log)
     if (ROOT / "data" / "published.csv").exists():
+        if (WORK / "youtube_analytics_token.json").exists():  # autorisé une fois avec pc/retention.py --login
+            step("rétention (à quelle seconde les gens partent)", [PY, "pc/retention.py"], log)
         step("stats", [PY, "pc/stats.py"], log)
     ahead = len(queue.with_state("analyzed")) + len(queue.with_state("downloaded"))
     if ahead < a.buffer:
@@ -127,7 +129,8 @@ def main() -> None:
     print((ROOT / "data" / "tableau.md").read_text("utf-8"))
     if not a.no_push:
         subprocess.run(["git", "add", "analysis", "queue.json", "catalog.json", "data", "docs/controle",
-                        "docs/BILAN.md", "docs/POLITIQUE.md", "docs/MEMOIRE.md", "docs/SONS.md", "study"], cwd=ROOT)
+                        "docs/BILAN.md", "docs/POLITIQUE.md", "docs/MEMOIRE.md", "docs/SONS.md", "study"]
+                       + (["docs/retention"] if (ROOT / "docs" / "retention").exists() else []), cwd=ROOT)
         r = subprocess.run(["git", "commit", "-m", f"cycle PC {datetime.now():%Y-%m-%d %H:%M}"], cwd=ROOT)
         if r.returncode == 0:
             subprocess.run(["git", "push", "origin", BRANCH], cwd=ROOT)

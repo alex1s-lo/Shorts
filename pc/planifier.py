@@ -6,7 +6,7 @@ python pc/planifier.py --go            affiche le planning, demande « oui » au
 Options : --debut 2026-12-16 (premier jour, défaut : demain), --jours 7, --heure 18:30 (sinon créneau de la semaine)
 
 Quels Shorts : ceux de data/a_publier.json (ordre choisi par l'agent, skill preparer-semaine), rendus,
-pas encore publiés, notés au moins 8/10 (note du contrôle auto docs/controle/<short>.json ET, si elle existe,
+pas encore publiés, notés au moins 8/10, ou 7/10 tant que moins de 21 Shorts sont publiés (note du contrôle auto docs/controle/<short>.json ET, si elle existe,
 note humaine de data/notes.json : on garde la plus basse).
 Règle de rythme (docs/STRATEGIE.md) : stock < 3 Shorts prêts -> un jour sur deux.
 Créneau : le même toute la semaine, il tourne d'une semaine à l'autre (la politique apprend le meilleur).
@@ -36,6 +36,8 @@ PUB_CSV = ROOT / "data" / "published.csv"
 PUB_JSON = ROOT / "data" / "published.json"
 PLANNING = ROOT / "data" / "planning.md"
 BAR = 8.0
+BAR_TEST = 7.0     # accord de l'utilisateur (21/12/2026) : 7 suffit tant qu'on apprend
+PHASE_TEST = 21    # Shorts publiés (docs/STRATEGIE.md section 5, phase 1)
 # Le public est anglophone (surtout États-Unis) : heures de Paris choisies pour leur journée.
 # soir = 21:00 Paris = 20:00 Londres = 15:00 New York ; nuit = 01:00 Paris = 19:00 New York ;
 # après-midi = 18:00 Paris = midi à New York. Le matin en France (public endormi) n'est pas proposé.
@@ -54,6 +56,10 @@ def published() -> set[str]:
     return done
 
 
+def barre(done: set[str]) -> float:
+    return BAR_TEST if len(done) < PHASE_TEST else BAR
+
+
 def note(short: str, notes: dict | None = None) -> float | None:
     qc = _json(CONTROLE / f"{short}.json", {}).get("score")
     human = (notes if notes is not None else _json(NOTES, {})).get(short)
@@ -66,11 +72,12 @@ def ready(order: list[str] | None = None, notes: dict | None = None, done: set[s
     """(prêts dans l'ordre, refusés avec la raison)."""
     order = order if order is not None else _json(ORDER, [])
     done = done if done is not None else published()
+    bar = barre(done)
     ok, refused = [], []
     for s in order:
         n = note(s, notes)
         why = ("déjà publié" if s in done else "pas encore rendu" if not rendered(s)
-               else "pas de note" if n is None else f"note {n:g} < {BAR:g}" if n < BAR else "")
+               else "pas de note" if n is None else f"note {n:g} < {bar:g}" if n < bar else "")
         (refused.append(f"{s} : {why}") if why else ok.append(s))
     return ok, refused
 

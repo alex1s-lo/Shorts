@@ -119,6 +119,8 @@ Outils : docs/PLAYBOOK.md section 3 (zooms, shakes, flashes, sfx, auto_sfx, capt
 - `timeline` (storyboard) et effets du monteur (PLAYBOOK section 3), chacun motivé.
 - `rationale` : pourquoi ce moment, ce hook, l'angle (nostalgie ou autre, pour le maximum de vues),
   et la note /10 prévue (grille STRATEGIE section 4).
+- `python -m shorts.variete` : si une option domine (look, cadre, fin…), en choisir une autre quand le clip s'y prête,
+  et ne pas reprendre les images d'un autre Short.
 - `python -m shorts.brief check` : zéro erreur ; **traiter tous les avertissements** (« rien ne change
   entre … » = swipe probable : corriger).
 
@@ -128,7 +130,7 @@ Outils : docs/PLAYBOOK.md section 3 (zooms, shakes, flashes, sfx, auto_sfx, capt
   images immobiles, voix encore audible, volume, boucle). **< 8 : corriger le brief et refaire.**
 - Hors PC (cloud) : après le passage de `pc/cycle.py`, lire `docs/controle/<short>.md`, regarder
   `<short>_detail.jpg` (le Short entier, toutes les 0,5 s) et `<short>_son.png` (bande bleue = voix :
-  doit être vide). Juger comme un spectateur qui scrolle : où partirait-il ? Corriger le brief.
+  doit être vide). Puis skill **spectateur** : verdict et corrections du brief.
 - Version finale : `python pc/render.py briefs/<short>.json`, puis `python pc/package.py <short>`.
 
 ## 6. Terminer

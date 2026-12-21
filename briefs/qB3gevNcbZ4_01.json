@@ -33,7 +33,7 @@
     }
   ],
   "layout": "blur",
-  "look": "vhs",
+  "look": "clean",
   "game_crop": {
     "x": 0.2,
     "w": 0.6
@@ -119,5 +119,5 @@
     "8.5-12.5 : dernier combat de construction (1333 s) ; 12.5 coupe (1338 s) ; 16.2 punch-in, 16.5 explosion + tremblement + flash, bannière Victoire royale",
     "16.0-18.7 : victoire au ralenti puis figée 1 s ; question de fin (où tu atterrissais)"
   ],
-  "rationale": "Vidéo « Petit top1 à 11 kills ! » du 02/03/2018 (Saison 3). Le parcours que tout joueur de 2018 a vécu : sauter sur Tilted Towers (nommé sur la mini-carte de 0:15 à 4:45), y survivre, gagner la partie (bannière « Victoire royale » à 1342 s, explosion juste avant). Histoire en 3 temps, sans morale écrite. « 22 minutes later » est vrai (1342 s - 224 s ≈ 18,6 min après la rue ; 22 min depuis le saut : on écrit le temps depuis le saut, à recaler sur les planches). La question « où tu atterrissais ? » = souvenirs en commentaires (moteur n°1). Paroles à 828-1034 s seulement : aucun passage choisi n'en contient, mais voice remove par sécurité (passages de 14 et 220 s proches du début, la transcription peut rater des mots). Temps de 1334-1343 et 14-17 à recaler sur les planches demandées (explosion exacte, apparition de la bannière). Durée 18,7 s, pic à 16,5 s = 88 %. Note prévue : 8/10."
+  "rationale": "Vidéo « Petit top1 à 11 kills ! » du 02/03/2018 (Saison 3). Le parcours que tout joueur de 2018 a vécu : sauter sur Tilted Towers (nommé sur la mini-carte de 0:15 à 4:45), y survivre, gagner la partie (bannière « Victoire royale » à 1342 s, explosion juste avant). Histoire en 3 temps, sans morale écrite. « 22 minutes later » est vrai (1342 s - 224 s ≈ 18,6 min après la rue ; 22 min depuis le saut : on écrit le temps depuis le saut, à recaler sur les planches). La question « où tu atterrissais ? » = souvenirs en commentaires (moteur n°1). Paroles à 828-1034 s seulement : aucun passage choisi n'en contient, mais voice remove par sécurité (passages de 14 et 220 s proches du début, la transcription peut rater des mots). Temps de 1334-1343 et 14-17 à recaler sur les planches demandées (explosion exacte, apparition de la bannière). Durée 18,7 s, pic à 16,5 s = 88 %. Note prévue : 8/10. V2 (21/12) : look clean au lieu de VHS, pour pouvoir comparer les deux (7 autres briefs sont ou étaient en VHS) ; le reste ne change pas."
 }

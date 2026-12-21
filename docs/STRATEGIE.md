@@ -114,13 +114,14 @@ Moins de 8 : on retravaille ou on jette. **Un bon Short vaut mieux que trois moy
 
 | Phase | Quand | Rythme | Ce qu'on cherche | Pour passer à la suivante |
 |---|---|---|---|---|
-| **0. Préparation** | maintenant | 0 publication | codes appris (docs/ETUDE.md), veille, 7 Shorts notés au moins 8/10 en stock | 7 Shorts prêts au moins 8/10 |
+| **0. Préparation** | maintenant | 0 publication | codes appris (docs/ETUDE.md), veille, des Shorts notés au moins 7/10 en stock | 3 Shorts prêts à 7/10 ou plus |
 | **1. Exploration** | Shorts 1 à 21 (environ 3 semaines) | 1 par jour, même fichier sur YouTube, TikTok et Instagram | essayer **toutes** les options (séries, hooks, durées, narration, fins) : les recettes de `docs/POLITIQUE.md` varient exprès | 21 Shorts mesurés à 48 h, au moins 3 essais par série principale |
 | **2. Exploitation** | Shorts 22 à 60 | 1 par jour ; 2 par jour seulement si le stock contient au moins 10 Shorts à 8/10 ou plus | la politique concentre la production sur ce qui marche chez nous (environ 70-80 % du volume, automatiquement) ; un Short à plus de 3 fois la médiane donne 3 variantes | médiane des vues à 48 h stable ou en hausse sur 3 semaines |
 | **3. Échelle** | 60 et plus | 2 par jour si le 2e créneau ne fait pas baisser la médiane du 1er (mesuré) | séries numérotées qui fidélisent (« OG memory #12 »), vidéos les plus récentes de la chaîne (2019), comptes dans d'autres langues si TikTok le montre | - |
 
 **Règles de rythme** (le volume ne passe jamais avant la qualité) :
-- On ne publie jamais un Short à moins de 8/10 (`docs/controle/`). Si le stock passe sous 3 Shorts prêts, on
+- **Phase de test (21 premiers Shorts) : 7/10 suffit** (accord de l'utilisateur, 21/12/2026) : les notes sont des avis
+  d'IA, seules de vraies vues les corrigent. Ensuite, jamais moins de 8/10 (`docs/controle/`). Si le stock passe sous 3 Shorts prêts, on
   ralentit (un jour sur deux) plutôt que de baisser la barre.
 - Même créneau chaque jour pendant une semaine, puis on change de créneau la semaine suivante :
   `shorts/policy.py` apprend aussi le meilleur jour et le meilleur créneau (heure notée par `pc/stats.py add`).
@@ -174,7 +175,8 @@ VHS : signature ou gadget ? Clip unique ou montage ? Combien de Shorts tirer d'u
 | Veille et étude des Shorts qui marchent | **automatique** (`pc/scroll.py`, `pc/study.py`) | - |
 | Briefs (l'idée de chaque Short) | agent, sur « vérifie » / « fais la semaine » | c'est la partie qui demande du jugement : un agent par Short |
 | **Publication** | **toi**, 5 min par jour, avec le son dans l'appli | règle du projet : rien n'est publié sans ton accord. Option possible : programmer d'avance sur YouTube (API YouTube, « publication programmée ») les Shorts que tu as validés pour la semaine. Le son tendance s'ajoute de toute façon dans l'appli, et TikTok/Instagram demandent des comptes professionnels et des autorisations d'appli : à décider ensemble |
-| Rétention (« viewed vs swiped ») | toi, depuis Studio | option : lecture automatique via l'API YouTube Analytics (accès en lecture seule à ta chaîne, avec ton accord) : la récompense deviendrait bien plus précise |
+| Courbe de rétention et durée moyenne regardée | **prêt** : `pc/retention.py` (après `--login`, ou un CSV de Studio) | dit la seconde où les gens partent et ce qui était à l'écran |
+| « Viewed vs swiped » | toi, depuis Studio | non lu par `pc/retention.py` |
 | Réponses aux commentaires | toi, dans l'heure | jamais automatisé (faux engagement interdit) ; l'agent peut proposer des réponses |
 
 ## 8. Règles à ne jamais enfreindre
